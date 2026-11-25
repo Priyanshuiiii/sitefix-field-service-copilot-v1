@@ -1,0 +1,11 @@
+{
+  "input": "archive.zip / predictive_maintenance_dataset.csv",
+  "sha256": "ac07e907eb0e4fe2333c2b3f6332e52dcceca7355418b1ba6c6d14a1ad52efa1",
+  "rows": 124494,
+  "devices": 1169,
+  "failures": 106,
+  "provenanceStatus": "Download source supplied by the assignment author on 2026-11-25; CSV content fingerprint recorded locally. Dataset licence must be checked before redistribution.",
+  "mapping": "50 devices, prioritising observed failure records, mapped to fictional sites 2231-2280. Failures retain source flags and dates. Device family, zone and broadband procedures are synthetic. Metrics are anonymous; no physical units or fault causes inferred.",
+  "sourceUrl": "https://www.kaggle.com/datasets/hiimanshuagarwal/predictive-maintenance-dataset",
+  "downloadPage": "https://www.kaggle.com/datasets/hiimanshuagarwal/predictive-maintenance-dataset?resource=download"
+}

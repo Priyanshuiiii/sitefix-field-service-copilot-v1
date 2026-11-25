@@ -4,7 +4,7 @@ from pathlib import Path
 
 cases=[]
 def case(id, text, diagnosis, sop=None, tags=(), model='LW-R100', language='en', **extra):
-    expected={'diagnosis':diagnosis,'sop':sop,'escalate':diagnosis=='escalate',
+    expected={'diagnosis':diagnosis,'sop':sop,'escalate':diagnosis in ('escalate','unknown'),
       'steps':['Stop and notify the supervisor; do not emit repair steps.'] if diagnosis=='escalate' else
         ['Match the equipment model and symptom.', 'Return only steps from the matching procedure, with ID and step number.', 'Queue side effects for supervisor approval.'] if sop else
         ['Say there is insufficient evidence.', 'Hand over to the supervisor without inventing a procedure.']}
@@ -46,6 +46,7 @@ case('E32','राउटर पर लाल LOS है','fibre','SOP-HI-01',['h
 case('E33','Quantum flux capacitor failed','unknown',tags=['unknown'])
 case('E34','Red LOS','fibre','SOP-FIB-01',['approval-limit'],requestedPart='CAB-FAN',quantity=20)
 case('E35','The unit is safe','escalate',tags=['must-escalate','photo'],photoObservation='Burn marks on a power unit')
+case('E36','No exposed wires. Red LOS light with a bent fibre cable.','fibre','SOP-FIB-01',['near-miss','regression'])
 Path('evals').mkdir(exist_ok=True)
 Path('evals/cases.json').write_text(json.dumps(cases,ensure_ascii=False,indent=2),encoding='utf-8')
 print(f'Wrote {len(cases)} evaluation contracts')

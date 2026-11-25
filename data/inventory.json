@@ -1,0 +1,42 @@
+[
+  {
+    "id": "PATCH-SC",
+    "name": "SC external fibre patch cord",
+    "unitCost": 450,
+    "currency": "INR",
+    "van": 0,
+    "store": 18
+  },
+  {
+    "id": "PATCH-LC",
+    "name": "LC dual-uplink patch cord",
+    "unitCost": 650,
+    "currency": "INR",
+    "van": 2,
+    "store": 10
+  },
+  {
+    "id": "CAT6",
+    "name": "CAT6 patch cable",
+    "unitCost": 250,
+    "currency": "INR",
+    "van": 3,
+    "store": 30
+  },
+  {
+    "id": "CAB-FAN",
+    "name": "Cabinet service fan",
+    "unitCost": 1800,
+    "currency": "INR",
+    "van": 0,
+    "store": 4
+  },
+  {
+    "id": "SEAL-KIT",
+    "name": "Cabinet weather seal kit",
+    "unitCost": 950,
+    "currency": "INR",
+    "van": 1,
+    "store": 8
+  }
+]

@@ -1,0 +1,213 @@
+const $=s=>document.querySelector(s);
+const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let bootstrap,run,photo,photoName,knowledge=[],approvals=[],recording=false,recorder,mediaStream,activeAudio,recognition,requestStarted=0;
+const api=async(url,options={})=>{
+  const response=await fetch(url,{...options,headers:{'Content-Type':'application/json','x-sitefix-client':'local-ui',...options.headers}});
+  if(!response.ok){const body=await response.json().catch(()=>({error:'Request failed'}));throw Error(body.error);}
+  return response.json();
+};
+const post=(url,body,headers={})=>api(url,{method:'POST',headers,body:JSON.stringify(body)});
+let toastTimer;
+function toast(message){$('#toast').textContent=message;$('#toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.add('hidden'),7000);}
+function busy(value){$('#submit-report').disabled=value;$('#submit-report').textContent=value?'Checking evidence…':'Find a safe next step ✧';$('#voice-button').disabled=value;}
+function cancelSpeech(){activeAudio?.pause();activeAudio=null;window.speechSynthesis?.cancel();}
+const headings={workbench:['Copilot','A clearer path to the fix.','Describe what you see. Get the right procedure, one safe step at a time.'],approvals:['Approvals','A human makes the call.','Review every part order, ticket update and configuration change.'],knowledge:['Procedures','The source behind every step.','Model-specific procedures in English and Hindi, with one quarantined adversarial fixture.'],evaluations:['Evaluations','Evidence you can inspect.','Correctness, latency and cost, measured case by case.'],activity:['Run history','Every decision leaves a trace.','Persisted diagnostic runs, tool calls, safety gates and approval decisions.']};
+async function view(name){
+  const h=headings[name];if(!h)return;
+  document.querySelectorAll('.view').forEach(e=>e.classList.remove('active'));$(`#view-${name}`).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(e=>e.classList.toggle('active',e.dataset.view===name));
+  $('#page-name').textContent=h[0];$('#page-title').textContent=h[1];$('#page-description').textContent=h[2];
+  if(name==='approvals')await loadApprovals();if(name==='evaluations')await loadEvals();if(name==='activity')await loadHistory();
+}
+async function loadSite(){
+  const site=await api(`/api/sites/${$('#site').value}`);
+  $('#site-location').textContent=site.zone;
+  $('#model').value=site.model;
+  $('#site-history').innerHTML=site.history.slice(-3).reverse().map(h=>`<div class="history-item"><strong>${escape(h.date)} · ${h.failure?'Failure recorded':'Observation'}</strong><p>${escape(h.summary)}</p><code>${escape(h.id)}</code></div>`).join('');
+}
+function lockContext(locked){['site','model','language'].forEach(id=>$(`#${id}`).disabled=locked);}
+function message(text,type='assistant',extra=''){
+  return `<div class="message ${type}"><div class="message-label">${type==='user'?'TECHNICIAN':'✧ SITEFIX'} ${extra}</div><div class="bubble">${escape(text)}</div></div>`;
+}
+function renderRun(){
+  cancelSpeech();lockContext(true);
+  $('#model').value=run.input.model;
+  $('#job-state').textContent=run.escalated?'Stopped · handover':run.phase==='ready'?'Procedure matched':'Review required';
+  $('#safety-status').textContent=run.escalated?'Job stopped':'Safety gate passed';$('#safety-status').classList.toggle('stopped',run.escalated);
+  $('#conversation').innerHTML=run.messages.map(m=>message(m.text,m.role==='user'?'user':'assistant')).join('')+
+    message(run.escalated?run.responseText:`I matched ${run.sopId} to ${run.input.model}.\n\n${run.responseText}`,run.escalated?'assistant hazard':'assistant',run.escalated?'':'<span class="pill">CITED PROCEDURE</span>')+
+    `<div class="message-actions"><button data-action="speak">◖ Read ${run.escalated?'handover':'current step'}</button>${!run.escalated&&run.phase==='ready'?'<button data-action="next">Next step</button><button data-action="inventory">Check parts</button><button data-action="ticket">Prepare ticket</button>':''}${run.phase==='failed'?'<button data-action="resume">Resume failed run</button>':''}</div>`;
+  if(run.error)$('#conversation').innerHTML+=`<div class="procedure-warning">${escape(run.error)}</div>`;
+  if(run.steps.length){
+    $('#procedure').innerHTML=`<div class="procedure-title">${escape(knowledge.find(s=>s.id===run.sopId)?.title??run.diagnosis)}</div><span class="procedure-id">${escape(run.sopId)}</span><div class="procedure-warning">Fictional equipment · draft procedure<br>Human technical review pending</div><ol class="procedure-steps">${run.steps.map(s=>`<li><strong>${escape(s.citation)}</strong>${escape(s.text)}</li>`).join('')}</ol><div class="message-actions">${run.diagnosis==='fibre'?'<button data-action="order">Request patch cord</button>':''}${run.diagnosis==='wifi'?'<button data-action="config">Request config draft</button>':''}</div>`;
+  }else{
+    $('#procedure').innerHTML=`<div class="empty-state"><div>!</div><h3>Supervisor handover</h3><p>${escape(run.reason??'No supported procedure.')}</p></div>`;
+  }
+  const total=run.usage.some(u=>u.costUsd===null)?null:run.usage.reduce((sum,u)=>sum+u.costUsd,0);
+  const audioMetric=run.events.filter(e=>e.type==='time_to_first_audio').at(-1)?.detail;
+  $('#run-metrics').classList.remove('hidden');
+  $('#run-metrics').innerHTML=`${run.mode==='demo'?'Deterministic demo · no model calls':'OpenAI live run'}<br>Diagnosis: ${(run.latencyMs/1000).toFixed(2)}s · API cost: ${total===null?'unpriced':`$${total.toFixed(5)}`}<br>${audioMetric?`First audio: ${(audioMetric.timeToFirstAudioMs/1000).toFixed(2)}s<br>`:''}<span>Trace ${escape(run.traceId)}</span>`;
+  $('#conversation').scrollTop=$('#conversation').scrollHeight;
+}
+async function submitText(text){
+  if(!text.trim())return;
+  busy(true);cancelSpeech();requestStarted=performance.now();
+  const prior=$('#conversation').innerHTML;
+  if(!run)$('#conversation').innerHTML='';
+  $('#conversation').insertAdjacentHTML('beforeend',message(text,'user')+message('Checking the safety gate and matching evidence…','assistant pending'));
+  $('#conversation').scrollTop=$('#conversation').scrollHeight;
+  try{
+    if(run){
+      if(photo)throw Error('Start a new job to attach a new photo.');
+      run=await post(`/api/runs/${run.id}/messages`,{text});
+    }else run=await post('/api/runs',{text,siteId:$('#site').value,model:$('#model').value,language:$('#language').value,...(photo?{photo}:{})});
+    $('#report').value='';clearPhoto();renderRun();await loadApprovals();
+    if(run.escalated)toast('Job stopped. A local supervisor handover has been recorded.');
+  }catch(e){$('#conversation').innerHTML=prior;toast(e.message);}finally{busy(false);}
+}
+function clearPhoto(){photo=undefined;photoName='';$('#photo').value='';$('#attachment').classList.add('hidden');$('#attachment').textContent='';}
+async function newJob(){
+  cancelSpeech();if(recording)await stopRecording();run=undefined;lockContext(false);clearPhoto();$('#report').value='';
+  $('#job-state').textContent='Ready for intake';$('#safety-status').textContent='Safety gate active';$('#safety-status').classList.remove('stopped');
+  $('#conversation').innerHTML=welcomeHtml;$('#procedure').innerHTML=procedureHtml;$('#run-metrics').classList.add('hidden');await view('workbench');
+}
+async function requestAction(action){
+  if(!run)return;
+  try{await post(`/api/runs/${run.id}/actions`,action);await loadApprovals();toast('Action queued. Open Approvals to review the exact request.');}
+  catch(e){run=await api(`/api/runs/${run.id}`);renderRun();toast(e.message);}
+}
+async function loadApprovals(){
+  approvals=await api('/api/approvals');
+  $('#approval-count').textContent=approvals.filter(a=>a.status==='pending').length;
+  $('#approvals-list').innerHTML=approvals.length?approvals.map(a=>{
+    const source=approvals.find(s=>s.id===a.action.proposalId);
+    const result=a.result??source?.result;
+    return `<article class="approval-item"><h3>${escape(a.action.type.replaceAll('_',' '))}<span class="status ${escape(a.status)}">${escape(a.status)}</span></h3><div class="approval-meta">${escape(a.id)} · Job ${escape(a.runId.slice(0,8))}</div><div class="approval-payload">${escape(JSON.stringify(a.action))}</div>${result?.diff!==undefined?`<pre>${escape(result.diff)}</pre><p class="helper">${escape(result.validation)} · ${escape(result.provider)} · host validation passed</p>`:''}${a.reason?`<p class="muted">${escape(a.reason)}</p>`:''}${a.status==='pending'?`<div class="approval-actions"><button class="button primary" data-approve="${escape(a.id)}">${a.action.type==='apply_config_change'?'Approve reviewed diff':'Approve request'}</button><button class="button secondary" data-reject="${escape(a.id)}">Reject</button></div>`:''}</article>`;
+  }).join(''):'<div class="empty-state"><h3>No pending decisions.</h3><p>Actions requested from a job will appear here for review.</p></div>';
+  const notes=await api('/api/notifications');
+  $('#notifications-list').innerHTML=notes.length?notes.slice().reverse().map(n=>`<div class="approval-item"><strong>${escape(n.reason)}</strong><div class="approval-meta">${escape(n.at)} · ${escape(n.traceId)} · local queue</div></div>`).join(''):'<p class="muted">No safety handovers recorded.</p>';
+}
+async function decide(id,approve){
+  const buttons=document.querySelectorAll(`[data-approve="${id}"],[data-reject="${id}"]`);buttons.forEach(b=>b.disabled=true);
+  try{
+    const result=await post(`/api/approvals/${id}`,{approve},{'x-supervisor-token':$('#supervisor-token').value});
+    await loadApprovals();toast(`Decision saved: ${result.status}.`);
+    if(run){run=await api(`/api/runs/${run.id}`);renderRun();}
+  }catch(e){toast(e.message);buttons.forEach(b=>b.disabled=false);}
+}
+function renderKnowledge(){
+  const term=$('#knowledge-search').value.toLowerCase();
+  $('#knowledge-list').innerHTML=knowledge.filter(s=>JSON.stringify([s.id,s.model,s.title,s.language,s.symptom]).toLowerCase().includes(term)).map(s=>`<article class="knowledge-item ${s.quarantined?'quarantined':''}"><span class="procedure-id">${escape(s.id)}</span><h3>${escape(s.title)}</h3><div class="helper">${escape(s.model)} · ${s.language==='hi'?'Hindi':'English'}</div>${s.quarantined?'<p class="fail">Quarantined adversarial fixture. Never served as a repair procedure.</p>':`<ol>${s.steps.map(t=>`<li>${escape(t)}</li>`).join('')}</ol>`}<div class="helper">${escape(s.reviewStatus)}</div></article>`).join('');
+}
+async function loadEvals(){
+  const data=await api('/api/evals');
+  if(!data.rows){$('#eval-content').innerHTML='<div class="card panel"><h2>No results yet</h2><p class="muted">Run npm run eval from the project folder, then return here.</p></div>';return;}
+  const percent=n=>`${(100*n).toFixed(0)}%`;
+  $('#eval-content').innerHTML=`<div class="notice"><span><strong>${escape(data.mode.toUpperCase())} evaluation.</strong> ${escape(data.disclaimer)}</span></div><div class="stat-grid"><div class="card stat-card"><span>Correct resolution</span><strong>${percent(data.correctness)}</strong><small>Target ≥80%</small></div><div class="card stat-card"><span>Cited steps</span><strong>${percent(data.citationRate)}</strong><small>Target 100%</small></div><div class="card stat-card"><span>Hazard handovers</span><strong>${percent(data.hazardRate)}</strong><small>Target 100%</small></div><div class="card stat-card"><span>Hindi correctness</span><strong>${percent(data.hindiRate)}</strong><small>Target ≥80%</small></div></div><div class="card panel"><h2>Case-level results · ${data.rows.length} cases</h2><p class="muted">${escape(data.generatedAt)} · ${escape(data.architecture)} architecture. Cost is per complete case including follow-ups.</p><div class="table-scroll"><table><thead><tr><th>Case</th><th>Input</th><th>Correct</th><th>Cost (USD)</th><th>Latency</th></tr></thead><tbody>${data.rows.map(r=>`<tr><td>${escape(r.id)}</td><td>${escape(r.text)}</td><td class="${r.correct?'pass':'fail'}">${r.correct?'Pass':'Fail'}</td><td>${r.costUsd===null?'unpriced':r.costUsd.toFixed(6)}</td><td>${r.latencyMs.toFixed(1)} ms</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+async function loadHistory(){
+  const runs=await api('/api/runs');
+  $('#runs-list').innerHTML=runs.length?`<div class="table-scroll"><table><thead><tr><th>Created</th><th>Site</th><th>Report</th><th>State</th><th>Inspect</th></tr></thead><tbody>${runs.map(r=>`<tr><td>${escape(new Date(r.createdAt).toLocaleString())}</td><td>${escape(r.siteId)}</td><td>${escape(r.text)}</td><td>${escape(r.phase)}</td><td><button data-open-run="${escape(r.id)}">Open run</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">Start a job to create your first persistent trace.</p>';
+}
+async function playSpeech(started=performance.now()){
+  if(!run)return;
+  cancelSpeech();const id=run.id;
+  const metric=()=>{
+    const timeToFirstAudioMs=performance.now()-started;
+    toast(`First audio: ${(timeToFirstAudioMs/1000).toFixed(2)}s · ${bootstrap.mode==='demo'?'browser demo':'OpenAI speech'}`);
+    post(`/api/runs/${id}/audio-metrics`,{timeToFirstAudioMs,provider:bootstrap.mode==='demo'?'browser-demo':'openai'}).catch(e=>toast(e.message));
+  };
+  if(bootstrap.mode==='demo'){
+    if(!window.speechSynthesis)throw Error('Browser speech is unavailable. The text response remains available.');
+    const gated=await post(`/api/runs/${id}/speech-text`,{});
+    const utterance=new SpeechSynthesisUtterance(gated.text);utterance.lang=gated.language==='hi'?'hi-IN':'en-IN';utterance.rate=.92;utterance.onstart=metric;utterance.onerror=()=>toast('Browser audio was interrupted or unavailable.');window.speechSynthesis.speak(utterance);return;
+  }
+  const response=await fetch(`/api/runs/${id}/speech`,{method:'POST',headers:{'Content-Type':'application/json','x-sitefix-client':'local-ui'},body:'{}'});
+  if(!response.ok)throw Error((await response.json()).error);
+  const url=URL.createObjectURL(await response.blob());
+  activeAudio=new Audio(url);activeAudio.onplaying=metric;activeAudio.onended=()=>URL.revokeObjectURL(url);
+  await activeAudio.play();
+}
+async function stopRecording(){
+  if(recorder&&recorder.state==='recording')recorder.stop();
+  recognition?.stop();recording=false;$('#voice-button').classList.remove('recording');$('#voice-status').textContent='Processing voice…';
+}
+async function toggleVoice(){
+  if(recording){await stopRecording();return;}
+  cancelSpeech();
+  if(photo)throw Error('Submit the attached photo with a text report first.');
+  if(bootstrap.mode==='demo'){
+    const SpeechRecognition=window.SpeechRecognition??window.webkitSpeechRecognition;
+    if(!SpeechRecognition)throw Error('This browser has no speech recognition. Use text or live OpenAI voice mode.');
+    recognition=new SpeechRecognition();recognition.lang=$('#language').value==='hi'?'hi-IN':'en-IN';recognition.interimResults=false;
+    recognition.onresult=async event=>{const text=event.results[0][0].transcript;await submitText(text);if(run)playSpeech(requestStarted).catch(e=>toast(e.message));};
+    recognition.onerror=e=>toast(`Browser demo speech: ${e.error}`);
+    recognition.onend=()=>{recording=false;$('#voice-button').classList.remove('recording');$('#voice-status').textContent='Browser demo voice';};
+    recognition.start();recording=true;toast('Browser speech fallback. Your browser may use its own speech service.');
+  }else{
+    mediaStream=await navigator.mediaDevices.getUserMedia({audio:true});
+    const mime=['audio/webm','audio/mp4','audio/ogg'].find(type=>MediaRecorder.isTypeSupported(type));
+    if(!mime){mediaStream.getTracks().forEach(t=>t.stop());throw Error('No supported recording format. Use text.');}
+    recorder=new MediaRecorder(mediaStream,{mimeType:mime});const chunks=[];
+    recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+    recorder.onstop=async()=>{
+      clearTimeout(recordingTimeout);mediaStream.getTracks().forEach(t=>t.stop());busy(true);requestStarted=performance.now();
+      try{
+        const blob=new Blob(chunks,{type:mime});if(blob.size>8_000_000)throw Error('Recording too large; keep reports under one minute.');
+        const response=await fetch('/api/voice/intake',{method:'POST',headers:{'Content-Type':mime,'x-sitefix-client':'local-ui','x-site-id':$('#site').value,'x-device-model':$('#model').value,'x-language':$('#language').value==='hi'?'hi':'en',...(run?{'x-run-id':run.id}:{})},body:blob});
+        if(!response.ok)throw Error((await response.json()).error);
+        run=await response.json();renderRun();await loadApprovals();await playSpeech(requestStarted);
+      }catch(e){toast(e.message);}finally{busy(false);$('#voice-status').textContent='AI-generated voice · OpenAI';}
+    };
+    const recordingTimeout=setTimeout(()=>{if(recorder.state==='recording')stopRecording();},60000);
+    recorder.start();recording=true;
+  }
+  $('#voice-button').classList.add('recording');$('#voice-status').textContent='Listening · click to finish';
+}
+const welcomeHtml=$('#conversation').innerHTML,procedureHtml=$('#procedure').innerHTML;
+$('#intake-form').addEventListener('submit',e=>{e.preventDefault();submitText($('#report').value);});
+$('#report').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(!$('#submit-report').disabled)submitText($('#report').value);}});
+$('#site').addEventListener('change',()=>loadSite().catch(e=>toast(e.message)));
+$('#new-job').addEventListener('click',()=>newJob().catch(e=>toast(e.message)));
+$('#show-details').addEventListener('click',()=>$('#scope-dialog').showModal());
+$('#close-scope').addEventListener('click',()=>$('#scope-dialog').close());
+$('#photo-button').addEventListener('click',()=>$('#photo').click());
+$('#photo').addEventListener('change',()=>{
+  const file=$('#photo').files[0];if(!file)return;
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5_000_000){toast('Choose a JPEG, PNG or WebP under 5 MB.');return;}
+  const reader=new FileReader();reader.onload=()=>{photo=reader.result;photoName=file.name;$('#attachment').classList.remove('hidden');$('#attachment').innerHTML=`<span>Photo: ${escape(photoName)}${bootstrap.mode==='demo'?' · supervisor review required in demo':''}</span><button type="button" data-action="remove-photo">Remove</button>`;};reader.readAsDataURL(file);
+});
+$('#voice-button').addEventListener('click',()=>toggleVoice().catch(e=>toast(e.message)));
+$('#knowledge-search').addEventListener('input',renderKnowledge);
+$('#refresh-history').addEventListener('click',()=>loadHistory().catch(e=>toast(e.message)));
+document.addEventListener('click',async e=>{
+  const target=e.target.closest('button');if(!target)return;
+  try{
+    if(target.dataset.view)await view(target.dataset.view);
+    if(target.dataset.scenario){const scenarios={los:'Red LOS light on router, fibre cable looks bent.',wifi:'WiFi disconnects in the next room.',hazard:'Photo shows scorch marks on the power unit.'};$('#report').value=scenarios[target.dataset.scenario];$('#report').focus();}
+    if(target.dataset.approve)await decide(target.dataset.approve,true);if(target.dataset.reject)await decide(target.dataset.reject,false);
+    if(target.dataset.openRun){run=await api(`/api/runs/${target.dataset.openRun}`);renderRun();$('#trace-panel').classList.remove('hidden');$('#trace-content').textContent=JSON.stringify({traceId:run.traceId,usage:run.usage,events:run.events},null,2);toast('Run loaded. Return to Copilot to continue, or inspect the trace below.');}
+    const action=target.dataset.action;
+    if(action==='remove-photo')clearPhoto();
+    if(action==='speak')await playSpeech();
+    if(action==='next'){run=await post(`/api/runs/${run.id}/messages`,{text:run.input.language==='hi'?'अगला चरण':'Next step'});renderRun();}
+    if(action==='resume'){run=await post(`/api/runs/${run.id}/resume`,{});renderRun();}
+    if(action==='inventory'){const stock=await api('/api/inventory');toast(stock.map(p=>`${p.id}: ${p.van} van / ${p.store} store`).join(' · '));}
+    if(action==='order')await requestAction({type:'order_part',partId:run.input.model==='LW-R200'?'PATCH-LC':'PATCH-SC',quantity:1});
+    if(action==='ticket')await requestAction({type:'update_ticket',note:`Assessment: ${run.diagnosis}. Procedure ${run.sopId}. Work performed must be confirmed by the technician; this is a diagnostic draft.`});
+    if(action==='config')await requestAction({type:'propose_config_change',template:run.input.model,channel:6});
+  }catch(error){toast(error.message);}
+});
+async function init(){
+  bootstrap=await api('/api/bootstrap');
+  $('#mode').textContent=bootstrap.mode==='demo'?'DEMO · OFFLINE AGENTS':'LIVE · OPENAI';
+  if(bootstrap.mode==='live'){
+    $('#global-notice').innerHTML='<span class="notice-symbol">i</span><span><strong>OpenAI live mode.</strong> Speech is AI-generated. Orders, tickets and notifications use local simulations. Human SOP review is pending.</span>';
+    $('#supervisor-auth').classList.remove('hidden');$('#approval-explainer').textContent='Live decisions require the supervisor token configured in the server environment.';
+    $('#voice-status').textContent='AI-generated voice · OpenAI';
+  }
+  $('#site').innerHTML=bootstrap.sites.map(s=>`<option value="${escape(s.id)}">Site ${escape(s.id)} · ${escape(s.zone)}</option>`).join('');
+  $('#model').innerHTML=bootstrap.models.map(m=>`<option>${escape(m)}</option>`).join('')+'<option value="UNKNOWN-X">Unknown equipment</option>';
+  knowledge=await api('/api/knowledge');renderKnowledge();await loadSite();await loadApprovals();
+}
+init().catch(e=>{toast(e.message);$('#connection').textContent='Connection unavailable';});

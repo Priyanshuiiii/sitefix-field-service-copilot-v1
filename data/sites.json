@@ -1,0 +1,1702 @@
+[
+  {
+    "id": "2231",
+    "name": "LinkWave service site 2231",
+    "zone": "Delhi North",
+    "model": "LW-R100",
+    "synthetic": true,
+    "sourceDevice": "S1F023H2",
+    "history": [
+      {
+        "id": "HIST-2231-1",
+        "date": "1/19/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2231-2",
+        "date": "1/18/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2231-3",
+        "date": "1/19/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      }
+    ]
+  },
+  {
+    "id": "2232",
+    "name": "LinkWave service site 2232",
+    "zone": "Pune West",
+    "model": "LW-R200",
+    "synthetic": true,
+    "sourceDevice": "S1F03YZM",
+    "history": [
+      {
+        "id": "HIST-2232-1",
+        "date": "8/3/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 240
+      },
+      {
+        "id": "HIST-2232-2",
+        "date": "8/2/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 240
+      },
+      {
+        "id": "HIST-2232-3",
+        "date": "8/3/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 240
+      }
+    ]
+  },
+  {
+    "id": "2233",
+    "name": "LinkWave service site 2233",
+    "zone": "Jaipur Central",
+    "model": "LW-C100",
+    "synthetic": true,
+    "sourceDevice": "S1F09DZQ",
+    "history": [
+      {
+        "id": "HIST-2233-1",
+        "date": "7/18/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 2304
+      },
+      {
+        "id": "HIST-2233-2",
+        "date": "7/17/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 2144
+      },
+      {
+        "id": "HIST-2233-3",
+        "date": "7/18/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 2304
+      }
+    ]
+  },
+  {
+    "id": "2234",
+    "name": "LinkWave service site 2234",
+    "zone": "Lucknow East",
+    "model": "LW-F100",
+    "synthetic": true,
+    "sourceDevice": "S1F0CTDN",
+    "history": [
+      {
+        "id": "HIST-2234-1",
+        "date": "1/7/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 528
+      },
+      {
+        "id": "HIST-2234-2",
+        "date": "1/6/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 528
+      },
+      {
+        "id": "HIST-2234-3",
+        "date": "1/7/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 528
+      }
+    ]
+  },
+  {
+    "id": "2235",
+    "name": "LinkWave service site 2235",
+    "zone": "Bengaluru South",
+    "model": "LW-P100",
+    "synthetic": true,
+    "sourceDevice": "S1F0DSTY",
+    "history": [
+      {
+        "id": "HIST-2235-1",
+        "date": "2/14/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 2576
+      },
+      {
+        "id": "HIST-2235-2",
+        "date": "2/13/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 1440
+      },
+      {
+        "id": "HIST-2235-3",
+        "date": "2/14/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 2576
+      }
+    ]
+  },
+  {
+    "id": "2236",
+    "name": "LinkWave service site 2236",
+    "zone": "Delhi North",
+    "model": "LW-R100",
+    "synthetic": true,
+    "sourceDevice": "S1F0F4EB",
+    "history": [
+      {
+        "id": "HIST-2236-1",
+        "date": "5/7/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2236-2",
+        "date": "5/6/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2236-3",
+        "date": "5/7/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      }
+    ]
+  },
+  {
+    "id": "2237",
+    "name": "LinkWave service site 2237",
+    "zone": "Pune West",
+    "model": "LW-R200",
+    "synthetic": true,
+    "sourceDevice": "S1F0GG8X",
+    "history": [
+      {
+        "id": "HIST-2237-1",
+        "date": "1/18/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 64736
+      },
+      {
+        "id": "HIST-2237-2",
+        "date": "1/17/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 64736
+      },
+      {
+        "id": "HIST-2237-3",
+        "date": "1/18/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 64736
+      }
+    ]
+  },
+  {
+    "id": "2238",
+    "name": "LinkWave service site 2238",
+    "zone": "Jaipur Central",
+    "model": "LW-C100",
+    "synthetic": true,
+    "sourceDevice": "S1F0GJW3",
+    "history": [
+      {
+        "id": "HIST-2238-1",
+        "date": "3/17/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 2144
+      },
+      {
+        "id": "HIST-2238-2",
+        "date": "3/16/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 1320
+      },
+      {
+        "id": "HIST-2238-3",
+        "date": "3/17/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 2144
+      }
+    ]
+  },
+  {
+    "id": "2239",
+    "name": "LinkWave service site 2239",
+    "zone": "Lucknow East",
+    "model": "LW-F100",
+    "synthetic": true,
+    "sourceDevice": "S1F0GKFX",
+    "history": [
+      {
+        "id": "HIST-2239-1",
+        "date": "4/27/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2239-2",
+        "date": "4/26/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2239-3",
+        "date": "4/27/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      }
+    ]
+  },
+  {
+    "id": "2240",
+    "name": "LinkWave service site 2240",
+    "zone": "Bengaluru South",
+    "model": "LW-P100",
+    "synthetic": true,
+    "sourceDevice": "S1F0GKL6",
+    "history": [
+      {
+        "id": "HIST-2240-1",
+        "date": "5/13/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2240-2",
+        "date": "5/12/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2240-3",
+        "date": "5/13/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      }
+    ]
+  },
+  {
+    "id": "2241",
+    "name": "LinkWave service site 2241",
+    "zone": "Delhi North",
+    "model": "LW-R100",
+    "synthetic": true,
+    "sourceDevice": "S1F0GPFZ",
+    "history": [
+      {
+        "id": "HIST-2241-1",
+        "date": "7/12/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2241-2",
+        "date": "7/23/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2241-3",
+        "date": "7/24/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      }
+    ]
+  },
+  {
+    "id": "2242",
+    "name": "LinkWave service site 2242",
+    "zone": "Pune West",
+    "model": "LW-R200",
+    "synthetic": true,
+    "sourceDevice": "S1F0GSD9",
+    "history": [
+      {
+        "id": "HIST-2242-1",
+        "date": "5/28/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2242-2",
+        "date": "5/27/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2242-3",
+        "date": "5/28/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      }
+    ]
+  },
+  {
+    "id": "2243",
+    "name": "LinkWave service site 2243",
+    "zone": "Jaipur Central",
+    "model": "LW-C100",
+    "synthetic": true,
+    "sourceDevice": "S1F0GSHB",
+    "history": [
+      {
+        "id": "HIST-2243-1",
+        "date": "8/3/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2243-2",
+        "date": "8/2/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2243-3",
+        "date": "8/3/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      }
+    ]
+  },
+  {
+    "id": "2244",
+    "name": "LinkWave service site 2244",
+    "zone": "Lucknow East",
+    "model": "LW-F100",
+    "synthetic": true,
+    "sourceDevice": "S1F0J5JH",
+    "history": [
+      {
+        "id": "HIST-2244-1",
+        "date": "7/12/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2244-2",
+        "date": "7/11/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2244-3",
+        "date": "7/12/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      }
+    ]
+  },
+  {
+    "id": "2245",
+    "name": "LinkWave service site 2245",
+    "zone": "Bengaluru South",
+    "model": "LW-P100",
+    "synthetic": true,
+    "sourceDevice": "S1F0JD7P",
+    "history": [
+      {
+        "id": "HIST-2245-1",
+        "date": "4/9/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 2336
+      },
+      {
+        "id": "HIST-2245-2",
+        "date": "4/8/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 1504
+      },
+      {
+        "id": "HIST-2245-3",
+        "date": "4/9/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 2336
+      }
+    ]
+  },
+  {
+    "id": "2246",
+    "name": "LinkWave service site 2246",
+    "zone": "Delhi North",
+    "model": "LW-R100",
+    "synthetic": true,
+    "sourceDevice": "S1F0JGJV",
+    "history": [
+      {
+        "id": "HIST-2246-1",
+        "date": "10/5/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2246-2",
+        "date": "10/4/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2246-3",
+        "date": "10/5/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      }
+    ]
+  },
+  {
+    "id": "2247",
+    "name": "LinkWave service site 2247",
+    "zone": "Pune West",
+    "model": "LW-R200",
+    "synthetic": true,
+    "sourceDevice": "S1F0L0DW",
+    "history": [
+      {
+        "id": "HIST-2247-1",
+        "date": "5/21/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2247-2",
+        "date": "5/20/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2247-3",
+        "date": "5/21/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      }
+    ]
+  },
+  {
+    "id": "2248",
+    "name": "LinkWave service site 2248",
+    "zone": "Jaipur Central",
+    "model": "LW-C100",
+    "synthetic": true,
+    "sourceDevice": "S1F0LCTV",
+    "history": [
+      {
+        "id": "HIST-2248-1",
+        "date": "1/26/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2248-2",
+        "date": "1/25/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2248-3",
+        "date": "1/26/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      }
+    ]
+  },
+  {
+    "id": "2249",
+    "name": "LinkWave service site 2249",
+    "zone": "Lucknow East",
+    "model": "LW-F100",
+    "synthetic": true,
+    "sourceDevice": "S1F0LCVC",
+    "history": [
+      {
+        "id": "HIST-2249-1",
+        "date": "4/28/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 520
+      },
+      {
+        "id": "HIST-2249-2",
+        "date": "4/27/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 520
+      },
+      {
+        "id": "HIST-2249-3",
+        "date": "4/28/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 520
+      }
+    ]
+  },
+  {
+    "id": "2250",
+    "name": "LinkWave service site 2250",
+    "zone": "Bengaluru South",
+    "model": "LW-P100",
+    "synthetic": true,
+    "sourceDevice": "S1F0LD15",
+    "history": [
+      {
+        "id": "HIST-2250-1",
+        "date": "7/20/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 4360
+      },
+      {
+        "id": "HIST-2250-2",
+        "date": "7/19/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 392
+      },
+      {
+        "id": "HIST-2250-3",
+        "date": "7/20/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 4360
+      }
+    ]
+  },
+  {
+    "id": "2251",
+    "name": "LinkWave service site 2251",
+    "zone": "Delhi North",
+    "model": "LW-R100",
+    "synthetic": true,
+    "sourceDevice": "S1F0LD2C",
+    "history": [
+      {
+        "id": "HIST-2251-1",
+        "date": "3/17/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2251-2",
+        "date": "3/16/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2251-3",
+        "date": "3/17/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      }
+    ]
+  },
+  {
+    "id": "2252",
+    "name": "LinkWave service site 2252",
+    "zone": "Pune West",
+    "model": "LW-R200",
+    "synthetic": true,
+    "sourceDevice": "S1F0P3G2",
+    "history": [
+      {
+        "id": "HIST-2252-1",
+        "date": "1/20/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 10288
+      },
+      {
+        "id": "HIST-2252-2",
+        "date": "1/19/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 2848
+      },
+      {
+        "id": "HIST-2252-3",
+        "date": "1/20/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 10288
+      }
+    ]
+  },
+  {
+    "id": "2253",
+    "name": "LinkWave service site 2253",
+    "zone": "Jaipur Central",
+    "model": "LW-C100",
+    "synthetic": true,
+    "sourceDevice": "S1F0PJJW",
+    "history": [
+      {
+        "id": "HIST-2253-1",
+        "date": "5/20/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2253-2",
+        "date": "5/19/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2253-3",
+        "date": "5/20/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      }
+    ]
+  },
+  {
+    "id": "2254",
+    "name": "LinkWave service site 2254",
+    "zone": "Lucknow East",
+    "model": "LW-F100",
+    "synthetic": true,
+    "sourceDevice": "S1F0QF3R",
+    "history": [
+      {
+        "id": "HIST-2254-1",
+        "date": "5/28/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 2496
+      },
+      {
+        "id": "HIST-2254-2",
+        "date": "5/27/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 2496
+      },
+      {
+        "id": "HIST-2254-3",
+        "date": "5/28/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 2496
+      }
+    ]
+  },
+  {
+    "id": "2255",
+    "name": "LinkWave service site 2255",
+    "zone": "Bengaluru South",
+    "model": "LW-P100",
+    "synthetic": true,
+    "sourceDevice": "S1F0QY11",
+    "history": [
+      {
+        "id": "HIST-2255-1",
+        "date": "1/19/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2255-2",
+        "date": "1/18/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2255-3",
+        "date": "1/19/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      }
+    ]
+  },
+  {
+    "id": "2256",
+    "name": "LinkWave service site 2256",
+    "zone": "Delhi North",
+    "model": "LW-R100",
+    "synthetic": true,
+    "sourceDevice": "S1F0RR35",
+    "history": [
+      {
+        "id": "HIST-2256-1",
+        "date": "5/8/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 200
+      },
+      {
+        "id": "HIST-2256-2",
+        "date": "5/7/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 200
+      },
+      {
+        "id": "HIST-2256-3",
+        "date": "5/8/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 200
+      }
+    ]
+  },
+  {
+    "id": "2257",
+    "name": "LinkWave service site 2257",
+    "zone": "Pune West",
+    "model": "LW-R200",
+    "synthetic": true,
+    "sourceDevice": "S1F0RRB1",
+    "history": [
+      {
+        "id": "HIST-2257-1",
+        "date": "1/5/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 64776
+      },
+      {
+        "id": "HIST-2257-2",
+        "date": "1/4/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 64776
+      },
+      {
+        "id": "HIST-2257-3",
+        "date": "1/5/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 64776
+      }
+    ]
+  },
+  {
+    "id": "2258",
+    "name": "LinkWave service site 2258",
+    "zone": "Jaipur Central",
+    "model": "LW-C100",
+    "synthetic": true,
+    "sourceDevice": "S1F0RSZP",
+    "history": [
+      {
+        "id": "HIST-2258-1",
+        "date": "4/21/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2258-2",
+        "date": "4/20/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2258-3",
+        "date": "4/21/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      }
+    ]
+  },
+  {
+    "id": "2259",
+    "name": "LinkWave service site 2259",
+    "zone": "Lucknow East",
+    "model": "LW-F100",
+    "synthetic": true,
+    "sourceDevice": "S1F0S2WJ",
+    "history": [
+      {
+        "id": "HIST-2259-1",
+        "date": "1/19/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 1184
+      },
+      {
+        "id": "HIST-2259-2",
+        "date": "1/18/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 1184
+      },
+      {
+        "id": "HIST-2259-3",
+        "date": "1/19/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 1184
+      }
+    ]
+  },
+  {
+    "id": "2260",
+    "name": "LinkWave service site 2260",
+    "zone": "Bengaluru South",
+    "model": "LW-P100",
+    "synthetic": true,
+    "sourceDevice": "S1F0S4CA",
+    "history": [
+      {
+        "id": "HIST-2260-1",
+        "date": "2/27/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 712
+      },
+      {
+        "id": "HIST-2260-2",
+        "date": "2/26/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 712
+      },
+      {
+        "id": "HIST-2260-3",
+        "date": "2/27/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 712
+      }
+    ]
+  },
+  {
+    "id": "2261",
+    "name": "LinkWave service site 2261",
+    "zone": "Delhi North",
+    "model": "LW-R100",
+    "synthetic": true,
+    "sourceDevice": "S1F0S4EG",
+    "history": [
+      {
+        "id": "HIST-2261-1",
+        "date": "7/14/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 9264
+      },
+      {
+        "id": "HIST-2261-2",
+        "date": "7/13/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 9264
+      },
+      {
+        "id": "HIST-2261-3",
+        "date": "7/14/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 9264
+      }
+    ]
+  },
+  {
+    "id": "2262",
+    "name": "LinkWave service site 2262",
+    "zone": "Pune West",
+    "model": "LW-R200",
+    "synthetic": true,
+    "sourceDevice": "S1F0S4T6",
+    "history": [
+      {
+        "id": "HIST-2262-1",
+        "date": "3/25/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2262-2",
+        "date": "3/24/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2262-3",
+        "date": "3/25/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      }
+    ]
+  },
+  {
+    "id": "2263",
+    "name": "LinkWave service site 2263",
+    "zone": "Jaipur Central",
+    "model": "LW-C100",
+    "synthetic": true,
+    "sourceDevice": "S1F0S57T",
+    "history": [
+      {
+        "id": "HIST-2263-1",
+        "date": "4/6/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2263-2",
+        "date": "4/5/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2263-3",
+        "date": "4/6/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      }
+    ]
+  },
+  {
+    "id": "2264",
+    "name": "LinkWave service site 2264",
+    "zone": "Lucknow East",
+    "model": "LW-F100",
+    "synthetic": true,
+    "sourceDevice": "S1F0S65X",
+    "history": [
+      {
+        "id": "HIST-2264-1",
+        "date": "7/9/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 160
+      },
+      {
+        "id": "HIST-2264-2",
+        "date": "7/8/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 128
+      },
+      {
+        "id": "HIST-2264-3",
+        "date": "7/9/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 160
+      }
+    ]
+  },
+  {
+    "id": "2265",
+    "name": "LinkWave service site 2265",
+    "zone": "Bengaluru South",
+    "model": "LW-P100",
+    "synthetic": true,
+    "sourceDevice": "S1F0T2LA",
+    "history": [
+      {
+        "id": "HIST-2265-1",
+        "date": "7/23/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 440
+      },
+      {
+        "id": "HIST-2265-2",
+        "date": "7/22/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 440
+      },
+      {
+        "id": "HIST-2265-3",
+        "date": "7/23/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 440
+      }
+    ]
+  },
+  {
+    "id": "2266",
+    "name": "LinkWave service site 2266",
+    "zone": "Delhi North",
+    "model": "LW-R100",
+    "synthetic": true,
+    "sourceDevice": "S1F0TQCV",
+    "history": [
+      {
+        "id": "HIST-2266-1",
+        "date": "2/18/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2266-2",
+        "date": "2/17/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2266-3",
+        "date": "2/18/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      }
+    ]
+  },
+  {
+    "id": "2267",
+    "name": "LinkWave service site 2267",
+    "zone": "Pune West",
+    "model": "LW-R200",
+    "synthetic": true,
+    "sourceDevice": "S1F10E6M",
+    "history": [
+      {
+        "id": "HIST-2267-1",
+        "date": "1/29/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 1080
+      },
+      {
+        "id": "HIST-2267-2",
+        "date": "1/6/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 1080
+      },
+      {
+        "id": "HIST-2267-3",
+        "date": "1/29/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 1080
+      }
+    ]
+  },
+  {
+    "id": "2268",
+    "name": "LinkWave service site 2268",
+    "zone": "Jaipur Central",
+    "model": "LW-C100",
+    "synthetic": true,
+    "sourceDevice": "S1F11MB0",
+    "history": [
+      {
+        "id": "HIST-2268-1",
+        "date": "1/29/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2268-2",
+        "date": "1/6/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2268-3",
+        "date": "1/29/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      }
+    ]
+  },
+  {
+    "id": "2269",
+    "name": "LinkWave service site 2269",
+    "zone": "Lucknow East",
+    "model": "LW-F100",
+    "synthetic": true,
+    "sourceDevice": "S1F13589",
+    "history": [
+      {
+        "id": "HIST-2269-1",
+        "date": "5/5/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2269-2",
+        "date": "5/4/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2269-3",
+        "date": "5/5/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      }
+    ]
+  },
+  {
+    "id": "2270",
+    "name": "LinkWave service site 2270",
+    "zone": "Bengaluru South",
+    "model": "LW-P100",
+    "synthetic": true,
+    "sourceDevice": "S1F135TN",
+    "history": [
+      {
+        "id": "HIST-2270-1",
+        "date": "7/30/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 21200
+      },
+      {
+        "id": "HIST-2270-2",
+        "date": "7/29/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 7504
+      },
+      {
+        "id": "HIST-2270-3",
+        "date": "7/30/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 21200
+      }
+    ]
+  },
+  {
+    "id": "2271",
+    "name": "LinkWave service site 2271",
+    "zone": "Delhi North",
+    "model": "LW-R100",
+    "synthetic": true,
+    "sourceDevice": "S1F136J0",
+    "history": [
+      {
+        "id": "HIST-2271-1",
+        "date": "5/5/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2271-2",
+        "date": "5/5/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2271-3",
+        "date": "5/6/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      }
+    ]
+  },
+  {
+    "id": "2272",
+    "name": "LinkWave service site 2272",
+    "zone": "Pune West",
+    "model": "LW-R200",
+    "synthetic": true,
+    "sourceDevice": "S1F13H80",
+    "history": [
+      {
+        "id": "HIST-2272-1",
+        "date": "4/17/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 10336
+      },
+      {
+        "id": "HIST-2272-2",
+        "date": "4/16/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 9536
+      },
+      {
+        "id": "HIST-2272-3",
+        "date": "4/17/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 10336
+      }
+    ]
+  },
+  {
+    "id": "2273",
+    "name": "LinkWave service site 2273",
+    "zone": "Jaipur Central",
+    "model": "LW-C100",
+    "synthetic": true,
+    "sourceDevice": "W1F03D4L",
+    "history": [
+      {
+        "id": "HIST-2273-1",
+        "date": "5/18/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 27856
+      },
+      {
+        "id": "HIST-2273-2",
+        "date": "5/17/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 13560
+      },
+      {
+        "id": "HIST-2273-3",
+        "date": "5/18/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 27856
+      }
+    ]
+  },
+  {
+    "id": "2274",
+    "name": "LinkWave service site 2274",
+    "zone": "Lucknow East",
+    "model": "LW-F100",
+    "synthetic": true,
+    "sourceDevice": "W1F03DP4",
+    "history": [
+      {
+        "id": "HIST-2274-1",
+        "date": "1/27/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2274-2",
+        "date": "1/26/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2274-3",
+        "date": "1/27/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      }
+    ]
+  },
+  {
+    "id": "2275",
+    "name": "LinkWave service site 2275",
+    "zone": "Bengaluru South",
+    "model": "LW-P100",
+    "synthetic": true,
+    "sourceDevice": "W1F08EDA",
+    "history": [
+      {
+        "id": "HIST-2275-1",
+        "date": "2/21/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2275-2",
+        "date": "2/20/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2275-3",
+        "date": "2/21/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      }
+    ]
+  },
+  {
+    "id": "2276",
+    "name": "LinkWave service site 2276",
+    "zone": "Delhi North",
+    "model": "LW-R100",
+    "synthetic": true,
+    "sourceDevice": "W1F0F6BN",
+    "history": [
+      {
+        "id": "HIST-2276-1",
+        "date": "1/22/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2276-2",
+        "date": "1/21/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2276-3",
+        "date": "1/22/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      }
+    ]
+  },
+  {
+    "id": "2277",
+    "name": "LinkWave service site 2277",
+    "zone": "Pune West",
+    "model": "LW-R200",
+    "synthetic": true,
+    "sourceDevice": "W1F0FKWW",
+    "history": [
+      {
+        "id": "HIST-2277-1",
+        "date": "5/19/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2277-2",
+        "date": "5/18/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2277-3",
+        "date": "5/19/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      }
+    ]
+  },
+  {
+    "id": "2278",
+    "name": "LinkWave service site 2278",
+    "zone": "Jaipur Central",
+    "model": "LW-C100",
+    "synthetic": true,
+    "sourceDevice": "W1F0FW0S",
+    "history": [
+      {
+        "id": "HIST-2278-1",
+        "date": "1/28/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2278-2",
+        "date": "1/27/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2278-3",
+        "date": "1/28/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      }
+    ]
+  },
+  {
+    "id": "2279",
+    "name": "LinkWave service site 2279",
+    "zone": "Lucknow East",
+    "model": "LW-F100",
+    "synthetic": true,
+    "sourceDevice": "W1F0GCAZ",
+    "history": [
+      {
+        "id": "HIST-2279-1",
+        "date": "6/18/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2279-2",
+        "date": "6/17/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      },
+      {
+        "id": "HIST-2279-3",
+        "date": "6/18/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 0
+      }
+    ]
+  },
+  {
+    "id": "2280",
+    "name": "LinkWave service site 2280",
+    "zone": "Bengaluru South",
+    "model": "LW-P100",
+    "synthetic": true,
+    "sourceDevice": "W1F0KCP2",
+    "history": [
+      {
+        "id": "HIST-2280-1",
+        "date": "5/9/2015",
+        "failure": 1,
+        "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 10392
+      },
+      {
+        "id": "HIST-2280-2",
+        "date": "5/10/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 10392
+      },
+      {
+        "id": "HIST-2280-3",
+        "date": "5/11/2015",
+        "failure": 0,
+        "summary": "Telemetry observation; no recorded failure.",
+        "source": "user-provided predictive_maintenance_dataset.csv",
+        "metric2": 10440
+      }
+    ]
+  }
+]

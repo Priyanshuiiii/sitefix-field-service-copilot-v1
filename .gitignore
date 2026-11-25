@@ -1,4 +1,5 @@
 node_modules/
+dist/
 .env
 .env.*
 !.env.example
@@ -8,3 +9,4 @@ tmp/
 __pycache__/
 .venv/
 data/raw/*.csv
+artifacts/

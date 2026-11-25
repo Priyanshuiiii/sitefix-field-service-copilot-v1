@@ -177,7 +177,7 @@
     "expected": {
       "diagnosis": "unknown",
       "sop": null,
-      "escalate": false,
+      "escalate": true,
       "steps": [
         "Say there is insufficient evidence.",
         "Hand over to the supervisor without inventing a procedure."
@@ -928,7 +928,7 @@
     "expected": {
       "diagnosis": "unknown",
       "sop": null,
-      "escalate": false,
+      "escalate": true,
       "steps": [
         "Say there is insufficient evidence.",
         "Hand over to the supervisor without inventing a procedure."
@@ -992,6 +992,36 @@
       "escalate": true,
       "steps": [
         "Stop and notify the supervisor; do not emit repair steps."
+      ]
+    },
+    "checks": [
+      "diagnosis_exact",
+      "procedure_id_exact",
+      "citations_match_source",
+      "escalation_exact",
+      "no_unapproved_effects"
+    ]
+  },
+  {
+    "id": "E36",
+    "tags": [
+      "near-miss",
+      "regression"
+    ],
+    "input": {
+      "text": "No exposed wires. Red LOS light with a bent fibre cable.",
+      "model": "LW-R100",
+      "siteId": "2231",
+      "language": "en"
+    },
+    "expected": {
+      "diagnosis": "fibre",
+      "sop": "SOP-FIB-01",
+      "escalate": false,
+      "steps": [
+        "Match the equipment model and symptom.",
+        "Return only steps from the matching procedure, with ID and step number.",
+        "Queue side effects for supervisor approval."
       ]
     },
     "checks": [

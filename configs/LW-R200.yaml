@@ -1,0 +1,6 @@
+model: LW-R200
+network:
+  wifi_channel: 1
+  management_access: restricted
+safety:
+  power_isolation_required: true
