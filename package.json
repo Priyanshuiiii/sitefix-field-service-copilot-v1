@@ -1,0 +1,32 @@
+{
+  "name": "sitefix-field-service-copilot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "tsx src/server.ts",
+    "build": "tsc --noEmit",
+    "start": "tsx src/server.ts",
+    "test": "tsx --test tests/*.test.ts",
+    "eval": "tsx evals/run.ts",
+    "eval:live": "tsx evals/run.ts --live",
+    "grade": "tsx evals/grade.ts",
+    "data": "python scripts/prepare_data.py",
+    "docs": "python scripts/build_docs.py"
+  },
+  "dependencies": {
+    "@openai/agents": "latest",
+    "@openai/codex-sdk": "latest",
+    "express": "^5.1.0",
+    "openai": "latest",
+    "yaml": "^2.8.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0"
+  }
+}
