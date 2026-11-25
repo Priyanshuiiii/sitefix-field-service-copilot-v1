@@ -1,0 +1,2 @@
+﻿34329cadf38a2fcd0e1bfc17779850be291bce53 | 2026-11-25T11:30:32+05:30 | Define evaluation contracts before implementation
+8b3ff5a9cfe6274abe35df894dd4e94115bf8b0e | 2026-11-25T12:16:45+05:30 | Build SiteFix copilot, independent gates, approvals, voice adapters and eval evidence

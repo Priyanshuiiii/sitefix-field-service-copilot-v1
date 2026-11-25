@@ -6,7 +6,7 @@ from pathlib import Path
 import zipfile
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'artifacts';OUT.mkdir(exist_ok=True)
-files=['README.md','package.json','package-lock.json','tsconfig.json','.gitignore','requirements-docs.txt','design_note.pdf','readout.pdf','reflection.md','demo_link.txt']
+files=['README.md','package.json','package-lock.json','tsconfig.json','.gitignore','.gitattributes','requirements-docs.txt','design_note.pdf','readout.pdf','reflection.md','demo_link.txt']
 directories=['src','public','configs','docs','tests','scripts','evals','data']
 with zipfile.ZipFile(OUT/'sitefix-assignment.zip','w',zipfile.ZIP_DEFLATED) as z:
     for file in files:
