@@ -1,5 +1,6 @@
 const $=s=>document.querySelector(s);
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const webhookLabel=e=>({'not-configured':'webhook not configured','pending':'webhook pending','sending':'webhook sending','delivered':'webhook delivered','failed':'webhook failed; local queue kept'}[e?.status]??'webhook status unknown');
 let bootstrap,run,photo,photoName,knowledge=[],approvals=[],recording=false,recorder,mediaStream,activeAudio,recognition,requestStarted=0;
 const api=async(url,options={})=>{
   const response=await fetch(url,{...options,headers:{'Content-Type':'application/json','x-sitefix-client':'local-ui',...options.headers}});
@@ -85,7 +86,7 @@ async function loadApprovals(){
     return `<article class="approval-item"><h3>${escape(a.action.type.replaceAll('_',' '))}<span class="status ${escape(a.status)}">${escape(a.status)}</span></h3><div class="approval-meta">${escape(a.id)} · Job ${escape(a.runId.slice(0,8))}</div><div class="approval-payload">${escape(JSON.stringify(a.action))}</div>${result?.diff!==undefined?`<pre>${escape(result.diff)}</pre><p class="helper">${escape(result.validation)} · ${escape(result.provider)} · host validation passed</p>`:''}${a.reason?`<p class="muted">${escape(a.reason)}</p>`:''}${a.status==='pending'?`<div class="approval-actions"><button class="button primary" data-approve="${escape(a.id)}">${a.action.type==='apply_config_change'?'Approve reviewed diff':'Approve request'}</button><button class="button secondary" data-reject="${escape(a.id)}">Reject</button></div>`:''}</article>`;
   }).join(''):'<div class="empty-state"><h3>No pending decisions.</h3><p>Actions requested from a job will appear here for review.</p></div>';
   const notes=await api('/api/notifications');
-  $('#notifications-list').innerHTML=notes.length?notes.slice().reverse().map(n=>`<div class="approval-item"><strong>${escape(n.reason)}</strong><div class="approval-meta">${escape(n.at)} · ${escape(n.traceId)} · local queue</div></div>`).join(''):'<p class="muted">No safety handovers recorded.</p>';
+  $('#notifications-list').innerHTML=notes.length?notes.slice().reverse().map(n=>`<div class="approval-item"><strong>${escape(n.reason)}</strong><div class="approval-meta">${escape(n.at)} · ${escape(n.traceId)} · local queue · ${escape(webhookLabel(n.external))}</div></div>`).join(''):'<p class="muted">No safety handovers recorded.</p>';
 }
 async function decide(id,approve){
   const buttons=document.querySelectorAll(`[data-approve="${id}"],[data-reject="${id}"]`);buttons.forEach(b=>b.disabled=true);
@@ -135,7 +136,7 @@ async function stopRecording(){
 async function toggleVoice(){
   if(recording){await stopRecording();return;}
   cancelSpeech();
-  if(photo)throw Error('Submit the attached photo with a text report first.');
+  if(run&&photo)throw Error('Start a new job to attach a new photo.');
   if(bootstrap.mode==='demo'){
     const SpeechRecognition=window.SpeechRecognition??window.webkitSpeechRecognition;
     if(!SpeechRecognition)throw Error('This browser has no speech recognition. Use text or live OpenAI voice mode.');
@@ -154,9 +155,10 @@ async function toggleVoice(){
       clearTimeout(recordingTimeout);mediaStream.getTracks().forEach(t=>t.stop());busy(true);requestStarted=performance.now();
       try{
         const blob=new Blob(chunks,{type:mime});if(blob.size>8_000_000)throw Error('Recording too large; keep reports under one minute.');
-        const response=await fetch('/api/voice/intake',{method:'POST',headers:{'Content-Type':mime,'x-sitefix-client':'local-ui','x-site-id':$('#site').value,'x-device-model':$('#model').value,'x-language':$('#language').value==='hi'?'hi':'en',...(run?{'x-run-id':run.id}:{})},body:blob});
+        const photoToken=photo?(await post('/api/photos/stage',{photo})).token:undefined;
+        const response=await fetch('/api/voice/intake',{method:'POST',headers:{'Content-Type':mime,'x-sitefix-client':'local-ui','x-site-id':$('#site').value,'x-device-model':$('#model').value,'x-language':$('#language').value==='hi'?'hi':'en',...(run?{'x-run-id':run.id}:{}),...(photoToken?{'x-photo-token':photoToken}:{})},body:blob});
         if(!response.ok)throw Error((await response.json()).error);
-        run=await response.json();renderRun();await loadApprovals();await playSpeech(requestStarted);
+        run=await response.json();clearPhoto();renderRun();await loadApprovals();await playSpeech(requestStarted);
       }catch(e){toast(e.message);}finally{busy(false);$('#voice-status').textContent='AI-generated voice · OpenAI';}
     };
     const recordingTimeout=setTimeout(()=>{if(recorder.state==='recording')stopRecording();},60000);

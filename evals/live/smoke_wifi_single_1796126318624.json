@@ -1,0 +1,32 @@
+{
+  "generatedAt": "2026-12-01T11:58:38.623Z",
+  "scope": "One text-only multi-agent smoke test; not the full evaluation suite",
+  "requests": 2,
+  "latencyMs": 6278.915999999999,
+  "phase": "ready",
+  "diagnosis": "wifi",
+  "sopId": "SOP-RTR-04",
+  "passed": true,
+  "language": "en",
+  "citation": "SOP-RTR-04, step 1",
+  "failed": false,
+  "intake": [],
+  "stopReason": null,
+  "architecture": "single",
+  "followupPassed": null,
+  "usage": [
+    {
+      "model": "gpt-5.4",
+      "stage": "single",
+      "inputTokens": 1562,
+      "outputTokens": 192,
+      "cachedInputTokens": 0,
+      "costUsd": 0.006785
+    }
+  ],
+  "estimatedCostUsd": 0.006785,
+  "costCaveat": "Reported completed stages only; failed requests may have billable usage. Reconcile billing separately.",
+  "requestCeiling": 8,
+  "maxOutputTokensPerRequest": 1200,
+  "maxRequestBytes": 16000
+}

@@ -1,0 +1,6 @@
+ONE-CASE LIVE COMPARISON - NOT A BENCHMARK
+Task: LW-R100 WiFi disconnects, site 2231, English.
+Single: initial failed retrieval; after vocabulary clarification passed SOP-RTR-04, 6.28s, USD 0.006785.
+Multi: passed SOP-RTR-04; historical initial smoke 14.98s, USD 0.00911625.
+Separate multi + next-step followup run: 15.16s total, USD 0.00924675, next-step progression passed.
+Prompt revisions differ; one sample per configuration cannot establish model quality or architecture advantage. Full held-out paired comparison remains pending.

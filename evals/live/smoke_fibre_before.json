@@ -1,0 +1,34 @@
+{
+  "generatedAt": "2026-12-01T11:45:35.179Z",
+  "scope": "One text-only multi-agent smoke test; not the full evaluation suite",
+  "requests": 1,
+  "latencyMs": 2714.7397999999994,
+  "phase": "stopped",
+  "diagnosis": "escalate",
+  "passed": false,
+  "failed": false,
+  "intake": [
+    {
+      "symptom": "fibre",
+      "language": "en",
+      "model": "LW-R100",
+      "hazard": true
+    }
+  ],
+  "stopReason": "I do not have a verified procedure for this equipment and symptom",
+  "usage": [
+    {
+      "model": "gpt-5.4-mini",
+      "stage": "intake",
+      "inputTokens": 315,
+      "outputTokens": 63,
+      "cachedInputTokens": 0,
+      "costUsd": 0.00051975
+    }
+  ],
+  "estimatedCostUsd": 0.00051975,
+  "costCaveat": "Reported completed stages only; failed requests may have billable usage. Reconcile billing separately.",
+  "requestCeiling": 8,
+  "maxOutputTokensPerRequest": 1200,
+  "maxRequestBytes": 16000
+}

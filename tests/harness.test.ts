@@ -8,6 +8,63 @@ import { Store } from '../src/store.js';
 import { inputSchema, actionSchema } from '../src/types.js';
 import { citationsValid } from '../evals/check.js';
 import { validateTemplate, templateText } from '../src/codex.js';
+import { demoFollowupIntent, followupEffect } from '../src/followup.js';
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
+import type { RunState } from '../src/types.js';
+
+const routerRun=(model:string,sopId:string)=>({input:{text:'x',model,siteId:'2231',language:'en'},diagnosis:'fibre',sopId}) as unknown as Pick<RunState,'input'|'diagnosis'|'sopId'>;
+test('follow-up effects use harness-selected part and template values only',()=>{
+  assert.deepEqual(followupEffect('order_part',routerRun('LW-R200','SOP-FIB-02'),'order'),{kind:'action',action:{type:'order_part',partId:'PATCH-LC',quantity:1}});
+  assert.deepEqual(followupEffect('propose_config_change',routerRun('LW-R100','SOP-RTR-04'),'config'),{kind:'action',action:{type:'propose_config_change',template:'LW-R100',channel:6}});
+  assert.deepEqual(followupEffect('propose_config_change',routerRun('LW-C100','SOP-CAB-01'),'config'),{kind:'none'});
+});
+test('demo follow-up classifier maps English and Hindi requests',()=>{
+  assert.equal(demoFollowupIntent('Prepare the ticket update'),'update_ticket');
+  assert.equal(demoFollowupIntent('पुर्जा उपलब्ध है?'),'check_inventory');
+  assert.equal(demoFollowupIntent('next'),'next_step');
+});
+test('follow-up order request queues a pending approval with the harness part ID',async()=>{
+  const h=new Harness(new Store(),'demo');
+  const r=await h.start({text:'Red LOS light with bent fibre cable',model:'LW-R200',siteId:'2231',language:'en'});
+  const after=await h.followup(r.id,'Order a patch cord');
+  const orders=Object.values(h.store.state.approvals).filter(a=>a.runId===r.id&&a.action.type==='order_part');
+  assert.equal(orders.length,1);assert.equal(orders[0].status,'pending');assert.equal(orders[0].action.type==='order_part'&&orders[0].action.partId,'PATCH-LC');
+  const intents=after.events.filter(e=>e.type==='followup_intent').map(e=>(e.detail as {intent:string}).intent);
+  assert.equal(intents.at(-1),'order_part');
+});
+function listen(status:number){
+  return new Promise<{url:string;bodies:string[];close:()=>Promise<void>}>(resolve=>{
+    const bodies:string[]=[];
+    const server=createServer((req,res)=>{let data='';req.on('data',c=>data+=c);req.on('end',()=>{bodies.push(data);res.statusCode=status;res.end();});});
+    server.listen(0,'127.0.0.1',()=>{const {port}=server.address() as AddressInfo;resolve({url:`http://127.0.0.1:${port}/handover`,bodies,close:()=>new Promise(done=>server.close(()=>done()))});});
+  });
+}
+const hazardInput={text:'There are exposed wires',model:'LW-R100',siteId:'2231',language:'en' as const};
+test('supervisor handover is POSTed to the webhook and marked delivered',async()=>{
+  const hook=await listen(200);
+  try{
+    const h=new Harness(new Store(),'demo',true,hook.url);
+    await h.start(hazardInput);
+    const [note]=h.store.state.notifications;
+    assert.equal(note.external?.status,'delivered');assert.equal(note.external?.attempts,1);
+    assert.equal(hook.bodies.length,1);assert.equal(JSON.parse(hook.bodies[0]).id,note.id);
+  }finally{await hook.close();}
+});
+test('failed webhook keeps the local handover and records the error',async()=>{
+  const hook=await listen(500);
+  try{
+    const h=new Harness(new Store(),'demo',true,hook.url);
+    const r=await h.start(hazardInput);
+    const [note]=h.store.state.notifications;
+    assert.equal(r.escalated,true);assert.equal(note.external?.status,'failed');assert.equal(note.external?.lastError,'HTTP 500');
+  }finally{await hook.close();}
+});
+test('handover without a configured webhook is recorded as not-configured',async()=>{
+  const h=new Harness(new Store(),'demo',true,'');
+  await h.start(hazardInput);
+  assert.equal(h.store.state.notifications[0].external?.status,'not-configured');
+});
 
 const fault={text:'Red LOS light with bent fibre cable',model:'LW-R100',siteId:'2231',language:'en' as const};
 test('model near miss selects the distinct LW-R200 procedure',async()=>{

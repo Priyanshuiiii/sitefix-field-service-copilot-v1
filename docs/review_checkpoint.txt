@@ -1,0 +1,12 @@
+REVIEW CHECKPOINT - 1 December 2026
+Reviewed agent, follow-up, webhook, photo/audio staging, API, UI and eval changes against approval/safety contracts.
+Fixed single-agent retrieval vocabulary after an actual failed live WiFi sample; preserved failure and passing retest.
+Corrected bootstrap limitation text for optional supervisor webhook.
+Build and 22 behavioural tests pass; offline 36-case suite rerun before packaging.
+Local webhook success/failure/unconfigured checks pass. No external endpoint supplied.
+Live next-step follow-up passed. One single-agent WiFi retest passed in 6.28s at USD 0.006785; multi-agent earlier smoke passed in about 15s. Different runs/prompt revisions and one case: no general superiority claim.
+Vision SDK recognized D-Link from equipment-11.jpg; not an end-to-end hazard benchmark.
+TTS produced 158444 WAV bytes; STT transcribed the synthetic fixture accurately, including Wi-Fi punctuation. Not microphone/playback QA.
+PDFs regenerated and all three pages visually inspected; no clipping or overlap observed.
+Known prototype limits: staged photos are in-memory; webhook delivery is awaited after local commit and is not a durable background outbox; coding execution has no enforced per-task spending cap. Production isolation/identity/storage remain out of scope.
+BLOCKED: browser UI bridge, real microphone recording, Codex budget/isolation verification, 20+ human labels, external webhook URL, private Git remote.

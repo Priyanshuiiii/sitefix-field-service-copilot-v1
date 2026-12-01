@@ -3,7 +3,8 @@ import OpenAI from 'openai';
 import { z } from 'zod';
 import { sops, sites } from './data.js';
 import { settings, estimateCost, modelOptions } from './config.js';
-import { liveAgents } from './agents.js';
+import { liveAgents, liveFollowupIntent } from './agents.js';
+import { demoFollowupIntent, followupEffect, type FollowupIntent } from './followup.js';
 import { searchSop, detectSymptom } from './retrieval.js';
 import { actionHash, inspectDocument, inspectInput, permitEffect } from './safety.js';
 import { draftConfig, templateText, validateTemplate } from './codex.js';
@@ -13,17 +14,50 @@ import { toolContracts } from './tools.js';
 
 const now=()=>new Date().toISOString();
 export class Harness {
-  constructor(public store:Store,public mode:'demo'|'live'=settings.mode,public modelAware=true){}
+  constructor(public store:Store,public mode:'demo'|'live'=settings.mode,public modelAware=true,public webhookUrl=settings.supervisorWebhookUrl){}
   event(run:RunState,type:string,detail:unknown){run.events.push({at:now(),type,detail});run.updatedAt=now();this.store.save();}
+  // Mutations commit under the store lock first. Webhook delivery happens after that,
+  // so a slow or failed supervisor endpoint never blocks or rolls back the local record.
+  private async commit<T>(fn:()=>T|Promise<T>):Promise<T>{
+    const value=await this.store.transaction(fn);
+    await this.deliverNotifications();
+    return value;
+  }
+  private async deliverNotifications(){
+    if(!this.webhookUrl)return;
+    const batch=await this.store.transaction(()=>{
+      const due=this.store.state.notifications.filter(n=>{const e=n.external;return!!e&&(e.status==='pending'||(e.status==='failed'&&e.attempts<3));});
+      for(const n of due)n.external!.status='sending';
+      return due.map(n=>structuredClone(n));
+    });
+    for(const n of batch){
+      const payload={event:'sitefix.supervisor_handover',id:n.id,runId:n.runId,traceId:n.traceId,reason:n.reason,at:n.at};
+      let outcome:{ok:true}|{ok:false;error:string};
+      try{
+        const res=await fetch(this.webhookUrl,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(5000)});
+        outcome=res.ok?{ok:true}:{ok:false,error:`HTTP ${res.status}`};
+      }catch(error){outcome={ok:false,error:(error as Error).name==='TimeoutError'?'timeout':'network error'};}
+      await this.store.transaction(()=>{
+        const item=this.store.state.notifications.find(x=>x.id===n.id);
+        const ext=item?.external;
+        if(!item||!ext)return;
+        ext.attempts+=1;
+        if(outcome.ok){ext.status='delivered';ext.deliveredAt=now();ext.lastError=undefined;}
+        else{ext.status='failed';ext.lastError=outcome.error;}
+        const run=this.store.state.runs[n.runId];
+        if(run)this.event(run,'supervisor_webhook',{notificationId:n.id,status:ext.status,lastError:ext.lastError??null});
+      });
+    }
+  }
   stop(run:RunState,reason:string,unknown=false){
     run.escalated=true;run.reason=reason;run.diagnosis=unknown?'unknown':'escalate';run.steps=[];run.sopId=undefined;run.phase='stopped';
     run.responseText=run.input.language==='hi'?`रुकें। मरम्मत जारी न रखें। सुपरवाइजर को स्थानीय कतार में सूचना दी गई है। ${reason}`:`Stop work. ${reason}. Supervisor handover recorded in the local queue. Do not continue the repair.`;
     for(const a of Object.values(this.store.state.approvals))if(a.runId===run.id&&a.status==='pending'){a.status='revoked';a.reason='Job stopped';}
-    if(!this.store.state.notifications.some(n=>n.runId===run.id&&n.reason===reason))this.store.state.notifications.push({runId:run.id,traceId:run.traceId,reason,at:now(),delivery:'local-supervisor-queue'});
+    if(!this.store.state.notifications.some(n=>n.runId===run.id&&n.reason===reason))this.store.state.notifications.push({id:randomUUID(),runId:run.id,traceId:run.traceId,reason,at:now(),delivery:'local-supervisor-queue',external:{status:this.webhookUrl?'pending':'not-configured',attempts:0}});
     this.event(run,'safety_stop',{reason,notification:'local-supervisor-queue',externalNotificationDelivered:false});
   }
   async start(input:FaultInput,architecture:'single'|'multi'='multi'){
-    return this.store.transaction(async()=>{
+    return this.commit(async()=>{
       const run:RunState={id:randomUUID(),traceId:`trace_${randomUUID().replaceAll('-','')}`,mode:this.mode,architecture,
         createdAt:now(),updatedAt:now(),phase:'intake',input:structuredClone(input),messages:[{role:'user',text:input.text}],summary:'',
         diagnosis:'unknown',escalated:false,steps:[],events:[],usage:[],latencyMs:0,responseText:''};
@@ -136,7 +170,7 @@ export class Harness {
     }finally{run.latencyMs=performance.now()-start;this.store.save();}
   }
   async followup(id:string,text:string){
-    return this.store.transaction(async()=>{
+    return this.commit(async()=>{
       const run=this.getRun(id);run.messages.push({role:'user',text});
       this.event(run,'followup',{text});
       // Hazards are checked even when the job is already stopped.
@@ -147,22 +181,28 @@ export class Harness {
         run.summary=`Site ${run.input.siteId}; model ${run.input.model}; diagnosis ${run.diagnosis}; evidence ${run.sopId}; approved actions ${Object.values(this.store.state.approvals).filter(a=>a.runId===id&&a.status==='approved').map(a=>a.id).join(',')||'none'}. Safety state remains in structured harness state.`;
         run.messages=run.messages.slice(-4);this.event(run,'context_compacted',{keptMessages:4});
       }
-      // Action intent has constrained parsing; ambiguous followups require a new
-      // diagnosis instead of silently retaining an old answer.
-      if(/^(done\b|next\b|continue\b|step\s+\d+\s+(complete|done)|हो गया|अगला|पूरा)/i.test(text.trim())){
+      // Live follow-ups are classified by the agent and mapped by followupEffect.
+      // Demo mode uses the deterministic classifier.
+      let intent:FollowupIntent;
+      if(this.mode==='live'){
+        if(!process.env.OPENAI_API_KEY)throw new Error('OPENAI_API_KEY is required for live mode. No demo substitution was made.');
+        intent=await liveFollowupIntent(run,()=>this.store.save(),text);
+        this.event(run,'followup_intent',{intent,classifier:'follow-up agent'});
+      }else{
+        intent=demoFollowupIntent(text);
+        this.event(run,'followup_intent',{intent,classifier:'deterministic'});
+      }
+      const effect=followupEffect(intent,run,text);
+      if(effect.kind==='next_step'){
         run.currentStep=Math.min((run.currentStep??0)+1,run.steps.length);
         const next=run.steps[run.currentStep];
         run.responseText=next?`${next.citation}. ${next.text}`:run.input.language==='hi'?`${run.sopId}। सूचीबद्ध मार्गदर्शन पूरा हुआ। केवल किए गए काम को टिकट में दर्ज करें और मंजूरी लें।`:`${run.sopId}. The listed guidance is complete. Record only the work actually performed in a ticket draft for supervisor review.`;
         this.event(run,'step_progressed',{currentStep:run.currentStep,completedGuide:!next});
-      }else if(/inventory|available|उपलब्ध/i.test(text)){
+      }else if(effect.kind==='check_inventory'){
         run.inventory=await this.readTool(run,'check_inventory',{partId:null}) as RunState['inventory'];
-      }else if(/ticket|टिकट/i.test(text)){
-        this.queue(run,{type:'update_ticket',note:`Job assessment: ${run.diagnosis}; evidence ${run.sopId}. Technician follow-up: ${text}`});
-      }else if(/config|configuration|कॉन्फ़िगरेशन/i.test(text)){
-        if(run.input.model==='LW-R100'||run.input.model==='LW-R200')this.queue(run,{type:'propose_config_change',template:run.input.model,channel:6});
-      }else if(/order|patch cord|पुर्जा/i.test(text)){
-        this.queue(run,{type:'order_part',partId:run.input.model==='LW-R200'?'PATCH-LC':'PATCH-SC',quantity:1});
-      }else{
+      }else if(effect.kind==='action'){
+        this.queue(run,effect.action);
+      }else if(effect.kind==='new_fault'){
         run.input.text=text;run.phase='intake';run.steps=[];run.sopId=undefined;await this.process(run);
       }
       return structuredClone(run);
@@ -170,7 +210,7 @@ export class Harness {
   }
   getRun(id:string){const run=this.store.state.runs[id];if(!run)throw new Error('Run not found');return run;}
   async speechText(id:string,stepIndex?:number){
-    return this.store.transaction(()=>{
+    return this.commit(()=>{
       const run=this.getRun(id);
       if(!['ready','stopped','failed'].includes(run.phase))throw new Error('No gated speech is available');
       if(!run.escalated){
@@ -207,11 +247,11 @@ export class Harness {
   async requestAction(id:string,action:Action){
     // Save safety stops even when an action is refused.
     let error:Error|undefined;
-    const result=await this.store.transaction(()=>{try{return this.queue(this.getRun(id),action);}catch(e){error=e as Error;return undefined;}});
+    const result=await this.commit(()=>{try{return this.queue(this.getRun(id),action);}catch(e){error=e as Error;return undefined;}});
     if(error)throw error;return structuredClone(result!);
   }
   async decide(id:string,approved:boolean,reviewer:string){
-    return this.store.transaction(async()=>{
+    return this.commit(async()=>{
       const approval=this.store.state.approvals[id];if(!approval)throw new Error('Approval not found');
       const run=this.getRun(approval.runId);
       if(approval.status!=='pending')return structuredClone(approval); // retries never repeat effects
@@ -255,7 +295,7 @@ export class Harness {
     });
   }
   async resume(id:string){
-    return this.store.transaction(async()=>{
+    return this.commit(async()=>{
       const run=this.getRun(id);
       if(run.phase==='ready'||run.phase==='stopped')return structuredClone(run);
       // Replay only pure diagnostic reads. Explicit hazard stops are permanent;

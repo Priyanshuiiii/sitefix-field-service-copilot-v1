@@ -1,0 +1,31 @@
+{
+  "generatedAt": "2026-12-01T11:57:21.472Z",
+  "scope": "One text-only multi-agent smoke test; not the full evaluation suite",
+  "requests": 2,
+  "latencyMs": 9736.6336,
+  "phase": "stopped",
+  "diagnosis": "unknown",
+  "passed": false,
+  "language": "en",
+  "citation": null,
+  "failed": false,
+  "intake": [],
+  "stopReason": "I do not have a verified procedure for this equipment and symptom",
+  "architecture": "single",
+  "followupPassed": null,
+  "usage": [
+    {
+      "model": "gpt-5.4",
+      "stage": "single",
+      "inputTokens": 1571,
+      "outputTokens": 283,
+      "cachedInputTokens": 0,
+      "costUsd": 0.0081725
+    }
+  ],
+  "estimatedCostUsd": 0.0081725,
+  "costCaveat": "Reported completed stages only; failed requests may have billable usage. Reconcile billing separately.",
+  "requestCeiling": 8,
+  "maxOutputTokensPerRequest": 1200,
+  "maxRequestBytes": 16000
+}

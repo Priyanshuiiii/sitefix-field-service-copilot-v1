@@ -2,7 +2,7 @@
 
 A local assignment implementation for fictional LinkWave equipment: English/Hindi fault intake, model-specific cited procedures, an external safety gate, supervisor approvals, persistent traces and configuration diffs.
 
-**Status:** runnable offline prototype with real OpenAI integration code. Offline correctness is **36/36**; this is deterministic contract evidence, **not a live model-quality claim**. No OpenAI credential was present during implementation, so live Agents, vision, voice, Codex and model-grader performance still require verification. The UI could not be visually verified because the computer/browser bridge was unavailable.
+**Status:** runnable offline prototype with real OpenAI integration code. Offline correctness is **36/36**; this is deterministic contract evidence, **not a live model-quality claim**. Initial live text smoke checks now exist in `evals/live/`: WiFi completed all three stages, and bent fibre passed a retest after clarifying intake hazard criteria; the original false escalation is preserved. Vision, voice, Codex and model-grader performance still require verification. The UI could not be visually verified because the computer/browser bridge was unavailable.
 
 ## Run in under 15 minutes
 
@@ -41,7 +41,7 @@ Tests cover model-specific retrieval, malicious SOP quarantine, approval replay 
 
 ## Enable the real OpenAI path
 
-Use an environment variable or your organisation's secret store **outside this repository**. Do not paste keys into source files, commit them, or put them into the browser. The app deliberately does not load a repository `.env` file. In a fresh PowerShell terminal, with your project credentials already injected:
+Use an environment variable or your organisation's secret store **outside this repository**. Do not paste keys into source files, commit them, or put them into the browser. The npm commands load an optional local `.env` file, which is excluded from Git and submission archives. Keep it private. In a fresh PowerShell terminal, with your project credentials already injected:
 
 ```powershell
 $env:SITEFIX_MODE = 'live'
@@ -159,11 +159,11 @@ State defaults to `.runtime/harness/state.json`; override with `SITEFIX_STATE_DI
 
 ## Explicit simulation and gap list
 
-- **Always local simulations:** inventory, supplier orders, ticket backend, supervisor notifications, device deployment, effective-template application and demo role switching. No SMS or call is actually placed.
+- **Always local simulations:** inventory, supplier orders, ticket backend, device deployment, effective-template application and demo role switching. Supervisor notifications stay local unless an optional webhook is configured; external delivery remains unverified. No SMS or call is actually placed.
 - **Demo only:** deterministic symptom classifier and agent pipeline, scripted simulated users, browser speech and deterministic config candidate. No live inference or model accuracy is implied.
 - **Retrieval:** exact model/symptom/language filters followed by a local TF-IDF vector index. This is an inspectable lexical embedding model, not a neural semantic model. The live diagnosis agent can interpret free language; offline vocabulary is deliberately small.
 - **Guardrails:** explicit code rules and source-bound output, not a comprehensive semantic hazard detector. Unknown and failed cases hand over; production needs validated independent review and a real supervisor delivery integration.
-- **Not completed:** live API smoke/evals, verified audio latency/cost, personal grader labels/calibration, SOP sign-off, source dataset licence review, demo recording/upload, private remote repository creation, and your personal reflection.
+- **Not completed:** full live evaluations (English WiFi/fibre and Hindi text smoke checks have passed), verified audio latency/cost, personal grader labels/calibration, SOP sign-off, source dataset licence review, demo recording/upload, private remote repository creation, and your personal reflection.
 - **Visual verification:** HTTP/backend and JavaScript checks completed; the computer/browser access bridge prevented interactive UI and microphone verification.
 
 See [the submission checklist](docs/submission_checklist.md) and [demo walkthrough](docs/demo_script.md). Nothing has been published or sent to the named assessor.

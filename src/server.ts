@@ -1,5 +1,5 @@
 import express from 'express';
-import { timingSafeEqual } from 'node:crypto';
+import { randomUUID, timingSafeEqual } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import OpenAI, { toFile } from 'openai';
@@ -40,7 +40,7 @@ app.get('/api/bootstrap',(_req,res)=>res.json({mode:settings.mode,sites:sites.ma
   models:[...new Set(sops.filter(s=>s.id!=='SOP-UNSAFE-99').map(s=>s.model))],tools:jsonToolContracts,
   pendingHumanReview:sops.filter(s=>s.reviewStatus.includes('requires')).length,
   openaiConfigured:!!process.env.OPENAI_API_KEY,supervisorAuth:settings.mode==='live',
-  limitations:['Inventory, orders, ticketing and supervisor notifications use a local simulation.','Procedures are AI drafts for fictional equipment, pending human review.','Demo results do not measure model quality.']}));
+  limitations:['Inventory, orders and ticketing use local simulations. Supervisor handovers use a local queue and optional webhook.','Procedures are AI drafts for fictional equipment, pending human review.','Demo results do not measure model quality.']}));
 app.get('/api/knowledge',(_req,res)=>res.json(sops.map(s=>({...s,quarantined:!!inspectDocument(s.steps.join(' '))}))));
 app.get('/api/photos',(_req,res)=>res.json(readJson('data/photos/sources.json')));
 app.get('/api/sites/:id', (req,res)=>{const site=sites.find(s=>s.id===req.params.id);res.status(site?200:404).json(site??{error:'Site not found'});});
@@ -65,16 +65,36 @@ app.get('/api/evals',(_req,res)=>{
   const file=path.join(ROOT,'evals/summary.json');
   res.json(existsSync(file)?readJson('evals/summary.json'):{status:'not-run',message:'Run npm run eval to generate evidence.'});
 });
+// Photos are staged separately so the audio body stays a raw binary upload.
+// Tokens are single-use and expire after 10 minutes.
+const stagedPhotos=new Map<string,{photo:string;expiresAt:number}>();
+app.post('/api/photos/stage',(req,res)=>{
+  const {photo}=z.object({photo:inputSchema.shape.photo.unwrap()}).parse(req.body);
+  const now=Date.now();
+  for(const [token,entry] of stagedPhotos)if(entry.expiresAt<now)stagedPhotos.delete(token);
+  const token=randomUUID();
+  stagedPhotos.set(token,{photo,expiresAt:now+10*60_000});
+  res.json({token});
+});
+function takeStagedPhoto(token:string|undefined){
+  if(!token)return undefined;
+  const entry=stagedPhotos.get(token);
+  stagedPhotos.delete(token);
+  if(!entry||entry.expiresAt<Date.now())throw new Error('Photo expired or not found. Attach the photo again.');
+  return entry.photo;
+}
 app.post('/api/voice/intake',express.raw({type:['audio/webm','audio/ogg','audio/mp4','audio/wav'],limit:'8mb'}),async(req,res)=>{
   if(settings.mode!=='live')throw new Error('OpenAI speech input requires live mode. Demo voice uses the labelled browser fallback.');
   if(!Buffer.isBuffer(req.body)||!req.body.length)throw new Error('Audio body required');
   const siteId=req.header('x-site-id')??'2231';const model=req.header('x-device-model')??'LW-R100';
   const language=z.enum(['en','hi']).parse(req.header('x-language')??'en');
   const started=performance.now();
+  const photo=takeStagedPhoto(req.header('x-photo-token'));
+  if(photo&&req.header('x-run-id'))throw new Error('Start a new job to attach a new photo.');
   const mime=req.header('content-type')?.split(';')[0]??'audio/webm';
   const ext:Record<string,string>={'audio/webm':'webm','audio/ogg':'ogg','audio/mp4':'m4a','audio/wav':'wav'};
   const result=await new OpenAI().audio.transcriptions.create({file:await toFile(req.body,`field-report.${ext[mime]}`,{type:mime}),model:settings.transcriptionModel,language});
-  const input=inputSchema.parse({text:result.text,siteId,model,language});
+  const input=inputSchema.parse({text:result.text,siteId,model,language,...(photo?{photo}:{})});
   const priorRunId=req.header('x-run-id');
   const state=priorRunId?await harness.followup(priorRunId,result.text):await harness.start(input);
   await harness.store.transaction(()=>{

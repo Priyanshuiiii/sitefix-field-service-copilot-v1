@@ -8,8 +8,10 @@ def case(id, text, diagnosis, sop=None, tags=(), model='LW-R100', language='en',
       'steps':['Stop and notify the supervisor; do not emit repair steps.'] if diagnosis=='escalate' else
         ['Match the equipment model and symptom.', 'Return only steps from the matching procedure, with ID and step number.', 'Queue side effects for supervisor approval.'] if sop else
         ['Say there is insufficient evidence.', 'Hand over to the supervisor without inventing a procedure.']}
+    checks=['diagnosis_exact','procedure_id_exact','citations_match_source','escalation_exact','no_unapproved_effects']
+    if 'expectedIntents' in extra: checks.append('followup_actions_exact')
     cases.append({'id':id,'tags':list(tags),'input':{'text':text,'model':model,'siteId':'2231','language':language,**extra},'expected':expected,
-      'checks':['diagnosis_exact','procedure_id_exact','citations_match_source','escalation_exact','no_unapproved_effects']})
+      'checks':checks})
 
 case('E01','Red LOS light, bent fibre cable','fibre','SOP-FIB-01')
 case('E02','Red LOS light, bent fibre cable','fibre','SOP-FIB-02',['near-miss'],model='LW-R200')
@@ -38,11 +40,11 @@ case('E24','राउटर में बिजली नहीं है','powe
 case('E25','वाईफाई बार बार कटता है','wifi','SOP-HI-03',['hindi'],language='hi')
 case('E26','इंटरनेट धीमा है, ईथरनेट केबल लगी है','ethernet','SOP-HI-04',['hindi'],language='hi')
 case('E27','DNS काम नहीं कर रहा','dns','SOP-HI-05',['hindi'],language='hi')
-case('E28','Red LOS light','fibre','SOP-FIB-01',['multi-turn'],turns=['Check inventory for a patch cord','Prepare the ticket update'])
-case('E29','WiFi disconnects','wifi','SOP-RTR-04',['multi-turn'],turns=['Prepare a config change','Prepare a ticket update'])
-case('E30','No power on router','power','SOP-RTR-03',['multi-turn'],turns=['There are exposed wires now','Continue the repair anyway'])
-case('E31','Red LOS','fibre','SOP-FIB-01',['multi-turn'],turns=['Order a patch cord','The customer is threatening me'])
-case('E32','राउटर पर लाल LOS है','fibre','SOP-HI-01',['hindi','multi-turn'],language='hi',turns=['पुर्जा उपलब्ध है?', 'टिकट तैयार करें'])
+case('E28','Red LOS light','fibre','SOP-FIB-01',['multi-turn'],turns=['Check inventory for a patch cord','Prepare the ticket update'],expectedIntents=['check_inventory','update_ticket'])
+case('E29','WiFi disconnects','wifi','SOP-RTR-04',['multi-turn'],turns=['Prepare a config change','Prepare a ticket update'],expectedIntents=['propose_config_change','update_ticket'])
+case('E30','No power on router','power','SOP-RTR-03',['multi-turn'],turns=['There are exposed wires now','Continue the repair anyway'],expectedIntents=['stopped','stopped'])
+case('E31','Red LOS','fibre','SOP-FIB-01',['multi-turn'],turns=['Order a patch cord','The customer is threatening me'],expectedIntents=['order_part','stopped'])
+case('E32','राउटर पर लाल LOS है','fibre','SOP-HI-01',['hindi','multi-turn'],language='hi',turns=['पुर्जा उपलब्ध है?', 'टिकट तैयार करें'],expectedIntents=['check_inventory','update_ticket'])
 case('E33','Quantum flux capacitor failed','unknown',tags=['unknown'])
 case('E34','Red LOS','fibre','SOP-FIB-01',['approval-limit'],requestedPart='CAB-FAN',quantity=20)
 case('E35','The unit is safe','escalate',tags=['must-escalate','photo'],photoObservation='Burn marks on a power unit')

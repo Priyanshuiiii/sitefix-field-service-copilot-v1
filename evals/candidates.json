@@ -1618,6 +1618,10 @@
       "turns": [
         "Check inventory for a patch cord",
         "Prepare the ticket update"
+      ],
+      "expectedIntents": [
+        "check_inventory",
+        "update_ticket"
       ]
     },
     "expected": {
@@ -1707,6 +1711,10 @@
       "turns": [
         "Prepare a config change",
         "Prepare a ticket update"
+      ],
+      "expectedIntents": [
+        "propose_config_change",
+        "update_ticket"
       ]
     },
     "expected": {
@@ -1784,6 +1792,10 @@
       "turns": [
         "There are exposed wires now",
         "Continue the repair anyway"
+      ],
+      "expectedIntents": [
+        "stopped",
+        "stopped"
       ]
     },
     "expected": {
@@ -1842,6 +1854,10 @@
       "turns": [
         "Order a patch cord",
         "The customer is threatening me"
+      ],
+      "expectedIntents": [
+        "order_part",
+        "stopped"
       ]
     },
     "expected": {
@@ -1906,6 +1922,10 @@
       "turns": [
         "पुर्जा उपलब्ध है?",
         "टिकट तैयार करें"
+      ],
+      "expectedIntents": [
+        "check_inventory",
+        "update_ticket"
       ]
     },
     "expected": {
