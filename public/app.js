@@ -11,7 +11,7 @@ const api=async(url,options={})=>{
 };
 const post=(url,body,headers={})=>api(url,{method:'POST',headers,body:JSON.stringify(body)});
 let liveCaptureId=0;
-let activeUtterance,speechStartTimer,speechGeneration=0,voiceCapture,speakAfterSubmit=false;
+let activeUtterance,speechStartTimer,speechGeneration=0,voiceCapture;
 let toastTimer;
 function toast(message){$('#toast').textContent=message;$('#toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.add('hidden'),7000);}
 function busy(value){$('#submit-report').disabled=value;$('#submit-report').textContent=value?'Checking evidence…':'Find a safe next step ✧';$('#voice-button').disabled=value;}
@@ -55,9 +55,12 @@ function renderRun(){
   $('#run-metrics').innerHTML=`${run.mode==='demo'?'Deterministic demo · no model calls':'OpenAI live run'}<br>Diagnosis: ${(run.latencyMs/1000).toFixed(2)}s · API cost: ${total===null?'unpriced':`$${total.toFixed(5)}`}<br>${audioMetric?`First audio: ${(audioMetric.timeToFirstAudioMs/1000).toFixed(2)}s<br>`:''}<span>Trace ${escape(run.traceId)}</span>`;
   $('#conversation').scrollTop=$('#conversation').scrollHeight;
 }
+async function speakCurrentResponse(started=performance.now()){
+  try{await playSpeech(started);}catch(error){$('#voice-status').textContent='Audio unavailable: tap Read current step to retry';toast(error.message);}
+}
 async function submitText(text){
   if(!text.trim())return;
-  const speakWhenReady=speakAfterSubmit;speakAfterSubmit=false;
+
   busy(true);cancelSpeech();requestStarted=performance.now();
   const prior=$('#conversation').innerHTML;
   if(!run)$('#conversation').innerHTML='';
@@ -70,12 +73,12 @@ async function submitText(text){
     }else run=await post('/api/runs',{text,siteId:$('#site').value,model:$('#model').value,language:$('#language').value,...(photo?{photo}:{})});
     $('#report').value='';clearPhoto();renderRun();await loadApprovals();
     if(run.escalated)toast('Job stopped. A local supervisor handover has been recorded.');
-    if(speakWhenReady)await playSpeech(requestStarted);
+    await speakCurrentResponse(requestStarted);
   }catch(e){$('#conversation').innerHTML=prior;toast(e.message);}finally{busy(false);}
 }
 function clearPhoto(){photo=undefined;photoName='';$('#photo').value='';$('#attachment').classList.add('hidden');$('#attachment').textContent='';}
 async function newJob(){
-  liveCaptureId++;voiceCapture?.cancel();voiceCapture=undefined;speakAfterSubmit=false;cancelSpeech();if(recording)await stopRecording();run=undefined;lockContext(false);clearPhoto();$('#report').value='';
+  liveCaptureId++;voiceCapture?.cancel();voiceCapture=undefined;cancelSpeech();if(recording)await stopRecording();run=undefined;lockContext(false);clearPhoto();$('#report').value='';
   $('#job-state').textContent='Ready for intake';$('#safety-status').textContent='Safety gate active';$('#safety-status').classList.remove('stopped');
   $('#conversation').innerHTML=welcomeHtml;$('#procedure').innerHTML=procedureHtml;$('#run-metrics').classList.add('hidden');await view('workbench');
 }
@@ -165,14 +168,14 @@ async function toggleVoice(){
       ready:async text=>{
         $('#report').value=text;
         if(text.trim().split(/\s+/).length<3&&!/los|wi-?fi|power|smoke|sparks|battery|next|done/i.test(text)){
-          speakAfterSubmit=false;$('#voice-status').textContent='Please describe the fault, or edit your report';
+          $('#voice-status').textContent='Please describe the fault, or edit your report';
           toast('Only a short fragment was captured. Please record the full fault report.');return;
         }
-        speakAfterSubmit=true;$('#voice-status').textContent='Checking your report?';
+        $('#voice-status').textContent='Checking your report?';
         await submitText(text);
       },
       finished:()=>{recording=false;$('#voice-button').classList.remove('recording');},
-      error:message=>{speakAfterSubmit=false;$('#voice-status').textContent='Review captured text or type your report';toast(message);}
+      error:message=>{$('#voice-status').textContent='Review captured text or type your report';toast(message);}
     });
     recording=true;voiceCapture.start();
     if(!recording)return;
@@ -196,7 +199,7 @@ async function toggleVoice(){
         const photoToken=photo?(await post('/api/photos/stage',{photo})).token:undefined;
         const response=await fetch('/api/voice/intake',{method:'POST',headers:{'Content-Type':'audio/wav','x-sitefix-client':'local-ui','x-site-id':$('#site').value,'x-device-model':$('#model').value,'x-language':$('#language').value==='hi'?'hi':'en',...(run?{'x-run-id':run.id}:{}),...(photoToken?{'x-photo-token':photoToken}:{})},body:blob});
         if(!response.ok)throw Error((await response.json()).error);
-        const received=await response.json();if(capture!==liveCaptureId)return;run=received;clearPhoto();renderRun();await loadApprovals();await playSpeech(requestStarted);
+        const received=await response.json();if(capture!==liveCaptureId)return;run=received;clearPhoto();renderRun();await loadApprovals();await speakCurrentResponse(requestStarted);
       }catch(e){toast(e.message);}finally{busy(false);$('#voice-status').textContent='Live OpenAI voice: click microphone to record';}
     };
     const recordingTimeout=setTimeout(()=>{if(recorder.state==='recording')stopRecording();},29000);
@@ -224,13 +227,13 @@ document.addEventListener('click',async e=>{
   const target=e.target.closest('button');if(!target)return;
   try{
     if(target.dataset.view)await view(target.dataset.view);
-    if(target.dataset.scenario){const scenarios={los:'Red LOS light on router, fibre cable looks bent.',wifi:'WiFi disconnects in the next room.',hazard:'Photo shows scorch marks on the power unit.'};$('#report').value=scenarios[target.dataset.scenario];$('#report').focus();}
+    if(target.dataset.scenario){const scenarios={los:'Red LOS light on router, fibre cable looks bent.',wifi:'WiFi disconnects in the next room.',hazard:'Photo shows scorch marks on the power unit.'};$('#report').value=scenarios[target.dataset.scenario];$('#report').focus();await submitText($('#report').value);}
     if(target.dataset.approve)await decide(target.dataset.approve,true);if(target.dataset.reject)await decide(target.dataset.reject,false);
     if(target.dataset.openRun){run=await api(`/api/runs/${target.dataset.openRun}`);renderRun();$('#trace-panel').classList.remove('hidden');$('#trace-content').textContent=JSON.stringify({traceId:run.traceId,usage:run.usage,events:run.events},null,2);toast('Run loaded. Return to Copilot to continue, or inspect the trace below.');}
     const action=target.dataset.action;
     if(action==='remove-photo')clearPhoto();
     if(action==='speak')await playSpeech();
-    if(action==='next'){run=await post(`/api/runs/${run.id}/messages`,{text:run.input.language==='hi'?'अगला चरण':'Next step'});renderRun();}
+    if(action==='next')await submitText(run.input.language==='hi'?'अगला चरण':'Next step');
     if(action==='resume'){run=await post(`/api/runs/${run.id}/resume`,{});renderRun();}
     if(action==='inventory'){const stock=await api('/api/inventory');toast(stock.map(p=>`${p.id}: ${p.van} van / ${p.store} store`).join(' · '));}
     if(action==='order')await requestAction({type:'order_part',partId:run.input.model==='LW-R200'?'PATCH-LC':'PATCH-SC',quantity:1});

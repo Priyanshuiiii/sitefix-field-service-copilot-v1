@@ -13,3 +13,5 @@ Budget: {"userLimitUsd": 2, "internalCeilingUsd": 1.8, "knownEstimateUsd": 0.279
 Remaining author tasks: manual check of integrated live microphone and audible playback (browser demo English/Hindi previously accepted); technical/native-Hindi and photo review; revised-output labels; reflection question2/final personal edits; private demo recording/link and submission. PDFs and package are generated from this release evidence.
 
 Original32-case calibration candidates and labels restored byte-for-byte from prior Git evidence with SHA256 matches to the saved grader report, under evals/history/calibration_source_32/. Git attributes preserve those source bytes.
+
+Follow-up frontend verification: 4 additional isolated UI contract tests pass for automatic suggestion/next-step speech in demo and live, current hazard handover and response retention on blocked autoplay. Earlier 36 core tests and live evaluation evidence remain separate; browser audible retest is required.

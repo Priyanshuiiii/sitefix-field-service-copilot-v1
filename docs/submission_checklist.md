@@ -20,3 +20,5 @@
 - Broader natural-photo/hazard accuracy, repeated real-audio latency, grader negatives and production identity/isolation/durable delivery remain future validation. Do not call the prototype production-ready.
 
 Private destination: https://github.com/Priyanshuiiii/sitefix-field-service-copilot . Prior push verified; latest release commit/push is recorded in workspace PRIORITY.txt after remote verification.
+
+Voice follow-up fix: user confirmed live intake worked; suggestion submissions and Next step now auto-read the gated result in both modes. Four UI contract regressions pass. Retest actual browser playback after refresh; revised Hindi and repeated latency remain pending.
