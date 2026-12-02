@@ -20,6 +20,7 @@ export interface Usage { model:string; inputTokens:number; outputTokens:number; 
 export interface RunState {
   id:string; traceId:string; mode:'demo'|'live'; architecture:'single'|'multi'; createdAt:string; updatedAt:string;
   phase:string; input:FaultInput; messages:{role:string; text:string}[]; summary:string;
+  conversation?:{role:'user'|'assistant';text:string;kind?:'photo'|'procedure'|'handover'|'response';sopId?:string}[];
   diagnosis:Diagnosis; escalated:boolean; reason?:string; sopId?:string; steps:Step[];
   events:Event[]; usage:Usage[]; latencyMs:number; error?:string; currentStep?:number;
   inventory?:Part[]; photoAnalysis?:string; responseText:string;

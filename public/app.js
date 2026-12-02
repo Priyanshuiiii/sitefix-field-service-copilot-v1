@@ -41,15 +41,22 @@ function procedureHistory(state){
     .filter(step=>step.sopId===state.sopId)
     .map(step=>message(`${step.citation}. ${step.text}`,'assistant','<span class="pill">PREVIOUS STEP</span>')).join('');
 }
+function conversationTimeline(state){
+  if(!state.conversation?.length)return state.messages.map(m=>message(m.text,m.role==='user'?'user':'assistant')).join('')+
+    (state.photoAnalysis?message(`Photo observation: ${state.photoAnalysis}`,'assistant','<span class="pill">IMAGE OBSERVATION</span>'):'')+procedureHistory(state)+message(state.responseText,state.escalated?'assistant hazard':'assistant');
+  const entries=state.conversation.filter(entry=>entry.role==='user'||entry.kind==='photo'||(!state.escalated&&entry.kind!=='handover'&&(!entry.sopId||entry.sopId===state.sopId))||entry.kind==='handover');
+  const last=entries.at(-1);
+  if(!last||last.role!=='assistant'||last.text!==state.responseText)entries.push({role:'assistant',kind:state.escalated?'handover':'procedure',text:state.responseText});
+  return entries.map(entry=>message(entry.kind==='photo'?`Photo observation: ${entry.text}`:entry.text,
+    entry.role==='user'?'user':entry.kind==='handover'?'assistant hazard':'assistant',
+    entry.kind==='photo'?'<span class="pill">IMAGE OBSERVATION</span>':entry.kind==='procedure'?'<span class="pill">CITED PROCEDURE</span>':'')).join('');
+}
 function renderRun(){
   cancelSpeech();lockContext(true);
   $('#model').value=run.input.model;
   $('#job-state').textContent=run.escalated?'Stopped · handover':run.phase==='ready'?'Procedure matched':'Review required';
   $('#safety-status').textContent=run.escalated?'Job stopped':'Safety gate passed';$('#safety-status').classList.toggle('stopped',run.escalated);
-  $('#conversation').innerHTML=run.messages.map(m=>message(m.text,m.role==='user'?'user':'assistant')).join('')+
-    (run.photoAnalysis?message(`Photo observation: ${run.photoAnalysis}`,'assistant','<span class="pill">IMAGE OBSERVATION</span>'):'')+
-    procedureHistory(run)+
-    message(run.escalated?run.responseText:`I matched ${run.sopId} to ${run.input.model}.\n\n${run.responseText}`,run.escalated?'assistant hazard':'assistant',run.escalated?'':'<span class="pill">CITED PROCEDURE</span>')+
+  $('#conversation').innerHTML=conversationTimeline(run)+
     `<div class="message-actions"><button data-action="speak" ${bootstrap.mode==='live'&&!bootstrap.liveAudioAvailable?'disabled title="Use demo mode for browser audio; live audio awaits a cost bound"':''}>◖ Read ${run.escalated?'handover':'current step'}</button>${!run.escalated&&run.phase==='ready'?'<button data-action="next">Next step</button><button data-action="inventory">Check parts</button><button data-action="ticket">Prepare ticket</button>':''}${run.phase==='failed'?'<button data-action="resume">Resume failed run</button>':''}</div>`;
   if(run.error)$('#conversation').innerHTML+=`<div class="procedure-warning">${escape(run.error)}</div>`;
   if(run.steps.length){

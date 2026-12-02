@@ -273,3 +273,20 @@ test('Teams webhook uses adaptive card and treats HTTP202 as acceptance only',as
 });
 
 test('photo model comparison accepts brand prefix without guessing other models',()=>{assert.equal(photoModelId('LinkWave LW-R100'),'LW-R100');assert.equal(photoModelId('D-Link DGS-1008D'),'D-Link DGS-1008D');assert.equal(photoModelId(null),null);});
+
+test('conversation persists command/response order beyond compaction and revokes repair history on stop',async()=>{
+ const dir=mkdtempSync(path.join(os.tmpdir(),'sitefix-conversation-'));
+ try{
+  const h=new Harness(new Store(dir),'demo',true,'');const r=await h.start(fault);const first=r.responseText;
+  assert.deepEqual(r.conversation?.map(e=>e.role),['user','assistant']);
+  const next=await h.followup(r.id,'Next step');assert.equal(next.conversation?.[1].text,first);assert.equal(next.conversation?.[2].text,'Next step');assert.equal(next.conversation?.[3].text,next.responseText);
+  for(let i=0;i<10;i++)await h.followup(r.id,'Check inventory');
+  const restored=new Harness(new Store(dir),'demo',true,'').getRun(r.id);assert.equal(restored.conversation?.[1].text,first);assert.ok(restored.messages.length<restored.conversation!.length);
+  const stopped=await h.followup(r.id,'There are exposed wires');assert.equal(stopped.conversation?.some(e=>e.kind==='procedure'),false);assert.equal(stopped.conversation?.at(-1)?.text,stopped.responseText);
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
+test('legacy saved runs recover recorded step order before adding a new turn',async()=>{
+ const h=new Harness(new Store(),'demo',true,'');const r=await h.start(fault);await h.followup(r.id,'Next step');delete h.getRun(r.id).conversation;
+ const next=await h.followup(r.id,'Next step');const entries=next.conversation!;
+ assert.equal(entries[1].kind,'procedure');assert.equal(entries[2].text,'Next step');assert.match(entries[3].text,/step 2/);assert.equal(entries[4].text,'Next step');assert.match(entries[5].text,/step 3/);
+});

@@ -42,3 +42,12 @@ for(const mode of ['demo','live'])test(`${mode}: real conversation rendering ret
  await b.driver.newJob();b.respond({...state(),id:'new-job',sopId:'SOP-RTR-04',currentStep:0,steps:[{sopId:'SOP-RTR-04',step:1,citation:'SOP-RTR-04, step 1',text:'Check WiFi status.'}],responseText:'SOP-RTR-04, step 1. Check WiFi status.'});await b.click({scenario:'wifi'});
  assert.doesNotMatch(b.get('#conversation').innerHTML,/Confirm the model label|Keep the enclosure closed/);assert.equal(b.spoken.at(-1).id,'new-job');
 });
+
+for(const mode of ['demo','live'])test(`${mode}: persisted conversation displays each command immediately before its response`,async()=>{
+ const b=browser(mode,true);const first=state();first.photoAnalysis='Labelled fictional router';first.conversation=[{role:'user',text:'Original fault report'},{role:'assistant',kind:'photo',text:first.photoAnalysis},{role:'assistant',kind:'procedure',sopId:first.sopId,text:first.responseText}];
+ b.respond(first);await b.click({scenario:'los'});
+ const next={...state(1),photoAnalysis:first.photoAnalysis,conversation:[...first.conversation,{role:'user',text:'Next step'},{role:'assistant',kind:'procedure',sopId:first.sopId,text:state(1).responseText}]};
+ b.respond(next);await b.click({action:'next'});const html=b.get('#conversation').innerHTML;
+ const positions=['Original fault report','Photo observation:','SOP-FIB-01, step 1','Next step','SOP-FIB-01, step 2'].map(text=>html.indexOf(text));
+ assert.ok(positions.every(i=>i>=0));assert.deepEqual(positions,[...positions].sort((a,b)=>a-b));assert.equal(html.match(/SOP-FIB-01, step 1/g).length,1);assert.match(b.spoken.at(-1).text,/step 2/);
+});

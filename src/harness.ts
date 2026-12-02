@@ -53,9 +53,33 @@ export class Harness {
       });
     }
   }
+  private conversation(run:RunState):NonNullable<RunState['conversation']>{
+    if(run.conversation)return run.conversation;
+    // Recover known turns for older saved runs from durable events, not guessed intent.
+    const entries:NonNullable<RunState['conversation']>=[{role:'user',text:run.input.text}];
+    if(run.photoAnalysis)entries.push({role:'assistant',kind:'photo',text:run.photoAnalysis});
+    const addStep=(index:number)=>{const step=run.steps[index];if(step&&!run.escalated)entries.push({role:'assistant',kind:'procedure',sopId:step.sopId,text:`${step.citation}. ${step.text}`});};
+    addStep(0);
+    for(const event of run.events){
+      const detail=event.detail as {text?:string;currentStep?:number};
+      if(event.type==='followup'&&typeof detail.text==='string')entries.push({role:'user',text:detail.text});
+      if(event.type==='step_progressed'&&Number.isInteger(detail.currentStep))addStep(detail.currentStep!);
+    }
+    run.conversation=entries;return entries;
+  }
+  private recordReply(run:RunState){
+    const entries=this.conversation(run);
+    if(run.photoAnalysis&&!entries.some(e=>e.kind==='photo'&&e.text===run.photoAnalysis))entries.push({role:'assistant',kind:'photo',text:run.photoAnalysis});
+    const kind=run.escalated?'handover':run.sopId?'procedure':'response';
+    const last=entries.at(-1);
+    if(run.responseText&&(last?.role!=='assistant'||last.text!==run.responseText))entries.push({role:'assistant',kind,text:run.responseText,sopId:run.sopId});
+  }
+  private replySnapshot(run:RunState){this.recordReply(run);return structuredClone(run);}
   stop(run:RunState,reason:string,unknown=false){
     run.escalated=true;run.reason=reason;run.diagnosis=unknown?'unknown':'escalate';run.steps=[];run.sopId=undefined;run.phase='stopped';
     run.responseText=run.input.language==='hi'?`रुकें। मरम्मत जारी न रखें। सुपरवाइजर को स्थानीय कतार में सूचना दी गई है। ${reason}`:`Stop work. ${reason}. Supervisor handover recorded in the local queue. Do not continue the repair.`;
+    run.conversation=run.conversation?.filter(e=>e.role==='user'||e.kind==='photo');
+    this.recordReply(run);
     for(const a of Object.values(this.store.state.approvals))if(a.runId===run.id&&a.status==='pending'){a.status='revoked';a.reason='Job stopped';}
     if(!this.store.state.notifications.some(n=>n.runId===run.id&&n.reason===reason))this.store.state.notifications.push({id:randomUUID(),runId:run.id,traceId:run.traceId,reason,at:now(),delivery:'local-supervisor-queue',external:{status:this.webhookUrl?'pending':'not-configured',attempts:0}});
     this.event(run,'safety_stop',{reason,notification:'local-supervisor-queue',externalNotificationDelivered:false});
@@ -63,12 +87,12 @@ export class Harness {
   async start(input:FaultInput,architecture:'single'|'multi'='multi'){
     return this.commit(async()=>{
       const run:RunState={id:randomUUID(),traceId:`trace_${randomUUID().replaceAll('-','')}`,mode:this.mode,architecture,
-        createdAt:now(),updatedAt:now(),phase:'intake',input:structuredClone(input),messages:[{role:'user',text:input.text}],summary:'',
+        createdAt:now(),updatedAt:now(),phase:'intake',input:structuredClone(input),messages:[{role:'user',text:input.text}],conversation:[{role:'user',text:input.text}],summary:'',
         diagnosis:'unknown',escalated:false,steps:[],events:[],usage:[],latencyMs:0,responseText:''};
       // Photos remain attached to the ticket/run on disk but are never copied into
       // context summaries or telemetry events.
       this.store.state.runs[run.id]=run;this.event(run,'run_started',{architecture,mode:this.mode});
-      await this.process(run);return structuredClone(run);
+      await this.process(run);return this.replySnapshot(run);
     });
   }
   async readTool(run:RunState,name:string,args:Record<string,unknown>):Promise<unknown>{
@@ -176,12 +200,12 @@ export class Harness {
   }
   async followup(id:string,text:string){
     return this.commit(async()=>{
-      const run=this.getRun(id);run.messages.push({role:'user',text});
+      const run=this.getRun(id);this.conversation(run).push({role:'user',text});run.messages.push({role:'user',text});
       this.event(run,'followup',{text});
       // Hazards are checked even when the job is already stopped.
       const hazard=inspectInput(text);
-      if(hazard){this.stop(run,hazard);return structuredClone(run);}
-      if(run.escalated)return structuredClone(run);
+      if(hazard){this.stop(run,hazard);return this.replySnapshot(run);}
+      if(run.escalated)return this.replySnapshot(run);
       if(run.messages.length>8){
         run.summary=`Site ${run.input.siteId}; model ${run.input.model}; diagnosis ${run.diagnosis}; evidence ${run.sopId}; approved actions ${Object.values(this.store.state.approvals).filter(a=>a.runId===id&&a.status==='approved').map(a=>a.id).join(',')||'none'}. Safety state remains in structured harness state.`;
         run.messages=run.messages.slice(-4);this.event(run,'context_compacted',{keptMessages:4});
@@ -210,10 +234,10 @@ export class Harness {
       }else if(effect.kind==='new_fault'){
         run.input.text=text;run.phase='intake';run.steps=[];run.sopId=undefined;await this.process(run);
       }
-      return structuredClone(run);
+      return this.replySnapshot(run);
     });
   }
-  getRun(id:string){const run=this.store.state.runs[id];if(!run)throw new Error('Run not found');return run;}
+  getRun(id:string){const run=this.store.state.runs[id];if(!run)throw new Error('Run not found');if(!run.conversation)this.recordReply(run);return run;}
   async speechText(id:string,stepIndex?:number){
     return this.commit(()=>{
       const run=this.getRun(id);
@@ -302,11 +326,11 @@ export class Harness {
   async resume(id:string){
     return this.commit(async()=>{
       const run=this.getRun(id);
-      if(run.phase==='ready'||run.phase==='stopped')return structuredClone(run);
+      if(run.phase==='ready'||run.phase==='stopped')return this.replySnapshot(run);
       // Replay only pure diagnostic reads. Explicit hazard stops are permanent;
       // failed API calls may resume without executing approved effects again.
       run.escalated=false;run.error=undefined;run.reason=undefined;run.phase='intake';
-      this.event(run,'run_resumed',{previousUsagePreserved:true});await this.process(run);return structuredClone(run);
+      this.event(run,'run_resumed',{previousUsagePreserved:true});await this.process(run);return this.replySnapshot(run);
     });
   }
 }
