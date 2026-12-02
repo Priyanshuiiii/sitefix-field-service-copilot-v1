@@ -5,6 +5,7 @@ export const settings={
   transcriptionModel:process.env.SITEFIX_STT_MODEL??'gpt-4o-mini-transcribe',
   speechModel:process.env.SITEFIX_TTS_MODEL??'gpt-4o-mini-tts',
   graderModel:process.env.SITEFIX_GRADER_MODEL??'gpt-5.4',
+  supervisorWebhookFormat:(process.env.SITEFIX_SUPERVISOR_WEBHOOK_FORMAT==='teams'?'teams':'json') as 'teams'|'json',
   supervisorWebhookUrl:process.env.SITEFIX_SUPERVISOR_WEBHOOK_URL??'',
   // Prices must be configured from the project's current price sheet. Missing
   // prices produce null costs, never invented zero-dollar live runs.

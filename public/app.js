@@ -1,7 +1,7 @@
 import './voice-capture.js';
 const $=s=>document.querySelector(s);
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const webhookLabel=e=>({'not-configured':'webhook not configured','pending':'webhook pending','sending':'webhook sending','delivered':'webhook delivered','failed':'webhook failed; local queue kept'}[e?.status]??'webhook status unknown');
+const webhookLabel=e=>({'not-configured':'webhook not configured','pending':'webhook pending','sending':'webhook sending','accepted':'webhook accepted; channel confirmation pending','delivered':'webhook delivered','failed':'webhook failed; local queue kept'}[e?.status]??'webhook status unknown');
 let bootstrap,run,photo,photoName,knowledge=[],approvals=[],recording=false,recorder,mediaStream,activeAudio,recognition,requestStarted=0;
 const api=async(url,options={})=>{
   const response=await fetch(url,{...options,headers:{'Content-Type':'application/json','x-sitefix-client':'local-ui',...options.headers}});

@@ -199,3 +199,9 @@ English demo microphone capture and automatic submission after 2.2 seconds of si
 `docs/human_review_followups.txt` and `evals/followup_review_evidence.json` provide per-turn replays for E28/E29/E31/E32, including proposal/approval states. Labels remain blank until personally reviewed.
 
 Use `docs/sitefix_manual_acceptance.txt` for remaining browser checks. With an intended supervisor endpoint configured externally, `node --env-file=../../.sitefix/.env scripts/check_webhook.mjs` sends one synthetic handover and writes delivery evidence. No external endpoint has yet been supplied or tested.
+
+## Teams supervisor workflow
+
+Set `SITEFIX_SUPERVISOR_WEBHOOK_FORMAT=teams` and the intended `SITEFIX_SUPERVISOR_WEBHOOK_URL` in the external secrets file, then restart the server. Teams mode sends an Adaptive Card envelope; the default `json` mode preserves the generic event contract. Demo alerts are visibly labeled synthetic tests.
+
+HTTP 202 means the workflow accepted the request; it does not prove a card appeared in the channel. The authorized 2 December synthetic test was accepted; visible channel confirmation remains pending. See `evals/webhook_verification.json`. Offline evals and local tests explicitly disable external destinations.

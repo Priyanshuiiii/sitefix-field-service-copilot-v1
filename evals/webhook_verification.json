@@ -1,0 +1,8 @@
+{
+  "at": "2026-12-02T09:42:26.643Z",
+  "scope": "Synthetic supervisor alert to configured destination",
+  "httpAccepted": true,
+  "channelConfirmed": false,
+  "status": "accepted",
+  "error": null
+}

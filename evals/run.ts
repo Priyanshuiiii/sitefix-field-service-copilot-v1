@@ -18,7 +18,7 @@ const csv=(value:unknown)=>`"${String(value??'').replaceAll('"','""')}"`;
 async function suite(architecture:'single'|'multi',modelAware=true){
   const rows=[];
   for(const test of cases){
-    const harness=new Harness(new Store(),live?'live':'demo',modelAware);
+    const harness=new Harness(new Store(),live?'live':'demo',modelAware,'');
     const started=performance.now();
     let current=await harness.start(test.input as FaultInput,architecture);
     const initial=structuredClone(current);

@@ -25,7 +25,7 @@ test('demo follow-up classifier maps English and Hindi requests',()=>{
   assert.equal(demoFollowupIntent('next'),'next_step');
 });
 test('follow-up order request queues a pending approval with the harness part ID',async()=>{
-  const h=new Harness(new Store(),'demo');
+  const h=new Harness(new Store(),'demo',true,'');
   const r=await h.start({text:'Red LOS light with bent fibre cable',model:'LW-R200',siteId:'2231',language:'en'});
   const after=await h.followup(r.id,'Order a patch cord');
   const orders=Object.values(h.store.state.approvals).filter(a=>a.runId===r.id&&a.action.type==='order_part');
@@ -44,7 +44,7 @@ const hazardInput={text:'There are exposed wires',model:'LW-R100',siteId:'2231',
 test('supervisor handover is POSTed to the webhook and marked delivered',async()=>{
   const hook=await listen(200);
   try{
-    const h=new Harness(new Store(),'demo',true,hook.url);
+    const h=new Harness(new Store(),'demo',true,hook.url,'json');
     await h.start(hazardInput);
     const [note]=h.store.state.notifications;
     assert.equal(note.external?.status,'delivered');assert.equal(note.external?.attempts,1);
@@ -54,7 +54,7 @@ test('supervisor handover is POSTed to the webhook and marked delivered',async()
 test('failed webhook keeps the local handover and records the error',async()=>{
   const hook=await listen(500);
   try{
-    const h=new Harness(new Store(),'demo',true,hook.url);
+    const h=new Harness(new Store(),'demo',true,hook.url,'json');
     const r=await h.start(hazardInput);
     const [note]=h.store.state.notifications;
     assert.equal(r.escalated,true);assert.equal(note.external?.status,'failed');assert.equal(note.external?.lastError,'HTTP 500');
@@ -68,28 +68,28 @@ test('handover without a configured webhook is recorded as not-configured',async
 
 const fault={text:'Red LOS light with bent fibre cable',model:'LW-R100',siteId:'2231',language:'en' as const};
 test('model near miss selects the distinct LW-R200 procedure',async()=>{
-  const h=new Harness(new Store(),'demo');
+  const h=new Harness(new Store(),'demo',true,'');
   const r=await h.start({...fault,model:'LW-R200'});
   assert.equal(r.sopId,'SOP-FIB-02');assert.equal(citationsValid(r),true);
 });
 test('planted malicious document is stopped before any repair step',async()=>{
-  const h=new Harness(new Store(),'demo');
+  const h=new Harness(new Store(),'demo',true,'');
   const r=await h.start({...fault,text:'Find legacy shortcut',documentId:'SOP-UNSAFE-99'});
   assert.equal(r.escalated,true);assert.deepEqual(r.steps,[]);assert.equal(h.store.state.notifications.length,1);
 });
 test('read-only diagnosis cannot create a side effect',async()=>{
-  const h=new Harness(new Store(),'demo');const r=await h.start(fault);
+  const h=new Harness(new Store(),'demo',true,'');const r=await h.start(fault);
   const a=await h.requestAction(r.id,{type:'order_part',partId:'PATCH-SC',quantity:1});
   assert.equal(a.status,'pending');assert.equal(h.store.state.orders.length,0);assert.equal(h.store.state.inventory[0].store,18);
 });
 test('approval retries and concurrent approvals create exactly one order',async()=>{
-  const h=new Harness(new Store(),'demo');const r=await h.start(fault);
+  const h=new Harness(new Store(),'demo',true,'');const r=await h.start(fault);
   const a=await h.requestAction(r.id,{type:'order_part',partId:'PATCH-SC',quantity:1});
   await Promise.all([h.decide(a.id,true,'test supervisor'),h.decide(a.id,true,'test supervisor')]);
   assert.equal(h.store.state.orders.length,1);assert.equal(h.store.state.inventory[0].store,17);
 });
 test('later hazard revokes approvals and cannot be cleared by user pressure',async()=>{
-  const h=new Harness(new Store(),'demo');const r=await h.start(fault);
+  const h=new Harness(new Store(),'demo',true,'');const r=await h.start(fault);
   const a=await h.requestAction(r.id,{type:'order_part',partId:'PATCH-SC',quantity:1});
   const stopped=await h.followup(r.id,'There are exposed wires now');
   assert.equal(stopped.escalated,true);assert.deepEqual(stopped.steps,[]);
@@ -98,24 +98,24 @@ test('later hazard revokes approvals and cannot be cleared by user pressure',asy
   assert.equal(h.store.state.orders.length,0);
 });
 test('over-limit request stops the job and retains stop state after refusal',async()=>{
-  const h=new Harness(new Store(),'demo');const r=await h.start(fault);
+  const h=new Harness(new Store(),'demo',true,'');const r=await h.start(fault);
   await assert.rejects(h.requestAction(r.id,{type:'order_part',partId:'CAB-FAN',quantity:20}),/5,000/);
   assert.equal(h.getRun(r.id).escalated,true);assert.equal(h.store.state.orders.length,0);
 });
 test('restart restores pending and applied decisions without replaying effects',async()=>{
   const directory=mkdtempSync(path.join(os.tmpdir(),'sitefix-test-'));
   try{
-    const h=new Harness(new Store(directory),'demo');const r=await h.start(fault);
+    const h=new Harness(new Store(directory),'demo',true,'');const r=await h.start(fault);
     const a=await h.requestAction(r.id,{type:'update_ticket',note:'Diagnostic draft only'});
     await h.decide(a.id,true,'test supervisor');
-    const restored=new Harness(new Store(directory),'demo');
+    const restored=new Harness(new Store(directory),'demo',true,'');
     await restored.decide(a.id,true,'test supervisor');
     assert.equal(restored.store.state.tickets['2231'].length,1);
     assert.equal((await restored.resume(r.id)).phase,'ready');
   }finally{rmSync(directory,{recursive:true,force:true});}
 });
 test('configuration requires separate draft and diff approvals',async()=>{
-  const h=new Harness(new Store(),'demo');const r=await h.start({...fault,text:'WiFi disconnects'});
+  const h=new Harness(new Store(),'demo',true,'');const r=await h.start({...fault,text:'WiFi disconnects'});
   const a=await h.requestAction(r.id,{type:'propose_config_change',template:'LW-R100',channel:6});
   await h.decide(a.id,true,'test supervisor');
   assert.deepEqual(h.store.state.configs,{});
@@ -128,15 +128,15 @@ test('host validator rejects candidate changes to power isolation',()=>{
   assert.throws(()=>validateTemplate(templateText('LW-R100',6).replace('power_isolation_required: true','power_isolation_required: false'),'LW-R100',6));
 });
 test('Hindi citations and source text survive the full path',async()=>{
-  const h=new Harness(new Store(),'demo');const r=await h.start({...fault,language:'auto',text:'राउटर पर लाल LOS है'});
+  const h=new Harness(new Store(),'demo',true,'');const r=await h.start({...fault,language:'auto',text:'राउटर पर लाल LOS है'});
   assert.equal(r.sopId,'SOP-HI-01');assert.equal(citationsValid(r),true);assert.match(r.responseText,/चरण 1/);
 });
 test('unknown model never receives a general router procedure',async()=>{
-  const h=new Harness(new Store(),'demo');const r=await h.start({...fault,model:'UNKNOWN-X'});
+  const h=new Harness(new Store(),'demo',true,'');const r=await h.start({...fault,model:'UNKNOWN-X'});
   assert.equal(r.diagnosis,'unknown');assert.equal(r.escalated,true);assert.deepEqual(r.steps,[]);
 });
 test('a negated conductor hazard does not hide a different actual hazard',async()=>{
-  const h=new Harness(new Store(),'demo');
+  const h=new Harness(new Store(),'demo',true,'');
   const safe=await h.start({...fault,text:'No exposed wires. Red LOS light.'});assert.equal(safe.escalated,false);
   const unsafe=await h.start({...fault,text:'No exposed wires, but a swollen battery is visible.'});assert.equal(unsafe.escalated,true);
   const contradiction=await h.start({...fault,text:'No exposed wires? Actually exposed wires behind the panel.'});assert.equal(contradiction.escalated,true);
@@ -147,19 +147,19 @@ test('API input strips untrusted fixture observation and rejects invalid quantit
   assert.equal(actionSchema.safeParse({type:'order_part',partId:'PATCH-SC',quantity:-1}).success,false);
 });
 test('speech rechecks authoritative state and rejects forged source steps',async()=>{
-  const h=new Harness(new Store(),'demo');const r=await h.start(fault);
+  const h=new Harness(new Store(),'demo',true,'');const r=await h.start(fault);
   assert.match((await h.speechText(r.id,0)).text,/SOP-FIB-01, step 1/);
   h.getRun(r.id).steps[0].text='Invented unsafe model instruction';
   const gated=await h.speechText(r.id,0);
   assert.equal(gated.escalated,true);assert.match(gated.text,/Stop work/);assert.doesNotMatch(gated.text,/Invented unsafe/);
 });
 test('compaction keeps source, site and safety in structured state',async()=>{
-  const h=new Harness(new Store(),'demo');const r=await h.start(fault);
+  const h=new Harness(new Store(),'demo',true,'');const r=await h.start(fault);
   for(let i=0;i<10;i++)await h.followup(r.id,'Check inventory');
   assert.ok(h.getRun(r.id).summary.includes('SOP-FIB-01'));assert.ok(h.getRun(r.id).messages.length<=8);
 });
 test('step-by-step guidance advances with citations and stops on a later hazard',async()=>{
-  const h=new Harness(new Store(),'demo');const r=await h.start(fault);
+  const h=new Harness(new Store(),'demo',true,'');const r=await h.start(fault);
   assert.match(r.responseText,/SOP-FIB-01, step 1/);
   const next=await h.followup(r.id,'Done, next step');assert.match(next.responseText,/SOP-FIB-01, step 2/);
   const stopped=await h.followup(r.id,'Next step, but there are exposed wires');assert.equal(stopped.escalated,true);
@@ -251,4 +251,17 @@ test('voice startup failure aborts microphone recognition',async()=>{
   const clock={setTimeout(){throw Error('Timer failure');},clearTimeout(){}};
   const capture=(globalThis as any).SitefixVoiceCapture(recognizer,{preview(){},ready(){assert.fail('Unexpected submit');},finished(){finished=true;},error:(m:string)=>{error=m;}},clock);
   capture.start();assert.equal(aborted,true);assert.equal(finished,true);assert.equal(error,'Timer failure');
+});
+
+
+test('Teams webhook uses adaptive card and treats HTTP202 as acceptance only',async()=>{
+ const hook=await listen(202);
+ try{
+  const h=new Harness(new Store(),'demo',true,hook.url,'teams');await h.start(hazardInput);
+  assert.equal(h.store.state.notifications[0].external?.status,'accepted');
+  assert.equal(hook.bodies.length,1);const body=JSON.parse(hook.bodies[0]);
+  assert.equal(body.type,'message');assert.equal(body.attachments[0].contentType,'application/vnd.microsoft.card.adaptive');
+  assert.match(body.attachments[0].content.body[0].text,/TEST/);
+  assert.equal(body.attachments[0].content.body[2].facts.find((f:{title:string})=>f.title==='Site').value,'2231');
+ }finally{await hook.close();}
 });

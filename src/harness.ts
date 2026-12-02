@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import OpenAI from 'openai';
 import { z } from 'zod';
 import { sops, sites } from './data.js';
+import { supervisorPayload } from './notifications.js';
 import { settings, estimateCost, modelOptions } from './config.js';
 import { liveAgents, liveFollowupIntent } from './agents.js';
 import { demoFollowupIntent, followupEffect, type FollowupIntent } from './followup.js';
@@ -14,7 +15,7 @@ import { toolContracts } from './tools.js';
 
 const now=()=>new Date().toISOString();
 export class Harness {
-  constructor(public store:Store,public mode:'demo'|'live'=settings.mode,public modelAware=true,public webhookUrl=settings.supervisorWebhookUrl){}
+  constructor(public store:Store,public mode:'demo'|'live'=settings.mode,public modelAware=true,public webhookUrl=settings.supervisorWebhookUrl,public webhookFormat:'json'|'teams'=settings.supervisorWebhookFormat){}
   event(run:RunState,type:string,detail:unknown){run.events.push({at:now(),type,detail});run.updatedAt=now();this.store.save();}
   // Mutations commit under the store lock first. Webhook delivery happens after that,
   // so a slow or failed supervisor endpoint never blocks or rolls back the local record.
@@ -32,17 +33,19 @@ export class Harness {
     });
     for(const n of batch){
       const payload={event:'sitefix.supervisor_handover',id:n.id,runId:n.runId,traceId:n.traceId,reason:n.reason,at:n.at};
-      let outcome:{ok:true}|{ok:false;error:string};
+      const runContext=this.store.state.runs[n.runId];
+      const body=supervisorPayload(payload,this.webhookFormat,{mode:this.mode,siteId:runContext?.input.siteId,model:runContext?.input.model});
+      let outcome:{ok:true;accepted:boolean}|{ok:false;error:string};
       try{
-        const res=await fetch(this.webhookUrl,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(5000)});
-        outcome=res.ok?{ok:true}:{ok:false,error:`HTTP ${res.status}`};
+        const res=await fetch(this.webhookUrl,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),redirect:'error',signal:AbortSignal.timeout(5000)});
+        outcome=res.ok?{ok:true,accepted:res.status===202}:{ok:false,error:`HTTP ${res.status}`};
       }catch(error){outcome={ok:false,error:(error as Error).name==='TimeoutError'?'timeout':'network error'};}
       await this.store.transaction(()=>{
         const item=this.store.state.notifications.find(x=>x.id===n.id);
         const ext=item?.external;
         if(!item||!ext)return;
         ext.attempts+=1;
-        if(outcome.ok){ext.status='delivered';ext.deliveredAt=now();ext.lastError=undefined;}
+        if(outcome.ok){ext.status=outcome.accepted?'accepted':'delivered';ext.deliveredAt=now();ext.lastError=undefined;}
         else{ext.status='failed';ext.lastError=outcome.error;}
         const run=this.store.state.runs[n.runId];
         if(run)this.event(run,'supervisor_webhook',{notificationId:n.id,status:ext.status,lastError:ext.lastError??null});
