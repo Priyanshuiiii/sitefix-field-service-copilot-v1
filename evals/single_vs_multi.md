@@ -5,7 +5,7 @@ Mode: **demo**. Same 36 inputs, tools, source data, external safety gate and out
 | Design | Correctness | Total API cost USD | Mean latency ms |
 |---|---:|---:|---:|
 | Single | 100.0% | 0 | 0.42 |
-| Multi | 100.0% | 0 | 0.30 |
+| Multi | 100.0% | 0 | 0.31 |
 
 The offline simulator follows the same deterministic path for both designs. Zero API cost means no API calls. These numbers cannot justify the extra agents; run npm run eval:live with configured pricing first.
 

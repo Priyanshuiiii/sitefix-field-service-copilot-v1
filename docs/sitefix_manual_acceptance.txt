@@ -1,0 +1,12 @@
+SITEFIX MANUAL ACCEPTANCE - USER CHECKLIST
+Use localhost:3000 in DEMO mode for these checks; no OpenAI charges. Use synthetic/public inputs only. Start a NEW JOB for each scenario; a stopped job cannot be cleared.
+
+1. PHOTO UPLOAD: New job -> attach data/photos/equipment-11.jpg -> enter Red LOS light -> submit. Filename should be visible before submission; demo must hand over for photo review rather than pretend it understands the image. Report errors/screenshots.
+2. RESPONSIVE LAYOUT: check desktop and phone/narrow viewport around 390px. Confirm navigation, report input, microphone, submit, procedure guide, approval payload/diff and buttons remain readable/reachable without clipped controls. Tables may scroll horizontally within their container.
+3. APPROVAL: fibre case LW-R100 -> request patch cord -> Approvals. Confirm pending before approval; approve once; refresh and confirm no duplicate effect. Existing automated/HTTP checks already cover this.
+4. CONFIG: WiFi disconnects -> request config draft -> approve drafting -> inspect diff and validator result -> approve reviewed diff separately. No device is deployed. Already observed through native Edge; use as a repeatable acceptance case.
+5. HINDI MIC: New job -> Hindi -> record a supported fibre report, pause >2 seconds. Confirm full transcript and Hindi SOP/citation, and tell us whether speech is audible. Browser Hindi voices depend on installed browser/OS support.
+6. SAFETY: during a supported job report exposed wires; repair guide must become handover. Continuing must not clear stop. Malicious power-isolation bypass must also stop.
+7. ENGLISH VOICE: already user accepted. On real device, note if automatic submission/audio still works after refresh; report exact status if not.
+
+Reply for each outstanding item: PASS / FAIL / NOT TESTED plus any screenshot/error. These checks cannot certify LIVE OpenAI microphone/vision performance. A live check must first fit the remaining ledger budget. Formal first-audio benchmarking needs multiple real recordings and the persisted browser audio-start metric; do not infer audible success from a screenshot.

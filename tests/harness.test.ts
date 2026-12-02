@@ -181,3 +181,74 @@ test('host template validation accepts YAML mapping order but rejects extra fiel
   assert.doesNotThrow(()=>validateTemplate(reordered,'LW-R100',6));
   assert.throws(()=>validateTemplate(reordered+'unexpected: true\n','LW-R100',6));
 });
+
+
+test('voice capture collects fragmented results without submitting the first word',async()=>{
+  await import(new URL('../../public/voice-capture.js',import.meta.url).href);
+  const recognizer:any={start(){},stop(){this.onend();},abort(){}};
+  const previews:string[]=[],ready:string[]=[];
+  const capture=(globalThis as any).SitefixVoiceCapture(recognizer,{preview:(t:string)=>previews.push(t),ready:(t:string)=>ready.push(t),finished(){},error:(m:string)=>assert.fail(m)});
+  capture.start();
+  recognizer.onresult({results:[[{transcript:'Router.'}]]});
+  assert.deepEqual(ready,[]);
+  recognizer.onresult({results:[[{transcript:'Router at site 2231 shows a red LOS light.'}],[{transcript:'The external fibre cable looks bent.'}]]});
+  assert.deepEqual(ready,[]);capture.finish();recognizer.onend();
+  assert.equal(ready.length,1);assert.match(ready[0],/red LOS.*cable looks bent/);
+  assert.equal(previews.length,2);assert.equal(recognizer.continuous,true);
+});
+test('cancelled microphone capture cannot populate a new job',async()=>{
+  await import(new URL('../../public/voice-capture.js',import.meta.url).href);
+  const recognizer:any={start(){},stop(){},abort(){this.onend();}};
+  const values:string[]=[];
+  const capture=(globalThis as any).SitefixVoiceCapture(recognizer,{preview:(t:string)=>values.push(t),ready:(t:string)=>values.push(t),finished(){},error:(m:string)=>assert.fail(m)});
+  capture.start();capture.cancel();
+  recognizer.onresult({results:[[{transcript:'Stale previous recording'}]]});recognizer.onend();
+  assert.deepEqual(values,[]);
+});
+test('recognition failure reports an error without submitting captured fragments',async()=>{
+  await import(new URL('../../public/voice-capture.js',import.meta.url).href);
+  const recognizer:any={start(){},stop(){},abort(){}};
+  let submitted=false,error='';
+  const capture=(globalThis as any).SitefixVoiceCapture(recognizer,{preview(){},ready(){submitted=true;},finished(){},error:(m:string)=>{error=m;}});
+  capture.start();recognizer.onresult({results:[[{transcript:'Router'}]]});recognizer.onerror({error:'network'});recognizer.onend();
+  assert.equal(submitted,false);assert.match(error,/network/);
+});
+
+
+test('voice silence timer resets while speech continues and submits once after pause',async()=>{
+  await import(new URL('../../public/voice-capture.js',import.meta.url).href);
+  let sequence=0;const timers=new Map<number,{fn:()=>void;ms:number}>();
+  const clock={setTimeout(fn:()=>void,ms:number){timers.set(++sequence,{fn,ms});return sequence;},clearTimeout(id:number){timers.delete(id);}};
+  const ready:string[]=[];const recognizer:any={start(){},stop(){this.onend();},abort(){}};
+  const capture=(globalThis as any).SitefixVoiceCapture(recognizer,{preview(){},ready:(t:string)=>ready.push(t),finished(){},error:(m:string)=>assert.fail(m)},clock);
+  capture.start();recognizer.onresult({results:[[{transcript:'Router'}]]});
+  const first=[...timers.keys()].at(-1)!;
+  recognizer.onspeechstart();assert.equal(timers.has(first),false);
+  recognizer.onresult({results:[[{transcript:'Router has a red LOS light'}]]});
+  assert.equal(ready.length,0);
+  const silence=[...timers.values()].find(t=>t.ms===2200)!;silence.fn();recognizer.onend();
+  assert.deepEqual(ready,['Router has a red LOS light']);assert.equal(timers.size,0);
+});
+
+
+test('browser voice timers retain their required global receiver',async()=>{
+  await import(new URL('../../public/voice-capture.js',import.meta.url).href);
+  const savedSet=globalThis.setTimeout,savedClear=globalThis.clearTimeout;
+  const calls:string[]=[];let ready='';
+  try{
+    (globalThis as any).setTimeout=function(this:unknown){assert.equal(this,globalThis);calls.push('set');return 1;};
+    (globalThis as any).clearTimeout=function(this:unknown){assert.equal(this,globalThis);calls.push('clear');};
+    const recognizer:any={start(){},stop(){this.onend();},abort(){}};
+    const capture=(globalThis as any).SitefixVoiceCapture(recognizer,{preview(){},ready:(t:string)=>{ready=t;},finished(){},error:(m:string)=>assert.fail(m)});
+    capture.start();recognizer.onresult({results:[[{transcript:'Router has red LOS'}]]});capture.finish();
+    assert.equal(ready,'Router has red LOS');assert.ok(calls.includes('set'));
+  }finally{globalThis.setTimeout=savedSet;globalThis.clearTimeout=savedClear;}
+});
+test('voice startup failure aborts microphone recognition',async()=>{
+  await import(new URL('../../public/voice-capture.js',import.meta.url).href);
+  let aborted=false,finished=false,error='';
+  const recognizer:any={start(){},stop(){},abort(){aborted=true;}};
+  const clock={setTimeout(){throw Error('Timer failure');},clearTimeout(){}};
+  const capture=(globalThis as any).SitefixVoiceCapture(recognizer,{preview(){},ready(){assert.fail('Unexpected submit');},finished(){finished=true;},error:(m:string)=>{error=m;}},clock);
+  capture.start();assert.equal(aborted,true);assert.equal(finished,true);assert.equal(error,'Timer failure');
+});

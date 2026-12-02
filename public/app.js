@@ -1,3 +1,4 @@
+import './voice-capture.js';
 const $=s=>document.querySelector(s);
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const webhookLabel=e=>({'not-configured':'webhook not configured','pending':'webhook pending','sending':'webhook sending','delivered':'webhook delivered','failed':'webhook failed; local queue kept'}[e?.status]??'webhook status unknown');
@@ -8,10 +9,11 @@ const api=async(url,options={})=>{
   return response.json();
 };
 const post=(url,body,headers={})=>api(url,{method:'POST',headers,body:JSON.stringify(body)});
+let activeUtterance,speechStartTimer,speechGeneration=0,voiceCapture,speakAfterSubmit=false;
 let toastTimer;
 function toast(message){$('#toast').textContent=message;$('#toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.add('hidden'),7000);}
 function busy(value){$('#submit-report').disabled=value;$('#submit-report').textContent=value?'Checking evidence…':'Find a safe next step ✧';$('#voice-button').disabled=value;}
-function cancelSpeech(){activeAudio?.pause();activeAudio=null;window.speechSynthesis?.cancel();}
+function cancelSpeech(){speechGeneration++;clearTimeout(speechStartTimer);activeAudio?.pause();activeAudio=null;activeUtterance=null;window.speechSynthesis?.cancel();}
 const headings={workbench:['Copilot','A clearer path to the fix.','Describe what you see. Get the right procedure, one safe step at a time.'],approvals:['Approvals','A human makes the call.','Review every part order, ticket update and configuration change.'],knowledge:['Procedures','The source behind every step.','Model-specific procedures in English and Hindi, with one quarantined adversarial fixture.'],evaluations:['Evaluations','Evidence you can inspect.','Correctness, latency and cost, measured case by case.'],activity:['Run history','Every decision leaves a trace.','Persisted diagnostic runs, tool calls, safety gates and approval decisions.']};
 async function view(name){
   const h=headings[name];if(!h)return;
@@ -52,6 +54,7 @@ function renderRun(){
 }
 async function submitText(text){
   if(!text.trim())return;
+  const speakWhenReady=speakAfterSubmit;speakAfterSubmit=false;
   busy(true);cancelSpeech();requestStarted=performance.now();
   const prior=$('#conversation').innerHTML;
   if(!run)$('#conversation').innerHTML='';
@@ -64,11 +67,12 @@ async function submitText(text){
     }else run=await post('/api/runs',{text,siteId:$('#site').value,model:$('#model').value,language:$('#language').value,...(photo?{photo}:{})});
     $('#report').value='';clearPhoto();renderRun();await loadApprovals();
     if(run.escalated)toast('Job stopped. A local supervisor handover has been recorded.');
+    if(speakWhenReady)await playSpeech(requestStarted);
   }catch(e){$('#conversation').innerHTML=prior;toast(e.message);}finally{busy(false);}
 }
 function clearPhoto(){photo=undefined;photoName='';$('#photo').value='';$('#attachment').classList.add('hidden');$('#attachment').textContent='';}
 async function newJob(){
-  cancelSpeech();if(recording)await stopRecording();run=undefined;lockContext(false);clearPhoto();$('#report').value='';
+  voiceCapture?.cancel();voiceCapture=undefined;speakAfterSubmit=false;cancelSpeech();if(recording)await stopRecording();run=undefined;lockContext(false);clearPhoto();$('#report').value='';
   $('#job-state').textContent='Ready for intake';$('#safety-status').textContent='Safety gate active';$('#safety-status').classList.remove('stopped');
   $('#conversation').innerHTML=welcomeHtml;$('#procedure').innerHTML=procedureHtml;$('#run-metrics').classList.add('hidden');await view('workbench');
 }
@@ -112,8 +116,10 @@ async function loadHistory(){
 }
 async function playSpeech(started=performance.now()){
   if(!run)return;
-  cancelSpeech();const id=run.id;
+  cancelSpeech();const id=run.id,generation=speechGeneration;
   const metric=()=>{
+    if(generation!==speechGeneration)return;
+    clearTimeout(speechStartTimer);$('#voice-status').textContent='Speaking current response';
     const timeToFirstAudioMs=performance.now()-started;
     toast(`First audio: ${(timeToFirstAudioMs/1000).toFixed(2)}s · ${bootstrap.mode==='demo'?'browser demo':'OpenAI speech'}`);
     post(`/api/runs/${id}/audio-metrics`,{timeToFirstAudioMs,provider:bootstrap.mode==='demo'?'browser-demo':'openai'}).catch(e=>toast(e.message));
@@ -121,7 +127,16 @@ async function playSpeech(started=performance.now()){
   if(bootstrap.mode==='demo'){
     if(!window.speechSynthesis)throw Error('Browser speech is unavailable. The text response remains available.');
     const gated=await post(`/api/runs/${id}/speech-text`,{});
-    const utterance=new SpeechSynthesisUtterance(gated.text);utterance.lang=gated.language==='hi'?'hi-IN':'en-IN';utterance.rate=.92;utterance.onstart=metric;utterance.onerror=()=>toast('Browser audio was interrupted or unavailable.');window.speechSynthesis.speak(utterance);return;
+    if(generation!==speechGeneration||run?.id!==id)return;
+    // Retain the utterance while Edge speaks, and release recognition before TTS.
+    const utterance=new SpeechSynthesisUtterance(gated.text);activeUtterance=utterance;
+    utterance.lang=gated.language==='hi'?'hi-IN':'en-IN';utterance.rate=.92;
+    $('#voice-status').textContent='Starting browser audio?';
+    utterance.onstart=metric;
+    utterance.onend=()=>{if(generation!==speechGeneration)return;clearTimeout(speechStartTimer);activeUtterance=null;$('#voice-status').textContent='Browser demo voice';};
+    utterance.onerror=()=>{if(generation!==speechGeneration)return;clearTimeout(speechStartTimer);activeUtterance=null;$('#voice-status').textContent='Audio unavailable ? tap Read current step';toast('Browser audio did not play. Tap Read current step.');};
+    speechStartTimer=setTimeout(()=>{if(generation!==speechGeneration)return;$('#voice-status').textContent='Tap Read current step to enable audio';toast('Automatic audio has not started. Tap Read current step to enable browser playback.');},4000);
+    window.speechSynthesis.resume();window.speechSynthesis.speak(utterance);return;
   }
   const response=await fetch(`/api/runs/${id}/speech`,{method:'POST',headers:{'Content-Type':'application/json','x-sitefix-client':'local-ui'},body:'{}'});
   if(!response.ok)throw Error((await response.json()).error);
@@ -131,7 +146,7 @@ async function playSpeech(started=performance.now()){
 }
 async function stopRecording(){
   if(recorder&&recorder.state==='recording')recorder.stop();
-  recognition?.stop();recording=false;$('#voice-button').classList.remove('recording');$('#voice-status').textContent='Processing voice…';
+  if(voiceCapture)voiceCapture.finish();else recognition?.stop();recording=false;$('#voice-button').classList.remove('recording');$('#voice-status').textContent='Processing voice…';
 }
 async function toggleVoice(){
   if(recording){await stopRecording();return;}
@@ -140,11 +155,24 @@ async function toggleVoice(){
   if(bootstrap.mode==='demo'){
     const SpeechRecognition=window.SpeechRecognition??window.webkitSpeechRecognition;
     if(!SpeechRecognition)throw Error('This browser has no speech recognition. Use text or live OpenAI voice mode.');
-    recognition=new SpeechRecognition();recognition.lang=$('#language').value==='hi'?'hi-IN':'en-IN';recognition.interimResults=false;
-    recognition.onresult=async event=>{const text=event.results[0][0].transcript;await submitText(text);if(run)playSpeech(requestStarted).catch(e=>toast(e.message));};
-    recognition.onerror=e=>toast(`Browser demo speech: ${e.error}`);
-    recognition.onend=()=>{recording=false;$('#voice-button').classList.remove('recording');$('#voice-status').textContent='Browser demo voice';};
-    recognition.start();recording=true;toast('Browser speech fallback. Your browser may use its own speech service.');
+    recognition=new SpeechRecognition();recognition.lang=$('#language').value==='hi'?'hi-IN':'en-IN';
+    voiceCapture=globalThis.SitefixVoiceCapture(recognition,{
+      preview:text=>{$('#report').value=text;},
+      ready:async text=>{
+        $('#report').value=text;
+        if(text.trim().split(/\s+/).length<3&&!/los|wi-?fi|power|smoke|sparks|battery|next|done/i.test(text)){
+          speakAfterSubmit=false;$('#voice-status').textContent='Please describe the fault, or edit your report';
+          toast('Only a short fragment was captured. Please record the full fault report.');return;
+        }
+        speakAfterSubmit=true;$('#voice-status').textContent='Checking your report?';
+        await submitText(text);
+      },
+      finished:()=>{recording=false;$('#voice-button').classList.remove('recording');},
+      error:message=>{speakAfterSubmit=false;$('#voice-status').textContent='Review captured text or type your report';toast(message);}
+    });
+    recording=true;voiceCapture.start();
+    if(!recording)return;
+    toast('Speak your full report. Pause for about two seconds to submit automatically, or click the microphone to finish.');
   }else{
     mediaStream=await navigator.mediaDevices.getUserMedia({audio:true});
     const mime=['audio/webm','audio/mp4','audio/ogg'].find(type=>MediaRecorder.isTypeSupported(type));

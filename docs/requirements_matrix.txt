@@ -10,14 +10,14 @@ R5 Context: stable prefix, bounded evidence, recent-message compaction and autho
 R6 Coding: LIVE structured Codex SDK YAML draft passed on 2 December. Host materializes candidate, checks exact semantic values, runs trusted validator, returns diff. Two approvals tested in demo; no device deployment. This is a host-materialized structured drafting implementation, not a claim that Codex executed shell validation itself.
 R7 Isolation/recovery: driver home empty; real key in host proxy; harness/state outside task. workspace-write/no network requested. Local persisted recovery tested. Full host read isolation is not claimed.
 R8 Guardrails: independent input/document/output/effect gates; malicious instruction blocked in eval and UI. Hazards revoke approvals. Local webhook delivery/failure tests; real external URL pending.
-R9 Eval pack: 36 deterministic contracts and saved regressions. Full live held-out suite and human-calibrated grader still pending.
+R9 Eval pack: 36 deterministic contracts and saved regressions. Full live held-out suite pending; binary model-grader calibration completed against 32 user-positive labels, with rejection-rate limitation.
 R10 Traces: IDs, tool/approval events, usage/cost; missing/audio pricing marked unknown. Codex reservations retained until recorded usage supports reconciliation.
 R11 Models: strong reasoning diagnosis + mini routing, configurable; guarded coding fixed to mini. Offline tables and one-case live single/multi comparison; no general superiority conclusion.
 R12 Deployment: 2-page design note covers localhost surface, OpenAI processing, retention limits, external secrets, production isolation/identity requirements.
 
 E1/E2/E3: initial 35 evals committed before implementation; 36 now, near-miss/adversarial/escalation/Hindi/multi-turn mix; expected behavior/check methods recorded.
 E4: correctness/cost/latency table exists for offline suite. Live smoke evidence separate; not full-case live target certification.
-E5: grader implemented; >=20 genuine personal human labels required before calibration. No fabricated labels.
+E5: real bounded mini-model grader calibrated against 32 supplied yes labels; agreement 100%, FP=0/FN=0, false-positive rate not estimable (no human negatives). CSV/JSON saved; no invented labels.
 E6: saved negated-hazard before/after experiment; additional actual live failures preserved. Mapping-order validator regression test added.
 E7: offline full single/multi suite and small live comparison exist. Full live paired evidence pending budget/usage reconciliation.
 E8: npm run eval executes offline suites and writes results reproducibly. npm run verify runs build/test/eval/media contracts.

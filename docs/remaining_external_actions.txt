@@ -1,0 +1,5 @@
+EXTERNAL ACTIONS - PREPARED, WAITING FOR DESTINATIONS
+1. Supervisor: supply intended webhook URL. Configure it only in external secrets; run scripts/check_webhook.mjs to send a synthetic handover and record HTTP delivery. Do not send to arbitrary request-bin services.
+2. Repository: supply private company repository URL and confirm account access. Local reviewed commits exist; no remote currently configured. Add the specific authorized remote, push branch, verify remote HEAD. Do not invent a company server or publish publicly.
+3. Browser: user elected to perform checks; docs/sitefix_manual_acceptance.txt lists expected outcomes. No Edge access used during this checkpoint.
+4. Budget: full default-model paired live suite cannot be guaranteed within current conservative headroom. Preserve unknown usage reservations. Reconcile billing/export or obtain a revised limit before scheduling broader billable runs.

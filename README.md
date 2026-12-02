@@ -180,7 +180,7 @@ These documents informed the integration code. Recheck project availability, cur
 
 ## Verification and handover (2 December 2026)
 
-- `npm test`: 24 behavioral tests, including coding request budget rules.
+- `npm test`: 30 behavioral tests, including coding request budget rules.
 - `npm run eval`: 36 deterministic cases; separate from live model quality.
 - `node scripts/check_media_http.mjs`: real localhost HTTP routes with explicit OpenAI fixtures. Covers staged-photo replay, combined audio/photo intake, live supervisor authentication, approved effects, speech output and later hazard gating. It does not call OpenAI or measure microphone quality.
 - `python scripts/smoke_http.py`: exercises an already-running demo server, including both configuration approvals. Requires validator subprocess execution on the host.
@@ -189,3 +189,13 @@ These documents informed the integration code. Recheck project availability, cur
 - `node --env-file=../../.sitefix/.env scripts/check_codex_live.mjs` invokes the actual guarded live coding task. Read the ledger before running; no concurrent billable runners. Outcomes are written under evals/live.
 
 Do not run unrestricted `eval:live` or `grade` under the current budget. Keep all recorded reservations until backed by provider usage. Human labeling, SOP/Hindi review, licence confirmation, real speech recording, personal reflection/demo and private external destinations remain author responsibilities.
+
+## Latest acceptance and calibration
+
+English demo microphone capture and automatic submission after 2.2 seconds of silence were manually accepted by the user. The browser retains a click-to-finish option and rejects short ambiguous fragments before intake. A speech-start event is not a calibrated hardware latency benchmark.
+
+`evals/grader_calibration.json` / CSV contain a real gpt-5.4-mini grader comparison against 32 user-supplied positive labels: 100% agreement, 0 false positives, 0 false negatives. False-positive rate/specificity are not estimable without human-negative candidates. The grader saw candidate inputs/expected/actual outputs, not the human labels or rule-pass flags. `scripts/grade_bounded.mjs` reproduces batched grading with token/request/budget limits; it is billable and checks the cumulative ledger.
+
+`docs/human_review_followups.txt` and `evals/followup_review_evidence.json` provide per-turn replays for E28/E29/E31/E32, including proposal/approval states. Labels remain blank until personally reviewed.
+
+Use `docs/sitefix_manual_acceptance.txt` for remaining browser checks. With an intended supervisor endpoint configured externally, `node --env-file=../../.sitefix/.env scripts/check_webhook.mjs` sends one synthetic handover and writes delivery evidence. No external endpoint has yet been supplied or tested.

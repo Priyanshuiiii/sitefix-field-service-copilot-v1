@@ -1,6 +1,6 @@
 {
   "limitUsd": 0.75,
-  "priorEstimatedUsd": 0.0673309,
+  "priorEstimatedUsd": 0.08001865,
   "reservedUsd": 0.6,
   "requests": 20,
   "reconciliation": {
@@ -23,7 +23,7 @@
       "stage": "stt",
       "usd": 0.15,
       "reconciled": true,
-      "actualEstimatedUsd": 8.625e-05
+      "actualEstimatedUsd": 0.00008625
     }
   ],
   "codexReservations": [
@@ -86,7 +86,7 @@
     {
       "stage": "stt",
       "source": "multimodal_smoke.json recorded usage",
-      "estimatedUsd": 8.625e-05,
+      "estimatedUsd": 0.00008625,
       "releasedReservationUsd": 0.15
     },
     {
@@ -98,6 +98,56 @@
       "source": "codex_application_1796197391178.json",
       "estimatedUsd": 0.004629,
       "releasedReservationUsd": 0.04
+    }
+  ],
+  "graderReservations": [
+    {
+      "at": "2026-12-02T09:29:48.377Z",
+      "usd": 0.04,
+      "ids": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E09",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16"
+      ],
+      "reconciled": true,
+      "actualEstimatedUsd": 0.0062595
+    },
+    {
+      "at": "2026-12-02T09:29:53.213Z",
+      "usd": 0.04,
+      "ids": [
+        "E17",
+        "E18",
+        "E19",
+        "E20",
+        "E21",
+        "E22",
+        "E23",
+        "E24",
+        "E25",
+        "E26",
+        "E27",
+        "E30",
+        "E33",
+        "E34",
+        "E35",
+        "E36"
+      ],
+      "reconciled": true,
+      "actualEstimatedUsd": 0.00642825
     }
   ]
 }

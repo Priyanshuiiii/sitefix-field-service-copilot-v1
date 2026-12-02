@@ -1,8 +1,10 @@
 FINAL LOCAL VERIFICATION - 2 December 2026
-npm run verify: PASS. Build + 24 behavioral tests + 36 offline cases + media HTTP fixture contracts.
+npm run verify: PASS. Build + 30 behavioral tests + 36 offline cases + media HTTP fixture contracts.
 python scripts/smoke_http.py: PASS after restarting the identified demo listener with subprocess permission.
 Live actual draftConfig: PASS structured Codex YAML candidate, semantic host validation, trusted validator and reviewable diff. Data: latest passed evals/live/codex_application_*.json.
 Edge UI: both configuration approvals, malicious instruction stop, earlier intake/citations, next step and hazard stop observed. Photo chooser forced tool termination due URL uncertainty; do not claim upload/mobile/microphone completion.
 PDF QA: final 2-page design note and 1-page readout regenerated, every rendered page inspected; no clipping/overlap observed.
 External secrets now in workspace .sitefix/.env, outside Git root. No secret values in outputs.
 Full live evals, real voice latency/playback and human calibration are NOT complete. See requirements_matrix.txt and root PRIORITY.txt for dependencies.
+
+Accepted voice changes: user confirmed continuous demo microphone capture, silence-based automatic submission and working voice flow. Grader now calibrated on 32 genuine user-positive labels; agreement 1.0, FP/FN counts zero, false-positive rate not estimable. Candidate and label hashes checked after verification. Four unlabeled multi-turn cases have a trace supplement.

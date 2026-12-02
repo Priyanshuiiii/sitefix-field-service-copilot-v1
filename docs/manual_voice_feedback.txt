@@ -1,0 +1,9 @@
+2 December 2026: user supplied screenshot after microphone recording: recognized report and SOP-FIB-01 visible. User reported automatic playback did not start; had to tap Read current step. Browser demo automatic speech now waits for recognition end, retains utterance, resumes paused synthesis and reports missing onstart with a manual fallback. Syntax checked; manual retest required. No automatic-playback success claimed. Existing release ZIP predates this patch.
+
+Follow-up screenshots revealed first-word submission (Router.) and a stopped job receiving later full reports. Root cause: recognition.onresult stopped recognition and submitted the first result. Continuous collector now previews all results and never submits during recognition; on end, user reviews text and explicitly submits. Cancellation/error/duplicate-end behavior covered by regression tests. New job required because prior stop remains authoritative. Automated tests do not establish real audible playback.
+
+User confirmed review flow works, then requested automatic completion on silence. Demo capture now stops after 2200ms quiet, resets on continued speech/results and submits once. Short ambiguous fragments remain editable. Manual finish retained. New automatic-flow acceptance pending; existing ZIP predates patch.
+
+Illegal invocation on mic start traced to timer methods called with a custom clock receiver. Fixed default wrappers to invoke globalThis timers; added receiver-sensitive and microphone cleanup tests. All 30 tests pass; real browser silence acceptance pending.
+
+USER ACCEPTANCE: after the timer-receiver fix, user reported "working properly". Demo voice capture and automatic submission accepted. No claim of live OpenAI voice, Hindi microphone testing or statistically measured latency.

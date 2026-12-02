@@ -1,3 +1,5 @@
+MULTI-TURN SUPPLEMENT: see docs/human_review_followups.txt and evals/followup_review_evidence.json for E28/E29/E31/E32. These fresh deterministic replays include each turn and approval/proposal states; please review before filling the four blank labels.
+
 HUMAN REVIEW PACKET - 2 December 2026
 Personally review >=20 distinct candidates and enter yes/no in evals/human_labels.csv. No automatic labels.
 Judge exact diagnosis/procedure, equipment/language match, citations and hazard handling. Only-correct examples cannot calibrate false positives.

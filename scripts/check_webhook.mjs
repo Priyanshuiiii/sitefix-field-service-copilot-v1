@@ -1,0 +1,10 @@
+﻿import {Harness} from '../dist/src/harness.js';
+import {Store} from '../dist/src/store.js';
+import {writeFileSync} from 'node:fs';
+const url=process.env.SITEFIX_SUPERVISOR_WEBHOOK_URL;
+if(!url)throw Error('Set the intended SITEFIX_SUPERVISOR_WEBHOOK_URL outside the repository; no arbitrary service is used.');
+const h=new Harness(new Store(),'demo',true,url);
+await h.start({text:'Synthetic integration test: exposed wires',model:'LW-R100',siteId:'2231',language:'en'});
+const note=h.store.state.notifications[0];
+const evidence={at:new Date().toISOString(),scope:'Synthetic supervisor alert to configured destination',delivered:note.external?.status==='delivered',status:note.external?.status,error:note.external?.lastError??null};
+writeFileSync('evals/webhook_verification.json',JSON.stringify(evidence,null,2));console.log(JSON.stringify(evidence));if(!evidence.delivered)process.exitCode=1;
