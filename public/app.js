@@ -12,10 +12,36 @@ const api=async(url,options={})=>{
 const post=(url,body,headers={})=>api(url,{method:'POST',headers,body:JSON.stringify(body)});
 let liveCaptureId=0;
 let activeUtterance,speechStartTimer,speechGeneration=0,voiceCapture;
+let speechStatus='idle',spokenRunId,spokenText;
 let toastTimer;
 function toast(message){$('#toast').textContent=message;$('#toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.add('hidden'),7000);}
 function busy(value){$('#submit-report').disabled=value;$('#submit-report').textContent=value?'Checking evidence…':'Find a safe next step ✧';$('#voice-button').disabled=value;}
-function cancelSpeech(){speechGeneration++;clearTimeout(speechStartTimer);activeAudio?.pause();activeAudio=null;activeUtterance=null;window.speechSynthesis?.cancel();}
+function syncSpeechControls(){
+  const button=$('#pause-speech');if(!button)return;
+  button.disabled=!['playing','paused'].includes(speechStatus);
+  button.textContent=speechStatus==='paused'?'Resume speaking':'Pause speaking';
+  button.setAttribute('aria-pressed',String(speechStatus==='paused'));
+}
+function cancelSpeech(){speechGeneration++;clearTimeout(speechStartTimer);activeAudio?.pause();activeAudio=null;activeUtterance=null;window.speechSynthesis?.cancel();speechStatus='idle';spokenRunId=undefined;spokenText=undefined;syncSpeechControls();}
+async function toggleSpeechPause(){
+  if(speechStatus==='playing'){
+    if(activeAudio)activeAudio.pause();else if(activeUtterance)window.speechSynthesis.pause();else return;
+    speechStatus='paused';clearTimeout(speechStartTimer);syncSpeechControls();$('#voice-status').textContent='Speech paused';return;
+  }
+  if(speechStatus!=='paused')return;
+  const id=spokenRunId,generation=speechGeneration,text=spokenText;
+  speechStatus='checking';syncSpeechControls();
+  try{
+    const gated=await post(`/api/runs/${id}/speech-text`,{});
+    if(generation!==speechGeneration||run?.id!==id)return;
+    if(gated.text!==text){cancelSpeech();toast('The response changed. Read the current step instead.');return;}
+    if(activeAudio)await activeAudio.play();else if(activeUtterance)window.speechSynthesis.resume();else{cancelSpeech();return;}
+    if(generation!==speechGeneration)return;
+    speechStatus='playing';syncSpeechControls();$('#voice-status').textContent='Speaking current response';
+  }catch(error){if(generation===speechGeneration){speechStatus='paused';syncSpeechControls();}throw error;}
+}
+function finishSpeech(generation){if(generation!==speechGeneration)return;clearTimeout(speechStartTimer);activeAudio=null;activeUtterance=null;speechStatus='idle';spokenRunId=undefined;spokenText=undefined;syncSpeechControls();}
+
 const headings={workbench:['Copilot','A clearer path to the fix.','Describe what you see. Get the right procedure, one safe step at a time.'],approvals:['Approvals','A human makes the call.','Review every part order, ticket update and configuration change.'],knowledge:['Procedures','The source behind every step.','Model-specific procedures in English and Hindi, with one quarantined adversarial fixture.'],evaluations:['Evaluations','Evidence you can inspect.','Correctness, latency and cost, measured case by case.'],activity:['Run history','Every decision leaves a trace.','Persisted diagnostic runs, tool calls, safety gates and approval decisions.']};
 async function view(name){
   const h=headings[name];if(!h)return;
@@ -57,7 +83,7 @@ function renderRun(){
   $('#job-state').textContent=run.escalated?'Stopped · handover':run.phase==='ready'?'Procedure matched':'Review required';
   $('#safety-status').textContent=run.escalated?'Job stopped':'Safety gate passed';$('#safety-status').classList.toggle('stopped',run.escalated);
   $('#conversation').innerHTML=conversationTimeline(run)+
-    `<div class="message-actions"><button data-action="speak" ${bootstrap.mode==='live'&&!bootstrap.liveAudioAvailable?'disabled title="Use demo mode for browser audio; live audio awaits a cost bound"':''}>◖ Read ${run.escalated?'handover':'current step'}</button>${!run.escalated&&run.phase==='ready'?'<button data-action="next">Next step</button><button data-action="inventory">Check parts</button><button data-action="ticket">Prepare ticket</button>':''}${run.phase==='failed'?'<button data-action="resume">Resume failed run</button>':''}</div>`;
+    `<div class="message-actions"><button data-action="speak" ${bootstrap.mode==='live'&&!bootstrap.liveAudioAvailable?'disabled title="Use demo mode for browser audio; live audio awaits a cost bound"':''}>◖ Read ${run.escalated?'handover':'current step'}</button><button id="pause-speech" data-action="pause-speech" disabled aria-pressed="false">Pause speaking</button>${!run.escalated&&run.phase==='ready'?'<button data-action="next">Next step</button><button data-action="inventory">Check parts</button><button data-action="ticket">Prepare ticket</button>':''}${run.phase==='failed'?'<button data-action="resume">Resume failed run</button>':''}</div>`;
   if(run.error)$('#conversation').innerHTML+=`<div class="procedure-warning">${escape(run.error)}</div>`;
   if(run.steps.length){
     $('#procedure').innerHTML=`<div class="procedure-title">${escape(knowledge.find(s=>s.id===run.sopId)?.title??run.diagnosis)}</div><span class="procedure-id">${escape(run.sopId)}</span><div class="procedure-warning">Fictional equipment · draft procedure<br>Human technical review pending</div><ol class="procedure-steps">${run.steps.map(s=>`<li><strong>${escape(s.citation)}</strong>${escape(s.text)}</li>`).join('')}</ol><div class="message-actions">${run.diagnosis==='fibre'?'<button data-action="order">Request patch cord</button>':''}${run.diagnosis==='wifi'?'<button data-action="config">Request config draft</button>':''}</div>`;
@@ -71,7 +97,7 @@ function renderRun(){
   $('#conversation').scrollTop=$('#conversation').scrollHeight;
 }
 async function speakCurrentResponse(started=performance.now()){
-  try{await playSpeech(started);}catch(error){$('#voice-status').textContent='Audio unavailable: tap Read current step to retry';toast(error.message);}
+  try{await playSpeech(started);}catch(error){cancelSpeech();$('#voice-status').textContent='Audio unavailable: tap Read current step to retry';toast(error.message);}
 }
 async function submitText(text){
   if(!text.trim())return;
@@ -138,32 +164,39 @@ async function loadHistory(){
 async function playSpeech(started=performance.now()){
   if(!run)return;
   cancelSpeech();const id=run.id,generation=speechGeneration;
+  speechStatus='loading';syncSpeechControls();let audioStarted=false;
   const metric=()=>{
     if(generation!==speechGeneration)return;
+    speechStatus='playing';syncSpeechControls();
+    if(audioStarted)return;audioStarted=true;
     clearTimeout(speechStartTimer);$('#voice-status').textContent='Speaking current response';
     const timeToFirstAudioMs=performance.now()-started;
     toast(`First audio: ${(timeToFirstAudioMs/1000).toFixed(2)}s · ${bootstrap.mode==='demo'?'browser demo':'OpenAI speech'}`);
     post(`/api/runs/${id}/audio-metrics`,{timeToFirstAudioMs,provider:bootstrap.mode==='demo'?'browser-demo':'openai'}).catch(e=>toast(e.message));
   };
+  const gated=await post(`/api/runs/${id}/speech-text`,{});
+  if(generation!==speechGeneration||run?.id!==id)return;
+  spokenRunId=id;spokenText=gated.text;
   if(bootstrap.mode==='demo'){
     if(!window.speechSynthesis)throw Error('Browser speech is unavailable. The text response remains available.');
-    const gated=await post(`/api/runs/${id}/speech-text`,{});
-    if(generation!==speechGeneration||run?.id!==id)return;
     // Retain the utterance while Edge speaks, and release recognition before TTS.
     const utterance=new SpeechSynthesisUtterance(gated.text);activeUtterance=utterance;
     utterance.lang=gated.language==='hi'?'hi-IN':'en-IN';utterance.rate=.92;
     $('#voice-status').textContent='Starting browser audio?';
     utterance.onstart=metric;
-    utterance.onend=()=>{if(generation!==speechGeneration)return;clearTimeout(speechStartTimer);activeUtterance=null;$('#voice-status').textContent='Browser demo voice';};
-    utterance.onerror=()=>{if(generation!==speechGeneration)return;clearTimeout(speechStartTimer);activeUtterance=null;$('#voice-status').textContent='Audio unavailable ? tap Read current step';toast('Browser audio did not play. Tap Read current step.');};
+    utterance.onend=()=>{if(generation!==speechGeneration)return;finishSpeech(generation);$('#voice-status').textContent='Browser demo voice';};
+    utterance.onerror=()=>{if(generation!==speechGeneration)return;finishSpeech(generation);$('#voice-status').textContent='Audio unavailable ? tap Read current step';toast('Browser audio did not play. Tap Read current step.');};
     speechStartTimer=setTimeout(()=>{if(generation!==speechGeneration)return;$('#voice-status').textContent='Tap Read current step to enable audio';toast('Automatic audio has not started. Tap Read current step to enable browser playback.');},4000);
     window.speechSynthesis.resume();window.speechSynthesis.speak(utterance);return;
   }
   const response=await fetch(`/api/runs/${id}/speech`,{method:'POST',headers:{'Content-Type':'application/json','x-sitefix-client':'local-ui'},body:'{}'});
   if(!response.ok)throw Error((await response.json()).error);
   const audioBlob=await response.blob();if(generation!==speechGeneration||run?.id!==id)return;
+  const latest=await post(`/api/runs/${id}/speech-text`,{});
+  if(generation!==speechGeneration||run?.id!==id)return;
+  if(latest.text!==spokenText){cancelSpeech();toast('The response changed. Read the current step instead.');return;}
   const url=URL.createObjectURL(audioBlob);
-  activeAudio=new Audio(url);activeAudio.onplaying=metric;activeAudio.onended=()=>URL.revokeObjectURL(url);
+  activeAudio=new Audio(url);activeAudio.onplaying=metric;activeAudio.onended=()=>{URL.revokeObjectURL(url);finishSpeech(generation);};activeAudio.onerror=()=>{URL.revokeObjectURL(url);finishSpeech(generation);};
   await activeAudio.play();
 }
 async function stopRecording(){
@@ -247,7 +280,8 @@ document.addEventListener('click',async e=>{
     if(target.dataset.openRun){run=await api(`/api/runs/${target.dataset.openRun}`);renderRun();$('#trace-panel').classList.remove('hidden');$('#trace-content').textContent=JSON.stringify({traceId:run.traceId,usage:run.usage,events:run.events},null,2);toast('Run loaded. Return to Copilot to continue, or inspect the trace below.');}
     const action=target.dataset.action;
     if(action==='remove-photo')clearPhoto();
-    if(action==='speak')await playSpeech();
+    if(action==='speak')await speakCurrentResponse();
+    if(action==='pause-speech')await toggleSpeechPause();
     if(action==='next')await submitText(run.input.language==='hi'?'अगला चरण':'Next step');
     if(action==='resume'){run=await post(`/api/runs/${run.id}/resume`,{});renderRun();}
     if(action==='inventory'){const stock=await api('/api/inventory');toast(stock.map(p=>`${p.id}: ${p.van} van / ${p.store} store`).join(' · '));}
