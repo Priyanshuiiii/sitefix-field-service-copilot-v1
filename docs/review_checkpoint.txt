@@ -10,3 +10,9 @@ TTS produced 158444 WAV bytes; STT transcribed the synthetic fixture accurately,
 PDFs regenerated and all three pages visually inspected; no clipping or overlap observed.
 Known prototype limits: staged photos are in-memory; webhook delivery is awaited after local commit and is not a durable background outbox; coding execution has no enforced per-task spending cap. Production isolation/identity/storage remain out of scope.
 BLOCKED: browser UI bridge, real microphone recording, Codex budget/isolation verification, 20+ human labels, external webhook URL, private Git remote.
+
+2 December browser QA: resume authorized; demo health passed; browser host unavailable on tab creation and inventory retry. See browser_qa_20261202.txt. UI verification remains blocked.
+
+2 December correction: native Edge desktop controls worked from the VS Code session. Demo UI intake/SOP-FIB-01 citations, next-step and hazard handover passed; narrow/desktop screenshots inspected. Browser QA is partial, not connection-blocked. Approval/config/mobile/upload/microphone coverage remains pending. See docs/browser_qa_20261202_native.txt. No billable calls.
+
+FINAL 2 DECEMBER: external secrets loading; application-level bounded Codex proxy + empty driver home; structured YAML draft LIVE pass; semantic mapping-order validation fixed with regression coverage; 24 behavioral tests; combined media HTTP fixtures; native Edge both config approvals/injection block observed. See requirements_matrix.txt and current PRIORITY.txt for pending external dependencies.

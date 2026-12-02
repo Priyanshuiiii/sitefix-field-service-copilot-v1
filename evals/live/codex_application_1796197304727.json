@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-02T07:41:31.284Z",
+  "scope": "Actual application draftConfig live Codex task with host proxy and validation",
+  "passed": false,
+  "sdkUsage": {
+    "input_tokens": 11954,
+    "cached_input_tokens": 5632,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 317,
+    "reasoning_output_tokens": 151
+  },
+  "error": "Host validation rejected unexpected template changes."
+}

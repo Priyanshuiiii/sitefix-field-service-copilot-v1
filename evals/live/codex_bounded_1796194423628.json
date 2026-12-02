@@ -1,0 +1,8 @@
+{
+  "at": "2026-12-02T06:53:43.472Z",
+  "scope": "Bounded Codex SDK YAML edit; no device deployment",
+  "forwarded": 0,
+  "rejected": [],
+  "passed": false,
+  "failureCategory": "subprocess permission"
+}

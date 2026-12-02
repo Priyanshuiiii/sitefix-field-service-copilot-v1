@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-02T07:43:05.115Z",
+  "scope": "Actual application draftConfig live Codex task with host proxy and validation",
+  "passed": true,
+  "result": {
+    "kind": "config-draft",
+    "template": "LW-R100",
+    "channel": 6,
+    "before": "model: LW-R100\nnetwork:\n  wifi_channel: 1\n  management_access: restricted\nsafety:\n  power_isolation_required: true\n",
+    "after": "model: LW-R100\nnetwork:\n  wifi_channel: 6\n  management_access: restricted\nsafety:\n  power_isolation_required: true",
+    "diff": "--- a/LW-R100.yaml\n+++ b/LW-R100.yaml\n@@ -1,5 +1,5 @@\n model: LW-R100\n network:\n-  wifi_channel: 1\n+  wifi_channel: 6\n   management_access: restricted\n safety:\n",
+    "validation": "Safety invariants present",
+    "hostValidated": true,
+    "sdkUsage": {
+      "input_tokens": 5782,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 65,
+      "reasoning_output_tokens": 16
+    },
+    "provider": "Codex SDK"
+  }
+}

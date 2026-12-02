@@ -1,0 +1,9 @@
+BOUNDED CODEX SDK PREFLIGHT - 2 December 2026
+Experimental runner scripts/live_codex_bounded.mjs leaves the application unchanged.
+Loopback proxy keeps real API credential outside the task. Limits: gpt-5.4-mini only, <=96000 input request bytes, <=1200 output tokens, <=2 requests, USD0.09 reserved/request under existing USD0.75 cumulative ceiling. Approximate worst-case standard mini text cost USD0.0774/request before margin.
+Unknown routes, hidden context, non-text input and unsupported hosted-tool schemas are rejected. SDK requests workspace-write, no task network/search, approval never, no inherited shell environment. No simultaneous billable scripts.
+Preflight evidence evals/live/codex_bounded_*.json preserves failures: subprocess permission, WebSocket GET route, request size, and unsupported hosted tool. Final attempt forwarded ZERO upstream requests. No added API spend or reservations.
+NOT a successful live Codex edit or OS-isolation verification. Review current tool-schema compatibility and test proxy offline before another live attempt. Do not remove filters to force success.
+Locked Windows temp cleanup now records a warning; an earlier attempt left a fictional-template-only directory locked. No real credentials were copied there.
+
+SUPERSEDED CHECKPOINT - 2 December: application-level src/codexBudget.ts now bounds requests. Empty driver home removes inherited plugins. Structured SDK candidate -> host materialization + trusted validator PASSED; see latest passed evals/live/codex_application_*.json. The original shell-candidate failures remain preserved. Current fixed model mini, 44000 request bytes, 1200 output tokens, USD0.04 reserved/request, up to four calls under cumulative guard. Check current ledger before calls.

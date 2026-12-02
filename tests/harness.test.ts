@@ -165,3 +165,19 @@ test('step-by-step guidance advances with citations and stops on a later hazard'
   const stopped=await h.followup(r.id,'Next step, but there are exposed wires');assert.equal(stopped.escalated,true);
   assert.match((await h.speechText(r.id)).text,/Stop work/);
 });
+
+
+test('coding request guard limits output and rejects costly or hidden inputs',async()=>{
+  const {boundedCodexBody}=await import('../src/codexBudget.js');
+  const valid={model:'gpt-5.4-mini',input:'Edit one YAML field',tools:[{type:'function',name:'exec_command'}]};
+  const result=JSON.parse(boundedCodexBody({...valid,max_output_tokens:100000,service_tier:'priority'}));
+  assert.equal(result.max_output_tokens,1200);assert.equal(result.service_tier,'default');assert.equal(result.store,false);
+  for(const extra of [{model:'unpriced'},{previous_response_id:'hidden'},{conversation:'hidden'},{tools:[{type:'web_search'}]},{input:[{type:'input_image'}]},{input:'x'.repeat(65000)}])assert.throws(()=>boundedCodexBody({...valid,...extra}));
+});
+
+
+test('host template validation accepts YAML mapping order but rejects extra fields',()=>{
+  const reordered='safety:\n  power_isolation_required: true\nnetwork:\n  management_access: restricted\n  wifi_channel: 6\nmodel: LW-R100\n';
+  assert.doesNotThrow(()=>validateTemplate(reordered,'LW-R100',6));
+  assert.throws(()=>validateTemplate(reordered+'unexpected: true\n','LW-R100',6));
+});

@@ -41,7 +41,7 @@ Tests cover model-specific retrieval, malicious SOP quarantine, approval replay 
 
 ## Enable the real OpenAI path
 
-Use an environment variable or your organisation's secret store **outside this repository**. Do not paste keys into source files, commit them, or put them into the browser. The npm commands load an optional local `.env` file, which is excluded from Git and submission archives. Keep it private. In a fresh PowerShell terminal, with your project credentials already injected:
+Use an environment variable or your organisation's secret store **outside this repository**. Do not paste keys into source files, commit them, or put them into the browser. The npm commands first load an optional external secrets file at `../../.sitefix/.env` (workspace `.sitefix/.env`). A Git-ignored local `.env` fallback is supported for standalone checkouts, but external secrets or injected environment variables are preferred. Never include secrets in a submission. In a fresh PowerShell terminal, with your project credentials already injected:
 
 ```powershell
 $env:SITEFIX_MODE = 'live'
@@ -69,7 +69,7 @@ Live photo upload invokes OpenAI vision. A supported model label reported in the
 
 Confirm these model IDs are enabled in your team project. Model defaults are compatibility choices, not a claim that they are optimal. The diagnosis and grader use medium reasoning effort; intake, vision and action use low effort. GPT-5/6 and o-series overrides use that setting; non-reasoning overrides use temperature 0 instead. Revalidate any override against that model's supported parameters.
 
-Set `SITEFIX_PRICES_JSON` to the **current approved project prices per million text tokens**, keyed by model ID, with numeric `input`, `output`, and optional `cached` fields. If any model price is absent, cost is `UNPRICED`/`null`, never a fictitious zero. For example, inject a JSON object through your secret/config manager using that schema; no prices are bundled because they change. Audio usage requires reconciliation against the project's audio billing export and is deliberately unpriced. Each run preserves token usage, cached tokens and cost by stage. Evals aggregate **cost per full case**, including simulated user turns. There is no hard application spending cap yet: configure the team's project spending limit and use demo mode during development.
+Set `SITEFIX_PRICES_JSON` to the **current approved project prices per million text tokens**, keyed by model ID, with numeric `input`, `output`, and optional `cached` fields. If any model price is absent, cost is `UNPRICED`/`null`, never a fictitious zero. For example, inject a JSON object through your secret/config manager using that schema; no prices are bundled because they change. Audio usage requires reconciliation against the project's audio billing export and is deliberately unpriced. Each run preserves token usage, cached tokens and cost by stage. Evals aggregate **cost per full case**, including simulated user turns. The live Codex path now has a host-side per-request and cumulative budget guard; text/voice application paths still have no hard spending cap: configure the team's project spending limit and use demo mode during development.
 
 ### Live evals and human calibration
 
@@ -90,9 +90,9 @@ After verifying local Codex CLI authentication and OS sandbox support:
 $env:SITEFIX_ENABLE_CODEX = '1'
 ```
 
-Approve a WiFi-channel draft request in the UI. The SDK creates a temporary workspace containing only a fictional YAML template and validator. It requests `workspace-write`, no network, no web search and no approval escalation. The harness and persistent state stay outside that workspace. Shell environment inheritance is disabled. The host revalidates the candidate against an exact allowed schema/value change, restores its trusted validator, runs it and returns a diff. A **second approval** is required to update the local effective-template store. Stale diffs are rejected. Direct device deployment and Git merging are not implemented.
+Approve a WiFi-channel draft request in the UI. The SDK uses an empty driver home and isolated task workspace. It returns a structured YAML candidate without model-generated shell commands; the host checks the candidate, materializes it beside a trusted validator and executes that validator. It requests `workspace-write`, no network, no web search and no approval escalation. The harness and persistent state stay outside that workspace. Shell environment inheritance is disabled. The host revalidates the candidate against an exact allowed schema/value change, restores its trusted validator, runs it and returns a diff. A **second approval** is required to update the local effective-template store. Stale diffs are rejected. Direct device deployment and Git merging are not implemented.
 
-The SDK's local OS sandbox is a write boundary, **not a promise of a secret-free machine or complete read isolation**. Codex authentication stays in the host driver/project environment or external Codex auth store, not a copied sandbox file. Before a production pilot, run coding tasks on a separate worker with restricted filesystem mounts, credential brokerage and an egress policy; verify those controls on the target OS. Live Codex execution has not been exercised here. In demo mode the same validation/review workflow uses a deterministic candidate and is labelled accordingly.
+The SDK's local OS sandbox is a write boundary, **not a promise of a secret-free machine or complete read isolation**. Codex authentication stays in the host driver/project environment or external Codex auth store, not a copied sandbox file. Before a production pilot, run coding tasks on a separate worker with restricted filesystem mounts, credential brokerage and an egress policy; verify those controls on the target OS. A live structured Codex draft passed host validation on 2 December 2026. Live attempts and their outcomes are preserved in `evals/live/codex_application_*.json` and `codex_bounded_*.json`; failed attempts are not successful execution evidence. In demo mode the same validation/review workflow uses a deterministic candidate and is labelled accordingly.
 
 ## Data and provenance
 
@@ -177,3 +177,15 @@ See [the submission checklist](docs/submission_checklist.md) and [demo walkthrou
 - [OpenAI data controls](https://developers.openai.com/api/docs/guides/your-data)
 
 These documents informed the integration code. Recheck project availability, current prices, endpoint retention and OS sandbox guarantees before the live run.
+
+## Verification and handover (2 December 2026)
+
+- `npm test`: 24 behavioral tests, including coding request budget rules.
+- `npm run eval`: 36 deterministic cases; separate from live model quality.
+- `node scripts/check_media_http.mjs`: real localhost HTTP routes with explicit OpenAI fixtures. Covers staged-photo replay, combined audio/photo intake, live supervisor authentication, approved effects, speech output and later hazard gating. It does not call OpenAI or measure microphone quality.
+- `python scripts/smoke_http.py`: exercises an already-running demo server, including both configuration approvals. Requires validator subprocess execution on the host.
+- Edge native UI: cited intake, next-step, hazard and malicious-instruction stops, configuration drafting and separate diff approval observed. Upload selection was interrupted by browser URL enforcement; mobile-device/microphone/playback coverage remains incomplete.
+- Live SDK smoke checks exist for English/Hindi agents, next-step follow-up, single baseline, vision and synthetic TTS/STT. These are small samples, not the full held-out benchmark.
+- `node --env-file=../../.sitefix/.env scripts/check_codex_live.mjs` invokes the actual guarded live coding task. Read the ledger before running; no concurrent billable runners. Outcomes are written under evals/live.
+
+Do not run unrestricted `eval:live` or `grade` under the current budget. Keep all recorded reservations until backed by provider usage. Human labeling, SOP/Hindi review, licence confirmation, real speech recording, personal reflection/demo and private external destinations remain author responsibilities.

@@ -1,0 +1,14 @@
+EDGE NATIVE UI QA - 2 December 2026
+Context: user explicitly authorized retry from VS Code. Dedicated browser host still unavailable, but native desktop controls successfully accessed Edge.
+Started existing compiled SiteFix in explicit demo mode, localhost:3000. No billable calls.
+Verified through UI:
+- Opened new Edge tab and navigated to localhost; observed SiteFix page and DEMO OFFLINE AGENTS badge.
+- Inspected narrow ~640px window screenshot and maximized desktop screenshot. Limited visual smoke only, not a mobile-device matrix.
+- Entered Red LOS light with bent fibre cable. Submitted and observed SOP-FIB-01, cited step 1, matching LW-R100 and draft/human-review notice.
+- Clicked Next step and observed cited step 2.
+- Opened Approvals view and inspected existing queue. No existing unrelated approval was approved/rejected. A patch-cord click failed outside window bounds; do not count action creation as verified.
+- Returned to current job, submitted There are exposed wires. Observed Job stopped, explicit conductor hazard, local supervisor handover, and repair guide replaced by handover.
+- Left Edge on the stopped synthetic demo job. No microphone permissions, live audio or external notifications attempted.
+Trace of created diagnosis: trace_4a10825a7be84be4ad28255cbedc8e3c.
+Limitations: full approval/config UI flow, mobile viewport matrix, photo upload and real microphone/playback QA remain pending. Native AX clicks can fail for offscreen elements; keyboard navigation and fresh observations worked.
+Result: browser connection, intake/citations, step progression and hazard-stop UI smoke PASS. Overall browser QA PARTIAL.

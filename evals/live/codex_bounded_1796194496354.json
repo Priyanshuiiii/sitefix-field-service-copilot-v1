@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-02T06:54:54.148Z",
+  "scope": "Bounded Codex SDK YAML edit; no device deployment",
+  "forwarded": 0,
+  "rejected": [
+    "route GET /v1/responses",
+    "route GET /v1/responses"
+  ],
+  "passed": false,
+  "failureCategory": "SDK execution or validation"
+}

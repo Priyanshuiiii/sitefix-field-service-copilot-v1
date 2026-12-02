@@ -1,4 +1,5 @@
 import express from 'express';
+import { fileURLToPath } from 'node:url';
 import { randomUUID, timingSafeEqual } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -140,4 +141,6 @@ app.use((error:unknown,_req:express.Request,res:express.Response,_next:express.N
   res.status(/not found/i.test(message)?404:/authentication/i.test(message)?401:400).json({error:message});
 });
 const port=Number(process.env.PORT??3000);
-app.listen(port,'127.0.0.1',()=>console.log(`SiteFix (${settings.mode}) running at http://127.0.0.1:${port}\nLocal simulations only; see README.md for live setup and submission checklist.`));
+if(process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta.url))app.listen(port,'127.0.0.1',()=>console.log(`SiteFix (${settings.mode}) running at http://127.0.0.1:${port}\nLocal simulations only; see README.md for live setup and submission checklist.`));
+
+export { app, harness };

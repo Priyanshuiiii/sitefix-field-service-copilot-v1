@@ -1,0 +1,11 @@
+BROWSER QA ATTEMPT - 2 December 2026
+Owner: assistant/shared
+User explicitly authorized Edge browser QA; earlier hold is revoked.
+Local health check passed: GET http://127.0.0.1:3000/api/health -> {"ok":true,"mode":"demo"}.
+Attempted Edge tab creation and a separate browser inventory retry.
+Both returned: The browser access host is unavailable.
+No browser UI workflow, responsive layout, microphone or playback verification was possible.
+Extension installation was previously confirmed by user screenshots; an installed extension alone does not verify the browser host connection.
+Status: BLOCKED by browser integration host, not by missing user authorization.
+Next action: restart Edge and ChatGPT desktop, use the configured Edge profile, then explicitly mention @Edge in this chat (or a fresh chat if connection state remains stale) and request another QA attempt.
+No API calls or budget changes. No UI tests marked complete.

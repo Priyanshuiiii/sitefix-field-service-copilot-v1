@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-02T07:03:02.234Z",
+  "scope": "Bounded Codex SDK YAML edit; no device deployment",
+  "forwarded": 0,
+  "rejected": [
+    "hosted tool [{\"type\":\"function\"},{\"type\":\"function\"},{\"type\":\"function\"},{\"type\":\"function\"},{\"type\":\"function\"},{\"type\":\"function\"},{\"type\":\"function\"},{\"type\":\"namespace\",\"children\":[{\"type\":\"function\",\"name\":\"close_agent\"},{\"type\":\"function\",\"name\":\"resume_agent\"},{\"type\":\"function\",\"name\":\"send_input\"},{\"type\":\"function\",\"name\":\"spawn_agent\"},{\"type\":\"function\",\"name\":\"wait_agent\"}]},{\"type\":\"namespace\",\"children\":[{\"type\":\"function\",\"name\":\"js\"},{\"type\":\"function\",\"name\":\"js_reset\"}]},{\"type\":\"namespace\",\"children\":[{\"type\":\"function\",\"name\":\"js\"},{\"type\":\"function\",\"name\":\"js_add_node_module_dir\"},{\"type\":\"function\",\"name\":\"js_reset\"}]},{\"type\":\"function\"},{\"type\":\"function\"},{\"type\":\"function\"}]"
+  ],
+  "passed": false,
+  "failureCategory": "SDK execution or validation"
+}

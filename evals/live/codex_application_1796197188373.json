@@ -1,0 +1,6 @@
+{
+  "at": "2026-12-02T07:39:35.739Z",
+  "scope": "Actual application draftConfig live Codex task with host proxy and validation",
+  "passed": false,
+  "error": "Host validation rejected unexpected template changes."
+}

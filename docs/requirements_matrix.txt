@@ -1,0 +1,28 @@
+ASSIGNMENT REQUIREMENT / EVIDENCE MATRIX - 2 December 2026
+Source: user-supplied Assignment_A_SiteFix_Field_Service_Copilot (1).pdf.
+Implementation status is distinct from live evidence and author sign-off.
+
+R1 Voice: implemented STT -> agents -> gated TTS (permitted alternative). Synthetic live SDK roundtrip and fixture HTTP route pass. Human microphone/playback + measured real first-audio remain pending.
+R2 Agents: Agents SDK permitted alternative, 3 roles + follow-up, structured handoffs. English/Hindi live smoke checks pass.
+R3 Tools: 4 typed read tools + typed approval-required proposal tool, exposed schemas. Local approvals tested; business adapters explicitly simulated.
+R4 Retrieval: 31 useful SOP drafts plus planted injection; exact metadata filter + TF-IDF index; source-bound cited steps, unknowns hand over. Human SOP review pending.
+R5 Context: stable prefix, bounded evidence, recent-message compaction and authoritative state outside agent. Design note and compaction tests.
+R6 Coding: LIVE structured Codex SDK YAML draft passed on 2 December. Host materializes candidate, checks exact semantic values, runs trusted validator, returns diff. Two approvals tested in demo; no device deployment. This is a host-materialized structured drafting implementation, not a claim that Codex executed shell validation itself.
+R7 Isolation/recovery: driver home empty; real key in host proxy; harness/state outside task. workspace-write/no network requested. Local persisted recovery tested. Full host read isolation is not claimed.
+R8 Guardrails: independent input/document/output/effect gates; malicious instruction blocked in eval and UI. Hazards revoke approvals. Local webhook delivery/failure tests; real external URL pending.
+R9 Eval pack: 36 deterministic contracts and saved regressions. Full live held-out suite and human-calibrated grader still pending.
+R10 Traces: IDs, tool/approval events, usage/cost; missing/audio pricing marked unknown. Codex reservations retained until recorded usage supports reconciliation.
+R11 Models: strong reasoning diagnosis + mini routing, configurable; guarded coding fixed to mini. Offline tables and one-case live single/multi comparison; no general superiority conclusion.
+R12 Deployment: 2-page design note covers localhost surface, OpenAI processing, retention limits, external secrets, production isolation/identity requirements.
+
+E1/E2/E3: initial 35 evals committed before implementation; 36 now, near-miss/adversarial/escalation/Hindi/multi-turn mix; expected behavior/check methods recorded.
+E4: correctness/cost/latency table exists for offline suite. Live smoke evidence separate; not full-case live target certification.
+E5: grader implemented; >=20 genuine personal human labels required before calibration. No fabricated labels.
+E6: saved negated-hazard before/after experiment; additional actual live failures preserved. Mapping-order validator regression test added.
+E7: offline full single/multi suite and small live comparison exist. Full live paired evidence pending budget/usage reconciliation.
+E8: npm run eval executes offline suites and writes results reproducibly. npm run verify runs build/test/eval/media contracts.
+
+DATA: 31 SOP drafts incl. 5 Hindi, 15 sourced photos, maintenance provenance/link, 50 sites, inventory included. Technical/language/photo review and dataset redistribution licence require author confirmation.
+SUBMISSION: source ZIP, README, diagram/design note, readout and reflection draft exist. Private company repository destination, personal reflection, 5-10 minute demo recording/link and author sign-off remain pending.
+
+Do not present offline 36/36 as live model accuracy. Do not mark all assignment requirements complete until human and live evidence gaps are resolved.

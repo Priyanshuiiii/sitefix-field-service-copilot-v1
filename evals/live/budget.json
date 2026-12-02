@@ -1,7 +1,7 @@
 {
   "limitUsd": 0.75,
-  "priorEstimatedUsd": 0.05533825,
-  "reservedUsd": 0.44999999999999996,
+  "priorEstimatedUsd": 0.0673309,
+  "reservedUsd": 0.6,
   "requests": 20,
   "reconciliation": {
     "reason": "All 11 reserved calls completed with stage usage in fibre-before, fibre-diagnostic and Hindi evidence; earlier calls included in prior estimate.",
@@ -11,7 +11,9 @@
   "multimodalReservations": [
     {
       "stage": "vision",
-      "usd": 0.15
+      "usd": 0.15,
+      "reconciled": true,
+      "actualEstimatedUsd": 0.000687
     },
     {
       "stage": "tts",
@@ -19,7 +21,83 @@
     },
     {
       "stage": "stt",
-      "usd": 0.15
+      "usd": 0.15,
+      "reconciled": true,
+      "actualEstimatedUsd": 8.625e-05
+    }
+  ],
+  "codexReservations": [
+    {
+      "at": "2026-12-02T07:03:23.012Z",
+      "usd": 0.09
+    },
+    {
+      "at": "2026-12-02T07:03:28.059Z",
+      "usd": 0.09
+    },
+    {
+      "at": "2026-12-02T07:04:21.677Z",
+      "usd": 0.03
+    },
+    {
+      "at": "2026-12-02T07:04:48.194Z",
+      "usd": 0.06
+    },
+    {
+      "at": "2026-12-02T07:04:52.688Z",
+      "usd": 0.06
+    },
+    {
+      "at": "2026-12-02T07:39:37.547Z",
+      "usd": 0.06,
+      "source": "application proxy"
+    },
+    {
+      "at": "2026-12-02T07:39:43.598Z",
+      "usd": 0.06,
+      "source": "application proxy"
+    },
+    {
+      "at": "2026-12-02T07:41:32.432Z",
+      "usd": 0.045,
+      "source": "application proxy",
+      "reconciled": true
+    },
+    {
+      "at": "2026-12-02T07:41:36.222Z",
+      "usd": 0.045,
+      "source": "application proxy",
+      "reconciled": true
+    },
+    {
+      "at": "2026-12-02T07:43:06.786Z",
+      "usd": 0.04,
+      "source": "application proxy",
+      "reconciled": true
+    }
+  ],
+  "usageReconciliations": [
+    {
+      "stage": "vision",
+      "source": "multimodal_smoke.json recorded usage",
+      "estimatedUsd": 0.000687,
+      "releasedReservationUsd": 0.15
+    },
+    {
+      "stage": "stt",
+      "source": "multimodal_smoke.json recorded usage",
+      "estimatedUsd": 8.625e-05,
+      "releasedReservationUsd": 0.15
+    },
+    {
+      "source": "codex_application_1796197304727.json",
+      "estimatedUsd": 0.0065904,
+      "releasedReservationUsd": 0.09
+    },
+    {
+      "source": "codex_application_1796197391178.json",
+      "estimatedUsd": 0.004629,
+      "releasedReservationUsd": 0.04
     }
   ]
 }
