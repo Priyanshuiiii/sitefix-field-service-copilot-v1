@@ -15,3 +15,5 @@ The PDFs are updated drafts, not operational sign-off. Do not report offline 36/
 Latest: user accepted English demo silence-to-submit. Grader calibration on 32 user-positive labels completed, 100% agreement with FP/FN counts zero; specificity unmeasurable. Per-turn review supplement supplied for four blank labels. Browser checks delegated to user; external URL-dependent actions prepared, not performed.
 
 Teams integration update: 31 local tests pass. User supplied workflow configured only in external secrets. One synthetic Adaptive Card test received HTTP202; Teams channel appearance awaits user confirmation. No URL/signature is recorded in evidence.
+
+External delivery confirmed: user supplied Teams screenshot showing the matching SiteFix TEST card in deck-channel, with hazard, site/model, trace and alert ID. evals/webhook_verification.json records this one-test acceptance; no additional message sent.

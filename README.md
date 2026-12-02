@@ -204,4 +204,4 @@ Use `docs/sitefix_manual_acceptance.txt` for remaining browser checks. With an i
 
 Set `SITEFIX_SUPERVISOR_WEBHOOK_FORMAT=teams` and the intended `SITEFIX_SUPERVISOR_WEBHOOK_URL` in the external secrets file, then restart the server. Teams mode sends an Adaptive Card envelope; the default `json` mode preserves the generic event contract. Demo alerts are visibly labeled synthetic tests.
 
-HTTP 202 means the workflow accepted the request; it does not prove a card appeared in the channel. The authorized 2 December synthetic test was accepted; visible channel confirmation remains pending. See `evals/webhook_verification.json`. Offline evals and local tests explicitly disable external destinations.
+HTTP 202 means the workflow accepted the request; it does not prove a card appeared in the channel. The authorized 2 December synthetic test was accepted, and a user-supplied screenshot confirmed the matching card appeared in deck-channel. See `evals/webhook_verification.json`. Offline evals and local tests explicitly disable external destinations.
