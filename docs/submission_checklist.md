@@ -22,3 +22,5 @@
 Private destination: https://github.com/Priyanshuiiii/sitefix-field-service-copilot . Prior push verified; latest release commit/push is recorded in workspace PRIORITY.txt after remote verification.
 
 Voice follow-up fix: user confirmed live intake worked; suggestion submissions and Next step now auto-read the gated result in both modes. Four UI contract regressions pass. Retest actual browser playback after refresh; revised Hindi and repeated latency remain pending.
+
+2 December UI finalization: prior cited procedure steps are retained above the current step, derived from authoritative run.steps/currentStep so they survive re-render/reload. Only the current gated response is automatically spoken. Hazard/failed jobs suppress old repair guidance; a new job uses fresh history. Six UI regressions now jointly cover suggestion auto-speech, Next step auto-speech, retained step1/step2/completion, hazard clearing, new job and blocked autoplay. No provider calls made.

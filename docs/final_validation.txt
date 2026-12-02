@@ -15,3 +15,5 @@ Remaining author tasks: manual check of integrated live microphone and audible p
 Original32-case calibration candidates and labels restored byte-for-byte from prior Git evidence with SHA256 matches to the saved grader report, under evals/history/calibration_source_32/. Git attributes preserve those source bytes.
 
 Follow-up frontend verification: 4 additional isolated UI contract tests pass for automatic suggestion/next-step speech in demo and live, current hazard handover and response retention on blocked autoplay. Earlier 36 core tests and live evaluation evidence remain separate; browser audible retest is required.
+
+2 December UI finalization: prior cited procedure steps are retained above the current step, derived from authoritative run.steps/currentStep so they survive re-render/reload. Only the current gated response is automatically spoken. Hazard/failed jobs suppress old repair guidance; a new job uses fresh history. Six UI regressions now jointly cover suggestion auto-speech, Next step auto-speech, retained step1/step2/completion, hazard clearing, new job and blocked autoplay. No provider calls made.

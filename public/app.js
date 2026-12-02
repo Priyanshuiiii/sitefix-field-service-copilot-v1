@@ -34,6 +34,13 @@ function lockContext(locked){['site','model','language'].forEach(id=>$(`#${id}`)
 function message(text,type='assistant',extra=''){
   return `<div class="message ${type}"><div class="message-label">${type==='user'?'TECHNICIAN':'✧ SITEFIX'} ${extra}</div><div class="bubble">${escape(text)}</div></div>`;
 }
+function procedureHistory(state){
+  if(state.escalated||state.phase!=='ready'||!state.sopId)return '';
+  const index=Number.isInteger(state.currentStep)?state.currentStep:0;
+  return state.steps.slice(0,Math.max(0,Math.min(index,state.steps.length)))
+    .filter(step=>step.sopId===state.sopId)
+    .map(step=>message(`${step.citation}. ${step.text}`,'assistant','<span class="pill">PREVIOUS STEP</span>')).join('');
+}
 function renderRun(){
   cancelSpeech();lockContext(true);
   $('#model').value=run.input.model;
@@ -41,6 +48,7 @@ function renderRun(){
   $('#safety-status').textContent=run.escalated?'Job stopped':'Safety gate passed';$('#safety-status').classList.toggle('stopped',run.escalated);
   $('#conversation').innerHTML=run.messages.map(m=>message(m.text,m.role==='user'?'user':'assistant')).join('')+
     (run.photoAnalysis?message(`Photo observation: ${run.photoAnalysis}`,'assistant','<span class="pill">IMAGE OBSERVATION</span>'):'')+
+    procedureHistory(run)+
     message(run.escalated?run.responseText:`I matched ${run.sopId} to ${run.input.model}.\n\n${run.responseText}`,run.escalated?'assistant hazard':'assistant',run.escalated?'':'<span class="pill">CITED PROCEDURE</span>')+
     `<div class="message-actions"><button data-action="speak" ${bootstrap.mode==='live'&&!bootstrap.liveAudioAvailable?'disabled title="Use demo mode for browser audio; live audio awaits a cost bound"':''}>◖ Read ${run.escalated?'handover':'current step'}</button>${!run.escalated&&run.phase==='ready'?'<button data-action="next">Next step</button><button data-action="inventory">Check parts</button><button data-action="ticket">Prepare ticket</button>':''}${run.phase==='failed'?'<button data-action="resume">Resume failed run</button>':''}</div>`;
   if(run.error)$('#conversation').innerHTML+=`<div class="procedure-warning">${escape(run.error)}</div>`;
