@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-02",
+  "offlineCases": 36,
+  "behavioralTests": 36,
+  "pairedSource": "evals/live/paired_mini_1796217522787.json",
+  "paired": {
+    "single": {
+      "correct": 26,
+      "n": 36,
+      "accuracy": 0.7222222222222222,
+      "costUsd": 0.06363824999999998,
+      "meanLatencyMs": 2852.6789916666658,
+      "failures": [
+        "E01",
+        "E02",
+        "E07",
+        "E09",
+        "E10",
+        "E12",
+        "E23",
+        "E33",
+        "E35",
+        "E36"
+      ]
+    },
+    "multi": {
+      "correct": 35,
+      "n": 36,
+      "accuracy": 0.9722222222222222,
+      "costUsd": 0.11782274999999992,
+      "meanLatencyMs": 5224.42786111111,
+      "failures": [
+        "E35"
+      ]
+    }
+  },
+  "integratedSource": "evals/live/integrated_demo_1796217476618.json",
+  "integratedResult": "passed: supported synthetic photo+synthetic speech through STT/vision/agents/TTS; model-near-miss and explicit hazard stop",
+  "budget": {
+    "userLimitUsd": 2,
+    "internalCeilingUsd": 1.8,
+    "knownEstimateUsd": 0.2798448999999999,
+    "unknownReservedUsd": 0.6160650000000001,
+    "accountedUsd": 0.8959098999999999
+  },
+  "limitations": [
+    "Synthetic speech does not replace human microphone/audible playback acceptance.",
+    "Synthetic diagrams do not measure field-photo or visual-hazard accuracy.",
+    "E35 contains a demo-only photo observation; live refuses it and it remains a scored failure.",
+    "Historical calibration is based on 32 positive-only user labels and prior source snapshots.",
+    "SOP/native Hindi/photo sign-off, revised labels and personal submission remain author tasks."
+  ]
+}

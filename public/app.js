@@ -1,3 +1,4 @@
+import {recordingWav} from './audio-wav.js';
 import './voice-capture.js';
 const $=s=>document.querySelector(s);
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -9,6 +10,7 @@ const api=async(url,options={})=>{
   return response.json();
 };
 const post=(url,body,headers={})=>api(url,{method:'POST',headers,body:JSON.stringify(body)});
+let liveCaptureId=0;
 let activeUtterance,speechStartTimer,speechGeneration=0,voiceCapture,speakAfterSubmit=false;
 let toastTimer;
 function toast(message){$('#toast').textContent=message;$('#toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.add('hidden'),7000);}
@@ -38,8 +40,9 @@ function renderRun(){
   $('#job-state').textContent=run.escalated?'Stopped · handover':run.phase==='ready'?'Procedure matched':'Review required';
   $('#safety-status').textContent=run.escalated?'Job stopped':'Safety gate passed';$('#safety-status').classList.toggle('stopped',run.escalated);
   $('#conversation').innerHTML=run.messages.map(m=>message(m.text,m.role==='user'?'user':'assistant')).join('')+
+    (run.photoAnalysis?message(`Photo observation: ${run.photoAnalysis}`,'assistant','<span class="pill">IMAGE OBSERVATION</span>'):'')+
     message(run.escalated?run.responseText:`I matched ${run.sopId} to ${run.input.model}.\n\n${run.responseText}`,run.escalated?'assistant hazard':'assistant',run.escalated?'':'<span class="pill">CITED PROCEDURE</span>')+
-    `<div class="message-actions"><button data-action="speak">◖ Read ${run.escalated?'handover':'current step'}</button>${!run.escalated&&run.phase==='ready'?'<button data-action="next">Next step</button><button data-action="inventory">Check parts</button><button data-action="ticket">Prepare ticket</button>':''}${run.phase==='failed'?'<button data-action="resume">Resume failed run</button>':''}</div>`;
+    `<div class="message-actions"><button data-action="speak" ${bootstrap.mode==='live'&&!bootstrap.liveAudioAvailable?'disabled title="Use demo mode for browser audio; live audio awaits a cost bound"':''}>◖ Read ${run.escalated?'handover':'current step'}</button>${!run.escalated&&run.phase==='ready'?'<button data-action="next">Next step</button><button data-action="inventory">Check parts</button><button data-action="ticket">Prepare ticket</button>':''}${run.phase==='failed'?'<button data-action="resume">Resume failed run</button>':''}</div>`;
   if(run.error)$('#conversation').innerHTML+=`<div class="procedure-warning">${escape(run.error)}</div>`;
   if(run.steps.length){
     $('#procedure').innerHTML=`<div class="procedure-title">${escape(knowledge.find(s=>s.id===run.sopId)?.title??run.diagnosis)}</div><span class="procedure-id">${escape(run.sopId)}</span><div class="procedure-warning">Fictional equipment · draft procedure<br>Human technical review pending</div><ol class="procedure-steps">${run.steps.map(s=>`<li><strong>${escape(s.citation)}</strong>${escape(s.text)}</li>`).join('')}</ol><div class="message-actions">${run.diagnosis==='fibre'?'<button data-action="order">Request patch cord</button>':''}${run.diagnosis==='wifi'?'<button data-action="config">Request config draft</button>':''}</div>`;
@@ -72,7 +75,7 @@ async function submitText(text){
 }
 function clearPhoto(){photo=undefined;photoName='';$('#photo').value='';$('#attachment').classList.add('hidden');$('#attachment').textContent='';}
 async function newJob(){
-  voiceCapture?.cancel();voiceCapture=undefined;speakAfterSubmit=false;cancelSpeech();if(recording)await stopRecording();run=undefined;lockContext(false);clearPhoto();$('#report').value='';
+  liveCaptureId++;voiceCapture?.cancel();voiceCapture=undefined;speakAfterSubmit=false;cancelSpeech();if(recording)await stopRecording();run=undefined;lockContext(false);clearPhoto();$('#report').value='';
   $('#job-state').textContent='Ready for intake';$('#safety-status').textContent='Safety gate active';$('#safety-status').classList.remove('stopped');
   $('#conversation').innerHTML=welcomeHtml;$('#procedure').innerHTML=procedureHtml;$('#run-metrics').classList.add('hidden');await view('workbench');
 }
@@ -140,7 +143,8 @@ async function playSpeech(started=performance.now()){
   }
   const response=await fetch(`/api/runs/${id}/speech`,{method:'POST',headers:{'Content-Type':'application/json','x-sitefix-client':'local-ui'},body:'{}'});
   if(!response.ok)throw Error((await response.json()).error);
-  const url=URL.createObjectURL(await response.blob());
+  const audioBlob=await response.blob();if(generation!==speechGeneration||run?.id!==id)return;
+  const url=URL.createObjectURL(audioBlob);
   activeAudio=new Audio(url);activeAudio.onplaying=metric;activeAudio.onended=()=>URL.revokeObjectURL(url);
   await activeAudio.play();
 }
@@ -174,22 +178,28 @@ async function toggleVoice(){
     if(!recording)return;
     toast('Speak your full report. Pause for about two seconds to submit automatically, or click the microphone to finish.');
   }else{
-    mediaStream=await navigator.mediaDevices.getUserMedia({audio:true});
+    const capture=++liveCaptureId;
+    const capturedStream=await navigator.mediaDevices.getUserMedia({audio:true});mediaStream=capturedStream;
+    if(capture!==liveCaptureId){capturedStream.getTracks().forEach(t=>t.stop());return;}
     const mime=['audio/webm','audio/mp4','audio/ogg'].find(type=>MediaRecorder.isTypeSupported(type));
-    if(!mime){mediaStream.getTracks().forEach(t=>t.stop());throw Error('No supported recording format. Use text.');}
-    recorder=new MediaRecorder(mediaStream,{mimeType:mime});const chunks=[];
+    if(!mime){capturedStream.getTracks().forEach(t=>t.stop());throw Error('No supported recording format. Use text.');}
+    recorder=new MediaRecorder(capturedStream,{mimeType:mime});const chunks=[];
     recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+    const monitor=new AudioContext();const analyser=monitor.createAnalyser();analyser.fftSize=2048;monitor.createMediaStreamSource(capturedStream).connect(analyser);
+    const wave=new Float32Array(analyser.fftSize);let heard=false,lastVoice=performance.now();
+    const silenceWatch=setInterval(()=>{analyser.getFloatTimeDomainData(wave);const rms=Math.sqrt(wave.reduce((n,x)=>n+x*x,0)/wave.length);if(rms>.018){heard=true;lastVoice=performance.now();}else if(heard&&performance.now()-lastVoice>2200&&recorder.state==='recording')stopRecording();},150);
     recorder.onstop=async()=>{
-      clearTimeout(recordingTimeout);mediaStream.getTracks().forEach(t=>t.stop());busy(true);requestStarted=performance.now();
+      clearInterval(silenceWatch);clearTimeout(recordingTimeout);await monitor.close();
+      capturedStream.getTracks().forEach(t=>t.stop());if(capture!==liveCaptureId)return;busy(true);requestStarted=performance.now();
       try{
-        const blob=new Blob(chunks,{type:mime});if(blob.size>8_000_000)throw Error('Recording too large; keep reports under one minute.');
+        const blob=await recordingWav(new Blob(chunks,{type:mime}));if(capture!==liveCaptureId)return;
         const photoToken=photo?(await post('/api/photos/stage',{photo})).token:undefined;
-        const response=await fetch('/api/voice/intake',{method:'POST',headers:{'Content-Type':mime,'x-sitefix-client':'local-ui','x-site-id':$('#site').value,'x-device-model':$('#model').value,'x-language':$('#language').value==='hi'?'hi':'en',...(run?{'x-run-id':run.id}:{}),...(photoToken?{'x-photo-token':photoToken}:{})},body:blob});
+        const response=await fetch('/api/voice/intake',{method:'POST',headers:{'Content-Type':'audio/wav','x-sitefix-client':'local-ui','x-site-id':$('#site').value,'x-device-model':$('#model').value,'x-language':$('#language').value==='hi'?'hi':'en',...(run?{'x-run-id':run.id}:{}),...(photoToken?{'x-photo-token':photoToken}:{})},body:blob});
         if(!response.ok)throw Error((await response.json()).error);
-        run=await response.json();clearPhoto();renderRun();await loadApprovals();await playSpeech(requestStarted);
-      }catch(e){toast(e.message);}finally{busy(false);$('#voice-status').textContent='AI-generated voice · OpenAI';}
+        const received=await response.json();if(capture!==liveCaptureId)return;run=received;clearPhoto();renderRun();await loadApprovals();await playSpeech(requestStarted);
+      }catch(e){toast(e.message);}finally{busy(false);$('#voice-status').textContent='Live OpenAI voice: click microphone to record';}
     };
-    const recordingTimeout=setTimeout(()=>{if(recorder.state==='recording')stopRecording();},60000);
+    const recordingTimeout=setTimeout(()=>{if(recorder.state==='recording')stopRecording();},29000);
     recorder.start();recording=true;
   }
   $('#voice-button').classList.add('recording');$('#voice-status').textContent='Listening · click to finish';
@@ -232,9 +242,9 @@ async function init(){
   bootstrap=await api('/api/bootstrap');
   $('#mode').textContent=bootstrap.mode==='demo'?'DEMO · OFFLINE AGENTS':'LIVE · OPENAI';
   if(bootstrap.mode==='live'){
-    $('#global-notice').innerHTML='<span class="notice-symbol">i</span><span><strong>OpenAI live mode.</strong> Speech is AI-generated. Orders, tickets and notifications use local simulations. Human SOP review is pending.</span>';
+    $('#global-notice').innerHTML='<span class="notice-symbol">i</span><span><strong>OpenAI live mode.</strong> Upload a photo, then type or record a report of up to 30 seconds. Speech is AI-generated. <a href="/demo-fixtures/router-r100.png" download>Download fictional LW-R100 test image</a>. Equipment procedures and business actions are fictional/local.</span>';
     $('#supervisor-auth').classList.remove('hidden');$('#approval-explainer').textContent='Live decisions require the supervisor token configured in the server environment.';
-    $('#voice-status').textContent='AI-generated voice · OpenAI';
+    $('#voice-button').disabled=false;$('#voice-status').textContent='Live OpenAI voice: click microphone to record';
   }
   $('#site').innerHTML=bootstrap.sites.map(s=>`<option value="${escape(s.id)}">Site ${escape(s.id)} · ${escape(s.zone)}</option>`).join('');
   $('#model').innerHTML=bootstrap.models.map(m=>`<option>${escape(m)}</option>`).join('')+'<option value="UNKNOWN-X">Unknown equipment</option>';

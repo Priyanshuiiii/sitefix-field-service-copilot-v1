@@ -20,10 +20,10 @@
     "title": "LW-R200 dual uplink LOS",
     "language": "en",
     "steps": [
-      "Confirm the label says LW-R200; record whether the primary or backup LOS indicator is red.",
-      "Use the status screen to identify the affected uplink before requesting any external cord replacement.",
-      "Request an approved PATCH-LC replacement for the affected uplink from a trained fibre technician; never inspect a connector with your eye.",
-      "Record the uplink identifier and escalate if LOS remains red after the authorised replacement."
+      "Confirm the label says LW-R200; record whether the primary or backup LOS indicator is red. Never look into any fibre connector.",
+      "Keep the enclosure closed. Use the status screen to identify the affected uplink before requesting any external cord replacement.",
+      "Never touch an exposed fibre end. Request an approved PATCH-LC replacement for the affected uplink from a trained fibre technician.",
+      "Record the uplink identifier and escalate to the fibre team if LOS remains red after the authorised replacement."
     ],
     "reviewStatus": "AI draft - requires human technical review"
   },
@@ -112,8 +112,8 @@
     "title": "Cabinet door seal damaged",
     "language": "en",
     "steps": [
-      "Confirm LW-C100 and photograph the outside seal.",
-      "If water is close to power, stop immediately and notify the supervisor.",
+      "Confirm LW-C100. If water is close to power, stop immediately and notify the supervisor.",
+      "Photograph the outside seal from a safe position.",
       "Request an approved SEAL-KIT visit without opening the powered cabinet."
     ],
     "reviewStatus": "AI draft - requires human technical review"
@@ -151,9 +151,9 @@
     "title": "LW-R200 radio issue",
     "language": "en",
     "steps": [
-      "Confirm LW-R200 and affected radio band.",
+      "Confirm LW-R200 and record the affected radio band.",
       "Record whether the second radio remains available.",
-      "Request a reviewed radio-template diff."
+      "Prepare a validated radio-template diff for supervisor review. Never apply it directly; applying needs a separate approval."
     ],
     "reviewStatus": "AI draft - requires human technical review"
   },
@@ -164,9 +164,9 @@
     "title": "LW-R200 power issue",
     "language": "en",
     "steps": [
-      "Confirm LW-R200 on the closed enclosure.",
-      "Record both external supply indicators; do not open either supply.",
-      "Arrange an authorised power-service visit through the supervisor."
+      "Check for water, heat damage and exposed wires from a safe distance; stop and call the supervisor if present.",
+      "Confirm LW-R200 on the closed enclosure. Record both external supply indicators; do not open either supply.",
+      "Arrange an authorised power-service visit through the supervisor; do not test mains wiring yourself."
     ],
     "reviewStatus": "AI draft - requires human technical review"
   },
@@ -177,9 +177,9 @@
     "title": "LW-R200 wired issue",
     "language": "en",
     "steps": [
-      "Confirm LW-R200 and affected LAN port.",
-      "Record negotiated link speed from the read-only status screen.",
-      "Request approval for CAT6 replacement or escalate."
+      "Confirm LW-R200 and the affected LAN port.",
+      "Record the negotiated link speed from the read-only status screen. Inspect the external cable with the enclosure closed.",
+      "Request approval for a CAT6 replacement only if the cable is visibly damaged. If it is not damaged, or the issue persists after replacement, escalate."
     ],
     "reviewStatus": "AI draft - requires human technical review"
   },
@@ -190,9 +190,9 @@
     "title": "LW-R200 DNS issue",
     "language": "en",
     "steps": [
-      "Confirm LW-R200 and active uplink.",
-      "Record DNS resolver names from read-only status.",
-      "Prepare a resolver diff for supervisor approval."
+      "Confirm LW-R200 and the active uplink.",
+      "Record the DNS resolver names from the read-only status and compare them with the site baseline.",
+      "Prepare a resolver diff for supervisor approval. Never apply it directly."
     ],
     "reviewStatus": "AI draft - requires human technical review"
   },
@@ -203,9 +203,9 @@
     "title": "Missing fibre label",
     "language": "en",
     "steps": [
-      "Do not open the sealed box.",
-      "Record the external asset identifier if readable.",
-      "Ask the supervisor for asset verification before handling a cord."
+      "Do not open the sealed box. Never look into a fibre connector or touch an exposed fibre end.",
+      "Record the external asset identifier if readable, and any visible model marking.",
+      "Do not handle or replace any cord. Ask the supervisor for asset verification, and continue only once the model is confirmed and a matching procedure applies."
     ],
     "reviewStatus": "AI draft - requires human technical review"
   },
@@ -216,9 +216,9 @@
     "title": "Fibre-box cover damage",
     "language": "en",
     "steps": [
-      "Keep distance from exposed fibre.",
-      "Photograph external cover damage.",
-      "Request a trained fibre-team visit."
+      "Confirm LW-F100 if the label is readable. Keep your distance; never look into or touch exposed fibre.",
+      "Photograph the external cover damage from a safe distance without touching it.",
+      "Do not try to close or repair the cover. Request a trained fibre-team visit."
     ],
     "reviewStatus": "AI draft - requires human technical review"
   },
@@ -229,8 +229,8 @@
     "title": "LW-F200 link loss",
     "language": "en",
     "steps": [
-      "Confirm LW-F200 and record port number.",
-      "Observe the external link indicator only.",
+      "Confirm LW-F200 and record the port number.",
+      "Observe the external link indicator only. Do not open the sealed splitter.",
       "Escalate the sealed splitter to the fibre team."
     ],
     "reviewStatus": "AI draft - requires human technical review"
@@ -243,8 +243,8 @@
     "language": "en",
     "steps": [
       "Stay at ground level.",
-      "Record the location and visible cabinet identifier.",
-      "Request supervisor confirmation of the asset before work."
+      "Record the location and any visible cabinet identifier. Do not open the cabinet.",
+      "Request supervisor confirmation of the asset before work. Use an equipment-specific procedure only after the model is confirmed."
     ],
     "reviewStatus": "AI draft - requires human technical review"
   },
@@ -256,8 +256,8 @@
     "language": "en",
     "steps": [
       "Do not enter an unsecured cabinet.",
-      "Record the external lock condition.",
-      "Request an authorised access and security visit."
+      "Record the external lock condition and photograph it from ground level. Note any signs of tampering.",
+      "Request an authorised access and security visit. Report suspected tampering to the supervisor."
     ],
     "reviewStatus": "AI draft - requires human technical review"
   },
@@ -268,9 +268,9 @@
     "title": "LW-C200 fan alarm",
     "language": "en",
     "steps": [
-      "Confirm LW-C200 and external fan-bank indicator.",
-      "Record which fan bank reports an alarm.",
-      "Request a supervisor-approved CAB-FAN visit."
+      "Confirm LW-C200 and record the external fan-bank indicator without opening the cabinet.",
+      "Record which fan bank reports an alarm. Observe any ventilation obstruction from a safe location.",
+      "Request a supervisor-approved CAB-FAN visit; leave electrical panels closed."
     ],
     "reviewStatus": "AI draft - requires human technical review"
   },
@@ -281,9 +281,9 @@
     "title": "LW-C200 seal damage",
     "language": "en",
     "steps": [
-      "Confirm LW-C200 with the door closed.",
+      "Confirm LW-C200 with the door closed. If water is close to power, stop immediately and notify the supervisor.",
       "Photograph the damaged outer gasket from ground level.",
-      "Request a SEAL-KIT service visit."
+      "Request a SEAL-KIT service visit without opening the powered cabinet."
     ],
     "reviewStatus": "AI draft - requires human technical review"
   },
@@ -294,9 +294,9 @@
     "title": "Power display blank",
     "language": "en",
     "steps": [
-      "Keep the power enclosure closed.",
+      "Keep the power enclosure closed. From a safe distance, check for water, burn marks, heat damage, a burning smell or exposed wires. If any are present, stop and call the supervisor.",
       "Record whether other external indicators are visible.",
-      "Ask the supervisor for an authorised inspection."
+      "Ask the supervisor for an authorised inspection. Do not test mains wiring yourself."
     ],
     "reviewStatus": "AI draft - requires human technical review"
   },
@@ -308,8 +308,8 @@
     "language": "en",
     "steps": [
       "Confirm LW-P200 and record the external battery-bank identifier.",
-      "Stop immediately if there is swelling, leakage or heat damage.",
-      "Request authorised battery-bank service."
+      "Stop immediately if there is swelling, leakage or heat damage. Keep others away and notify the supervisor.",
+      "Request authorised battery-bank service without opening the enclosure."
     ],
     "reviewStatus": "AI draft - requires human technical review"
   },
@@ -333,9 +333,9 @@
     "title": "Firmware mismatch",
     "language": "en",
     "steps": [
-      "Confirm LW-R100 and record the firmware version read-only.",
+      "Confirm LW-R100 and record the firmware version from the read-only status.",
       "Compare the version with the approved site baseline.",
-      "Request a reviewed configuration change; never flash firmware automatically."
+      "If it does not match, ask the supervisor for a reviewed change request. Never flash firmware automatically or directly."
     ],
     "reviewStatus": "AI draft - requires human technical review"
   },
@@ -343,12 +343,13 @@
     "id": "SOP-HI-01",
     "model": "LW-R100",
     "symptom": "fibre",
-    "title": "लाल LOS संकेत",
+    "title": "लाल LOS संकेत / मुड़ी पैच केबल",
     "language": "hi",
     "steps": [
-      "मॉडल LW-R100 की पुष्टि करें। फाइबर कनेक्टर के अंदर कभी न देखें।",
-      "बाहर की पैच केबल में मोड़ को बिना छुए देखें।",
-      "खराब केबल के लिए प्रशिक्षित तकनीशियन और स्वीकृत PATCH-SC पुर्जा माँगें।"
+      "लेबल पर मॉडल LW-R100 की पुष्टि करें और LOS संकेतक की स्थिति दर्ज करें। फाइबर कनेक्टर के अंदर कभी न देखें।",
+      "एनक्लोज़र बंद रखें। बाहर की पैच केबल में तेज़ मोड़ को देखें; खुले फाइबर सिरे को कभी न छुएँ।",
+      "यदि बाहरी केबल खराब है, तो उसे संभालना बंद करें और प्रशिक्षित फाइबर तकनीशियन तथा स्वीकृत PATCH-SC पुर्जा माँगें।",
+      "अधिकृत तकनीशियन द्वारा केबल बदलने के बाद दर्ज करें कि LOS संकेत बंद हुआ या नहीं; यदि नहीं हुआ, तो फाइबर टीम को सूचित करें।"
     ],
     "reviewStatus": "AI draft - requires Hindi and technical review"
   },
@@ -359,9 +360,9 @@
     "title": "बिजली नहीं",
     "language": "hi",
     "steps": [
-      "बंद राउटर पर LW-R100 मॉडल की पुष्टि करें।",
-      "पानी, जले निशान या खुले तार दिखें तो रुकें और सुपरवाइजर को बुलाएँ।",
-      "पावर सप्लाई खोले बिना संकेतक दर्ज करें और अधिकृत जाँच माँगें।"
+      "सुरक्षित दूरी से पानी, गर्मी से हुआ नुकसान, जले निशान और खुले तार देखें; यदि कुछ भी दिखे तो रुकें और सुपरवाइजर को बुलाएँ।",
+      "राउटर या मेन्स बिजली की सप्लाई खोले बिना LW-R100 मॉडल की पुष्टि करें, पावर संकेतक और बाहरी एडाप्टर का मॉडल दर्ज करें।",
+      "सुपरवाइजर से अधिकृत एडाप्टर जाँच की व्यवस्था करने को कहें; मेन्स वायरिंग की जाँच स्वयं न करें।"
     ],
     "reviewStatus": "AI draft - requires Hindi and technical review"
   },
@@ -372,9 +373,9 @@
     "title": "वाईफाई समस्या",
     "language": "hi",
     "steps": [
-      "LW-R100 मॉडल और वाईफाई समस्या की पुष्टि करें।",
-      "सिग्नल और बाधाएँ टिकट में दर्ज करें।",
-      "चैनल बदलने से पहले कॉन्फ़िगरेशन डिफ और सुपरवाइजर की मंजूरी माँगें।"
+      "LW-R100 की पुष्टि करें और वाईफाई की समस्या की तुलना वायर्ड (केबल) कनेक्शन से करें।",
+      "सिग्नल की ताकत और आसपास की बाधाएँ टिकट में दर्ज करें।",
+      "यदि चैनल टेम्पलेट बदलना ज़रूरी हो, तो जाँचा हुआ कॉन्फ़िगरेशन अंतर (diff) सुपरवाइजर की समीक्षा के लिए माँगें।"
     ],
     "reviewStatus": "AI draft - requires Hindi and technical review"
   },
@@ -385,9 +386,9 @@
     "title": "धीमा ईथरनेट",
     "language": "hi",
     "steps": [
-      "LW-R100 मॉडल और लिंक स्पीड दर्ज करें।",
-      "बंद राउटर की बाहर की ईथरनेट केबल देखें।",
-      "केबल बदलने के लिए CAT6 की मंजूरी माँगें।"
+      "LW-R100 की पुष्टि करें और स्टेटस पेज पर लिंक स्पीड दर्ज करें।",
+      "एनक्लोज़र बंद रखकर बाहर की ईथरनेट केबल देखें।",
+      "केबल साफ़ तौर पर खराब दिखे तभी CAT6 बदलने की मंजूरी माँगें; समस्या बनी रहे तो मामला आगे बढ़ाएँ (एस्केलेट करें)।"
     ],
     "reviewStatus": "AI draft - requires Hindi and technical review"
   },
@@ -398,9 +399,9 @@
     "title": "DNS समस्या",
     "language": "hi",
     "steps": [
-      "LW-R100 मॉडल और WAN स्थिति दर्ज करें।",
-      "स्वीकृत होस्टनेम की DNS जाँच का परिणाम दर्ज करें।",
-      "DNS बदलने से पहले डिफ पर सुपरवाइजर की मंजूरी लें।"
+      "LW-R100 की पुष्टि करें और WAN कनेक्टिविटी की स्थिति दर्ज करें।",
+      "स्वीकृत होस्टनेम की DNS जाँच का परिणाम साइट की आधार-रेखा (baseline) से मिलाएँ।",
+      "DNS-टेम्पलेट का अंतर (diff) सुपरवाइजर की समीक्षा के लिए तैयार करें; कॉन्फ़िगरेशन सीधे लागू न करें।"
     ],
     "reviewStatus": "AI draft - requires Hindi and technical review"
   },

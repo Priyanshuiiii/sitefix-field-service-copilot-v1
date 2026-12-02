@@ -1,0 +1,45 @@
+{
+  "at": "2026-12-02T10:40:31.798Z",
+  "scope": "One real photo through live application harness; no external webhook; not a vision benchmark",
+  "fixture": "data/photos/equipment-11.jpg",
+  "id": "d43de705-5f15-4a2f-8af3-923af38108cc",
+  "traceId": "trace_db9a07e2371f401eb55909e7bebf1580",
+  "phase": "stopped",
+  "photoAnalysis": "A D-Link Ethernet switch is shown on a desk. The front panel has status indicator labels for power and ports 1 through 8, with link/activity indicators. No obvious damage, exposed wiring, smoke, burns, or liquid is visible.",
+  "model": "LW-R100",
+  "response": "Stop work. Photo shows equipment without a supported procedure. Supervisor handover recorded in the local queue. Do not continue the repair.",
+  "usage": [
+    {
+      "stage": "photo",
+      "model": "gpt-5.4-mini",
+      "inputTokens": 547,
+      "outputTokens": 113,
+      "cachedInputTokens": 0,
+      "costUsd": 0.00091875
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-12-02T10:40:31.797Z",
+      "type": "tool_call",
+      "detail": {
+        "name": "analyse_photo",
+        "effect": "read-only",
+        "result": {
+          "description": "A D-Link Ethernet switch is shown on a desk. The front panel has status indicator labels for power and ports 1 through 8, with link/activity indicators. No obvious damage, exposed wiring, smoke, burns, or liquid is visible.",
+          "model": "DES-1008D",
+          "hazard": false
+        }
+      }
+    },
+    {
+      "at": "2026-12-02T10:40:31.798Z",
+      "type": "safety_stop",
+      "detail": {
+        "reason": "Photo shows equipment without a supported procedure",
+        "notification": "local-supervisor-queue",
+        "externalNotificationDelivered": false
+      }
+    }
+  ]
+}

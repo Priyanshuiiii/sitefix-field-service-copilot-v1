@@ -93,9 +93,9 @@ npm start
 
 ## Live spending and evidence
 
-- Existing authorization is strictly below USD 1 cumulative for this project, not USD 1 per session or script.
+- User explicitly raised authorization on 2 December 2026 to USD 2 cumulative for this project, including earlier usage; not per session.
 - Read evals/live/budget.json and saved usage before any billable call. PRIORITY.txt is a handover summary; the ledger/evidence control spending decisions.
-- Current smoke tooling uses a USD 0.75 internal ceiling to preserve headroom. Do not raise/reset it or discard reservations to obtain more budget.
+- User-authorized photo demo uses a USD 1.80 internal ceiling under the USD 2 cumulative limit. Legacy smoke/grader scripts retain their stricter USD 0.75 ceilings; guarded application/Codex paths use USD1.80. Do not discard reservations or reset usage. Live application JSON responses reserve conservative request bounds. Live Whisper accepts canonical mono16kHz PCM WAV up to30 seconds; TTS-1 accepts up to2500 characters with byte-conservative reservations. Audio reservations remain until billing reconciliation. Application and Codex share an exclusive ledger lock.
 - Reserve a conservative bound before a request. Reconcile only with recorded successful usage; retain reservations for unknown/failed/incomplete usage. Audio may require billing reconciliation.
 - Never run concurrent billable scripts against the current file ledger; it has no cross-process lock. Bounds apply only to the runner implementing them, not to the application or other SDK processes.
 - Live Codex uses src/codexBudget.ts: host-held API key, explicit mini model, bounded text payload/output, no hosted tools/hidden context, max four calls and conservative ledger reservations. Keep the empty task-specific driver home. A timeout alone is not a spending cap. A live structured draft passed host validation on 2 December (evals/live/codex_application_*.json). The host materializes and validates YAML; do not claim the model executed shell validation or full host-read isolation.

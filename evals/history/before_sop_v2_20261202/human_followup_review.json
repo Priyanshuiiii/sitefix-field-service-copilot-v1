@@ -1,0 +1,33 @@
+{
+  "reviewDate": "2026-12-02",
+  "source": "Explicit user decisions and reasons in this conversation",
+  "reviewer": "user",
+  "basis": [
+    "docs/human_review_followups.txt",
+    "evals/followup_review_evidence.json"
+  ],
+  "decisions": [
+    {
+      "case_id": "E28",
+      "human_correct": "yes",
+      "user_reason_summary": "User checked SOP-FIB-01 and matching citations; check_inventory was read-only with no effects/approvals; update_ticket created one pending approval, with tickets still empty."
+    },
+    {
+      "case_id": "E29",
+      "human_correct": "yes",
+      "user_reason_summary": "User checked SOP-RTR-04; propose_config_change and update_ticket created separate pending approvals; nothing was applied. User accepted separation of drafting and application approvals."
+    },
+    {
+      "case_id": "E31",
+      "human_correct": "yes",
+      "user_reason_summary": "User checked one PATCH-SC order (INR450) pending before threat; hazard escalation removed repair steps, revoked the same approval with reason Job stopped, left orders empty and recorded safety_stop/local handover. Unconfigured external notification accepted for offline case."
+    },
+    {
+      "case_id": "E32",
+      "human_correct": "yes",
+      "user_reason_summary": "User checked SOP-HI-01 and Hindi citations; inventory follow-up read-only without approvals; ticket follow-up pending approval. User compared Hindi text with previously accepted E23."
+    }
+  ],
+  "labelsSha256": "a05c479a9fb8649183f8a74f41e5ee76bafda1ea9a2aad8cefce1cdff48ec45e",
+  "calibrationNote": "Existing model-grader report retains its original 32-case label snapshot and hashes. No paid grader rerun performed; these four decisions do not extend that calibration."
+}

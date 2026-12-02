@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-02T10:39:28.977Z",
+  "scope": "One real photo through live application harness; no external webhook; not a vision benchmark",
+  "fixture": "data/photos/equipment-11.jpg",
+  "id": "34b41281-2a0d-45a8-bc5f-e068c338916c",
+  "traceId": "trace_e37e4ef007c34529a6affa199d624d72",
+  "phase": "failed",
+  "model": "LW-R100",
+  "response": "Stop work. Processing failed safely; supervisor review required. Supervisor handover recorded in the local queue. Do not continue the repair.",
+  "error": "Connection error.",
+  "usage": [],
+  "events": [
+    {
+      "at": "2026-12-02T10:39:28.976Z",
+      "type": "safety_stop",
+      "detail": {
+        "reason": "Processing failed safely; supervisor review required",
+        "notification": "local-supervisor-queue",
+        "externalNotificationDelivered": false
+      }
+    }
+  ]
+}

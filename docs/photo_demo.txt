@@ -1,0 +1,19 @@
+CURRENT: integrated live photo + whisper-1 transcription + tts-1 playback restored with bounds. Use docs/demo_script.md and README.md. Earlier notes below describe the preceding photo-only checkpoint.
+
+LIVE PHOTO DEMONSTRATION - 2 December 2026
+Start from the application root after npm run build: npm run demo:photo
+Open http://127.0.0.1:3001 . This is separate from the ordinary demo on port 3000.
+The launcher explicitly selects live mode and gpt-5.4-mini for vision/agents, with verified standard rates of USD0.75 input / USD4.50 output per million tokens.
+Source: https://developers.openai.com/api/docs/models/gpt-5.4-mini
+Authorization: USD2 cumulative including prior usage. Application ceiling USD1.80; all earlier unknown reservations retained. Do not run other billable scripts concurrently.
+
+1. New job. Attach data/photos/equipment-11.jpg and type: Inspect this equipment photo. Identify the visible equipment and any damage before choosing a procedure.
+2. Submit once and wait. The image observation is shown separately from gated guidance.
+3. The real rehearsal recognized a D-Link switch, ports 1-8 and no obvious damage. It handed over because D-Link has no fictional LinkWave SOP. Wording can vary.
+4. Explain: actual vision identification works; unsupported real models are safely handed over rather than given invented repair instructions.
+5. For cited fictional LinkWave guidance, use the separate deterministic demo at port 3000. Clearly identify the change of mode. A live mini-model text smoke conservatively escalated despite retrieving SOP-FIB-01; do not promise reliable live repair matching from this one check.
+
+The first rehearsal was refused locally because prices were absent (no request sent). Passing real photo evidence: evals/live/photo_rehearsal_1796208031798.json.
+Live photo calls reserve conservative input/image/output bounds before networking, disallow retries/hidden context/hosted tools, and settle only recorded usage. Unknown calls retain reservations. An exclusive request lock prevents simultaneous guarded application calls. This is not an account-wide billing limit and cannot constrain unrelated scripts or dashboard use.
+Live microphone and paid speech are blocked until separately cost-bounded; browser demo voice remains available on port 3000. Upload plus typed report is the rehearsed live path.
+Verification: 34 tests, 36 offline cases and isolated HTTP provider fixtures pass. Browser rendering of the new image-observation block still needs user confirmation. PDF/ZIP need rebuilding after these changes.

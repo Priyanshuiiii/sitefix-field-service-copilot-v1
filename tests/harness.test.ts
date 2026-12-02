@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { Harness } from '../src/harness.js';
+import { Harness, photoModelId } from '../src/harness.js';
 import { Store } from '../src/store.js';
 import { inputSchema, actionSchema } from '../src/types.js';
 import { citationsValid } from '../evals/check.js';
@@ -130,6 +130,12 @@ test('host validator rejects candidate changes to power isolation',()=>{
 test('Hindi citations and source text survive the full path',async()=>{
   const h=new Harness(new Store(),'demo',true,'');const r=await h.start({...fault,language:'auto',text:'राउटर पर लाल LOS है'});
   assert.equal(r.sopId,'SOP-HI-01');assert.equal(citationsValid(r),true);assert.match(r.responseText,/चरण 1/);
+  assert.equal(r.steps.length,4);
+  for(let i=0;i<3;i++)await h.followup(r.id,'अगला चरण');
+  const final=h.getRun(r.id);
+  assert.match(final.responseText,/चरण 4/);
+  assert.equal(citationsValid(final),true);
+  assert.match(final.responseText,/अधिकृत तकनीशियन/);
 });
 test('unknown model never receives a general router procedure',async()=>{
   const h=new Harness(new Store(),'demo',true,'');const r=await h.start({...fault,model:'UNKNOWN-X'});
@@ -265,3 +271,5 @@ test('Teams webhook uses adaptive card and treats HTTP202 as acceptance only',as
   assert.equal(body.attachments[0].content.body[2].facts.find((f:{title:string})=>f.title==='Site').value,'2231');
  }finally{await hook.close();}
 });
+
+test('photo model comparison accepts brand prefix without guessing other models',()=>{assert.equal(photoModelId('LinkWave LW-R100'),'LW-R100');assert.equal(photoModelId('D-Link DGS-1008D'),'D-Link DGS-1008D');assert.equal(photoModelId(null),null);});

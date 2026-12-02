@@ -1,0 +1,7 @@
+Predictive Maintenance Dataset
+Kaggle publisher: Himanshu Agarwal
+Source: https://www.kaggle.com/datasets/hiimanshuagarwal/predictive-maintenance-dataset
+Kaggle-listed licence: MIT, confirmed by user screenshot on 2 December 2026.
+Licence terms: https://opensource.org/license/mit
+SiteFix transforms selected maintenance records into fictional site histories; equipment families, locations and broadband mappings are synthetic.
+Preserve original copyright and permission notices with copies/substantial portions. This attribution is not a substitute for any original dataset copyright/licence notice. No copyright year or ownership chain is inferred. Raw CSV remains excluded from repository and package; retain original notices before changing that distribution policy.

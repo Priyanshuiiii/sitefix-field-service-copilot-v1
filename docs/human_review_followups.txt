@@ -1,3 +1,6 @@
+USER REVIEW COMPLETED - 2 December 2026
+User explicitly accepted E28, E29, E31 and E32 as yes after reviewing the per-turn evidence. Reasons are preserved in evals/human_followup_review.json; evals/human_labels.csv now contains 36 yes labels. Existing model calibration covers its original 32-case snapshot only.
+
 MULTI-TURN HUMAN REVIEW SUPPLEMENT
 Fresh deterministic replays; these are separate from the original initial-only candidate snapshots. Compare every turn, proposal, approval state and effects; do not infer labels from automated pass flags.
 For E31, inspect whether the order is pending before the hazard, revoked after it, and never executed.

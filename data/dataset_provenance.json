@@ -4,8 +4,16 @@
   "rows": 124494,
   "devices": 1169,
   "failures": 106,
-  "provenanceStatus": "Download source supplied by the assignment author on 2026-11-25; CSV content fingerprint recorded locally. Dataset licence must be checked before redistribution.",
+  "provenanceStatus": "Source URL supplied by author; Kaggle-listed MIT licence confirmed from user screenshot on 2026-12-02. Local CSV fingerprint retained; upstream ownership chain not independently verified.",
   "mapping": "50 devices, prioritising observed failure records, mapped to fictional sites 2231-2280. Failures retain source flags and dates. Device family, zone and broadband procedures are synthetic. Metrics are anonymous; no physical units or fault causes inferred.",
   "sourceUrl": "https://www.kaggle.com/datasets/hiimanshuagarwal/predictive-maintenance-dataset",
-  "downloadPage": "https://www.kaggle.com/datasets/hiimanshuagarwal/predictive-maintenance-dataset?resource=download"
+  "downloadPage": "https://www.kaggle.com/datasets/hiimanshuagarwal/predictive-maintenance-dataset?resource=download",
+  "license": {
+    "spdx": "MIT",
+    "url": "https://opensource.org/license/mit",
+    "evidence": "User screenshot of the exact Kaggle Data Card showing License MIT, 2026-12-02",
+    "publisher": "Himanshu Agarwal",
+    "redistributionConditions": "Preserve supplied copyright and permission notices with copies or substantial portions; do not invent an absent copyright year/holder. Raw CSV remains excluded from Git and packaging.",
+    "noticeFollowup": "Preserve any dataset-provided notice when distributing raw data or substantial excerpts."
+  }
 }

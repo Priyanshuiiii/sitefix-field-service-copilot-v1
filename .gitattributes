@@ -5,3 +5,5 @@
 *.jpeg binary
 *.webp binary
 evals/experiments/negated_hazard/*.txt -text
+
+evals/history/calibration_source_32/* -text

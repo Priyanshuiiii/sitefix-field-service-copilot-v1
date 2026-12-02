@@ -22,7 +22,7 @@ export async function withCodexBudget<T>(task:(baseUrl:string)=>Promise<T>):Prom
   if(!key)throw new Error('OpenAI API credential required');
   const ledgerPath=path.join(ROOT,'evals/live/budget.json');
   const lockDir=path.join(ROOT,'.runtime');mkdirSync(lockDir,{recursive:true});
-  const lockPath=path.join(lockDir,'codex-budget.lock');
+  const lockPath=path.join(ROOT,'evals/live/.application-budget.lock');
   const lock=openSync(lockPath,'wx');
   let forwarded=0;
   const server=createServer(async(req,res)=>{
@@ -34,7 +34,7 @@ export async function withCodexBudget<T>(task:(baseUrl:string)=>Promise<T>):Prom
       if(forwarded>=4)throw new Error('Coding request limit reached');
       const ledger=JSON.parse(readFileSync(ledgerPath,'utf8'));
       if(!Number.isFinite(ledger.priorEstimatedUsd)||!Number.isFinite(ledger.reservedUsd)||ledger.priorEstimatedUsd<0||ledger.reservedUsd<0||!Number.isFinite(ledger.limitUsd))throw new Error('Invalid budget ledger');
-      if(ledger.priorEstimatedUsd+ledger.reservedUsd+0.04>Math.min(ledger.limitUsd,0.75))throw new Error('Project coding budget exhausted');
+      if(ledger.priorEstimatedUsd+ledger.reservedUsd+0.04>Math.min(ledger.limitUsd,1.8))throw new Error('Project coding budget exhausted');
       ledger.reservedUsd+=0.04;(ledger.codexReservations??=[]).push({at:new Date().toISOString(),usd:0.04,source:'application proxy'});
       writeFileSync(ledgerPath,JSON.stringify(ledger,null,2));forwarded++;
       const upstream=await fetch('https://api.openai.com/v1/responses',{method:'POST',headers:{Authorization:`Bearer ${key}`,'Content-Type':'application/json'},body:encoded,redirect:'error',signal:AbortSignal.timeout(45000)});

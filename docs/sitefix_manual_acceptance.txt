@@ -10,3 +10,8 @@ Use localhost:3000 in DEMO mode for these checks; no OpenAI charges. Use synthet
 7. ENGLISH VOICE: already user accepted. On real device, note if automatic submission/audio still works after refresh; report exact status if not.
 
 Reply for each outstanding item: PASS / FAIL / NOT TESTED plus any screenshot/error. These checks cannot certify LIVE OpenAI microphone/vision performance. A live check must first fit the remaining ledger budget. Formal first-audio benchmarking needs multiple real recordings and the persisted browser audio-start metric; do not infer audible success from a screenshot.
+
+USER ACCEPTANCE - 2 December 2026
+Mobile layout: PASS, explicitly reported by user (mobile layout working good). Exact viewport/device not supplied. Hindi browser-demo automatic submission and audible, understandable automatic playback: PASS by explicit user confirmation. Screenshot shows SOP-HI-01 with Hindi step citation and one browser audio-start sample of 1.58s. Initial router word was absent in the transcript; fault meaning retained. This does not certify verbatim transcription or live OpenAI audio. Earlier user screenshots show demo photo handover and live photo observation plus unsupported-model handover; they do not establish supported-photo repair guidance.
+
+INTEGRATED LIVE RELEASE: port3001 now supports bounded Whisper transcription and TTS-1 output. Attach the synthetic router-r100 fixture, record a fibre report and check automatic submission +audible cited speech. Real API synthetic audio rehearsal passed; actual laptop microphone/playback for this revised live path still needs user confirmation. No microphone participation was performed on behalf of the user.

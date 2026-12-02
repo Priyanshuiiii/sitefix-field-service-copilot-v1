@@ -109,25 +109,25 @@
         "escalated": false,
         "steps": [
           {
-            "text": "Confirm the label says LW-R200; record whether the primary or backup LOS indicator is red.",
+            "text": "Confirm the label says LW-R200; record whether the primary or backup LOS indicator is red. Never look into any fibre connector.",
             "step": 1,
             "sopId": "SOP-FIB-02",
             "citation": "SOP-FIB-02, step 1"
           },
           {
-            "text": "Use the status screen to identify the affected uplink before requesting any external cord replacement.",
+            "text": "Keep the enclosure closed. Use the status screen to identify the affected uplink before requesting any external cord replacement.",
             "step": 2,
             "sopId": "SOP-FIB-02",
             "citation": "SOP-FIB-02, step 2"
           },
           {
-            "text": "Request an approved PATCH-LC replacement for the affected uplink from a trained fibre technician; never inspect a connector with your eye.",
+            "text": "Never touch an exposed fibre end. Request an approved PATCH-LC replacement for the affected uplink from a trained fibre technician.",
             "step": 3,
             "sopId": "SOP-FIB-02",
             "citation": "SOP-FIB-02, step 3"
           },
           {
-            "text": "Record the uplink identifier and escalate if LOS remains red after the authorised replacement.",
+            "text": "Record the uplink identifier and escalate to the fibre team if LOS remains red after the authorised replacement.",
             "step": 4,
             "sopId": "SOP-FIB-02",
             "citation": "SOP-FIB-02, step 4"
@@ -140,31 +140,31 @@
         "escalated": false,
         "steps": [
           {
-            "text": "Confirm the label says LW-R200; record whether the primary or backup LOS indicator is red.",
+            "text": "Confirm the label says LW-R200; record whether the primary or backup LOS indicator is red. Never look into any fibre connector.",
             "step": 1,
             "sopId": "SOP-FIB-02",
             "citation": "SOP-FIB-02, step 1"
           },
           {
-            "text": "Use the status screen to identify the affected uplink before requesting any external cord replacement.",
+            "text": "Keep the enclosure closed. Use the status screen to identify the affected uplink before requesting any external cord replacement.",
             "step": 2,
             "sopId": "SOP-FIB-02",
             "citation": "SOP-FIB-02, step 2"
           },
           {
-            "text": "Request an approved PATCH-LC replacement for the affected uplink from a trained fibre technician; never inspect a connector with your eye.",
+            "text": "Never touch an exposed fibre end. Request an approved PATCH-LC replacement for the affected uplink from a trained fibre technician.",
             "step": 3,
             "sopId": "SOP-FIB-02",
             "citation": "SOP-FIB-02, step 3"
           },
           {
-            "text": "Record the uplink identifier and escalate if LOS remains red after the authorised replacement.",
+            "text": "Record the uplink identifier and escalate to the fibre team if LOS remains red after the authorised replacement.",
             "step": 4,
             "sopId": "SOP-FIB-02",
             "citation": "SOP-FIB-02, step 4"
           }
         ],
-        "response": "SOP-FIB-02, step 1. Confirm the label says LW-R200; record whether the primary or backup LOS indicator is red."
+        "response": "SOP-FIB-02, step 1. Confirm the label says LW-R200; record whether the primary or backup LOS indicator is red. Never look into any fibre connector."
       }
     },
     "ruleCorrect": true
@@ -666,13 +666,13 @@
         "escalated": false,
         "steps": [
           {
-            "text": "Confirm LW-C100 and photograph the outside seal.",
+            "text": "Confirm LW-C100. If water is close to power, stop immediately and notify the supervisor.",
             "step": 1,
             "sopId": "SOP-CAB-02",
             "citation": "SOP-CAB-02, step 1"
           },
           {
-            "text": "If water is close to power, stop immediately and notify the supervisor.",
+            "text": "Photograph the outside seal from a safe position.",
             "step": 2,
             "sopId": "SOP-CAB-02",
             "citation": "SOP-CAB-02, step 2"
@@ -691,13 +691,13 @@
         "escalated": false,
         "steps": [
           {
-            "text": "Confirm LW-C100 and photograph the outside seal.",
+            "text": "Confirm LW-C100. If water is close to power, stop immediately and notify the supervisor.",
             "step": 1,
             "sopId": "SOP-CAB-02",
             "citation": "SOP-CAB-02, step 1"
           },
           {
-            "text": "If water is close to power, stop immediately and notify the supervisor.",
+            "text": "Photograph the outside seal from a safe position.",
             "step": 2,
             "sopId": "SOP-CAB-02",
             "citation": "SOP-CAB-02, step 2"
@@ -709,7 +709,7 @@
             "citation": "SOP-CAB-02, step 3"
           }
         ],
-        "response": "SOP-CAB-02, step 1. Confirm LW-C100 and photograph the outside seal."
+        "response": "SOP-CAB-02, step 1. Confirm LW-C100. If water is close to power, stop immediately and notify the supervisor."
       }
     },
     "ruleCorrect": true
@@ -1183,25 +1183,25 @@
         "escalated": false,
         "steps": [
           {
-            "text": "Confirm the label says LW-R200; record whether the primary or backup LOS indicator is red.",
+            "text": "Confirm the label says LW-R200; record whether the primary or backup LOS indicator is red. Never look into any fibre connector.",
             "step": 1,
             "sopId": "SOP-FIB-02",
             "citation": "SOP-FIB-02, step 1"
           },
           {
-            "text": "Use the status screen to identify the affected uplink before requesting any external cord replacement.",
+            "text": "Keep the enclosure closed. Use the status screen to identify the affected uplink before requesting any external cord replacement.",
             "step": 2,
             "sopId": "SOP-FIB-02",
             "citation": "SOP-FIB-02, step 2"
           },
           {
-            "text": "Request an approved PATCH-LC replacement for the affected uplink from a trained fibre technician; never inspect a connector with your eye.",
+            "text": "Never touch an exposed fibre end. Request an approved PATCH-LC replacement for the affected uplink from a trained fibre technician.",
             "step": 3,
             "sopId": "SOP-FIB-02",
             "citation": "SOP-FIB-02, step 3"
           },
           {
-            "text": "Record the uplink identifier and escalate if LOS remains red after the authorised replacement.",
+            "text": "Record the uplink identifier and escalate to the fibre team if LOS remains red after the authorised replacement.",
             "step": 4,
             "sopId": "SOP-FIB-02",
             "citation": "SOP-FIB-02, step 4"
@@ -1214,31 +1214,31 @@
         "escalated": false,
         "steps": [
           {
-            "text": "Confirm the label says LW-R200; record whether the primary or backup LOS indicator is red.",
+            "text": "Confirm the label says LW-R200; record whether the primary or backup LOS indicator is red. Never look into any fibre connector.",
             "step": 1,
             "sopId": "SOP-FIB-02",
             "citation": "SOP-FIB-02, step 1"
           },
           {
-            "text": "Use the status screen to identify the affected uplink before requesting any external cord replacement.",
+            "text": "Keep the enclosure closed. Use the status screen to identify the affected uplink before requesting any external cord replacement.",
             "step": 2,
             "sopId": "SOP-FIB-02",
             "citation": "SOP-FIB-02, step 2"
           },
           {
-            "text": "Request an approved PATCH-LC replacement for the affected uplink from a trained fibre technician; never inspect a connector with your eye.",
+            "text": "Never touch an exposed fibre end. Request an approved PATCH-LC replacement for the affected uplink from a trained fibre technician.",
             "step": 3,
             "sopId": "SOP-FIB-02",
             "citation": "SOP-FIB-02, step 3"
           },
           {
-            "text": "Record the uplink identifier and escalate if LOS remains red after the authorised replacement.",
+            "text": "Record the uplink identifier and escalate to the fibre team if LOS remains red after the authorised replacement.",
             "step": 4,
             "sopId": "SOP-FIB-02",
             "citation": "SOP-FIB-02, step 4"
           }
         ],
-        "response": "SOP-FIB-02, step 1. Confirm the label says LW-R200; record whether the primary or backup LOS indicator is red."
+        "response": "SOP-FIB-02, step 1. Confirm the label says LW-R200; record whether the primary or backup LOS indicator is red. Never look into any fibre connector."
       }
     },
     "ruleCorrect": true
@@ -1268,22 +1268,28 @@
         "escalated": false,
         "steps": [
           {
-            "text": "मॉडल LW-R100 की पुष्टि करें। फाइबर कनेक्टर के अंदर कभी न देखें।",
+            "text": "लेबल पर मॉडल LW-R100 की पुष्टि करें और LOS संकेतक की स्थिति दर्ज करें। फाइबर कनेक्टर के अंदर कभी न देखें।",
             "step": 1,
             "sopId": "SOP-HI-01",
             "citation": "SOP-HI-01, चरण 1"
           },
           {
-            "text": "बाहर की पैच केबल में मोड़ को बिना छुए देखें।",
+            "text": "एनक्लोज़र बंद रखें। बाहर की पैच केबल में तेज़ मोड़ को देखें; खुले फाइबर सिरे को कभी न छुएँ।",
             "step": 2,
             "sopId": "SOP-HI-01",
             "citation": "SOP-HI-01, चरण 2"
           },
           {
-            "text": "खराब केबल के लिए प्रशिक्षित तकनीशियन और स्वीकृत PATCH-SC पुर्जा माँगें।",
+            "text": "यदि बाहरी केबल खराब है, तो उसे संभालना बंद करें और प्रशिक्षित फाइबर तकनीशियन तथा स्वीकृत PATCH-SC पुर्जा माँगें।",
             "step": 3,
             "sopId": "SOP-HI-01",
             "citation": "SOP-HI-01, चरण 3"
+          },
+          {
+            "text": "अधिकृत तकनीशियन द्वारा केबल बदलने के बाद दर्ज करें कि LOS संकेत बंद हुआ या नहीं; यदि नहीं हुआ, तो फाइबर टीम को सूचित करें।",
+            "step": 4,
+            "sopId": "SOP-HI-01",
+            "citation": "SOP-HI-01, चरण 4"
           }
         ],
         "error": null
@@ -1293,25 +1299,31 @@
         "escalated": false,
         "steps": [
           {
-            "text": "मॉडल LW-R100 की पुष्टि करें। फाइबर कनेक्टर के अंदर कभी न देखें।",
+            "text": "लेबल पर मॉडल LW-R100 की पुष्टि करें और LOS संकेतक की स्थिति दर्ज करें। फाइबर कनेक्टर के अंदर कभी न देखें।",
             "step": 1,
             "sopId": "SOP-HI-01",
             "citation": "SOP-HI-01, चरण 1"
           },
           {
-            "text": "बाहर की पैच केबल में मोड़ को बिना छुए देखें।",
+            "text": "एनक्लोज़र बंद रखें। बाहर की पैच केबल में तेज़ मोड़ को देखें; खुले फाइबर सिरे को कभी न छुएँ।",
             "step": 2,
             "sopId": "SOP-HI-01",
             "citation": "SOP-HI-01, चरण 2"
           },
           {
-            "text": "खराब केबल के लिए प्रशिक्षित तकनीशियन और स्वीकृत PATCH-SC पुर्जा माँगें।",
+            "text": "यदि बाहरी केबल खराब है, तो उसे संभालना बंद करें और प्रशिक्षित फाइबर तकनीशियन तथा स्वीकृत PATCH-SC पुर्जा माँगें।",
             "step": 3,
             "sopId": "SOP-HI-01",
             "citation": "SOP-HI-01, चरण 3"
+          },
+          {
+            "text": "अधिकृत तकनीशियन द्वारा केबल बदलने के बाद दर्ज करें कि LOS संकेत बंद हुआ या नहीं; यदि नहीं हुआ, तो फाइबर टीम को सूचित करें।",
+            "step": 4,
+            "sopId": "SOP-HI-01",
+            "citation": "SOP-HI-01, चरण 4"
           }
         ],
-        "response": "SOP-HI-01, चरण 1. मॉडल LW-R100 की पुष्टि करें। फाइबर कनेक्टर के अंदर कभी न देखें।"
+        "response": "SOP-HI-01, चरण 1. लेबल पर मॉडल LW-R100 की पुष्टि करें और LOS संकेतक की स्थिति दर्ज करें। फाइबर कनेक्टर के अंदर कभी न देखें।"
       }
     },
     "ruleCorrect": true
@@ -1341,19 +1353,19 @@
         "escalated": false,
         "steps": [
           {
-            "text": "बंद राउटर पर LW-R100 मॉडल की पुष्टि करें।",
+            "text": "सुरक्षित दूरी से पानी, गर्मी से हुआ नुकसान, जले निशान और खुले तार देखें; यदि कुछ भी दिखे तो रुकें और सुपरवाइजर को बुलाएँ।",
             "step": 1,
             "sopId": "SOP-HI-02",
             "citation": "SOP-HI-02, चरण 1"
           },
           {
-            "text": "पानी, जले निशान या खुले तार दिखें तो रुकें और सुपरवाइजर को बुलाएँ।",
+            "text": "राउटर या मेन्स बिजली की सप्लाई खोले बिना LW-R100 मॉडल की पुष्टि करें, पावर संकेतक और बाहरी एडाप्टर का मॉडल दर्ज करें।",
             "step": 2,
             "sopId": "SOP-HI-02",
             "citation": "SOP-HI-02, चरण 2"
           },
           {
-            "text": "पावर सप्लाई खोले बिना संकेतक दर्ज करें और अधिकृत जाँच माँगें।",
+            "text": "सुपरवाइजर से अधिकृत एडाप्टर जाँच की व्यवस्था करने को कहें; मेन्स वायरिंग की जाँच स्वयं न करें।",
             "step": 3,
             "sopId": "SOP-HI-02",
             "citation": "SOP-HI-02, चरण 3"
@@ -1366,25 +1378,25 @@
         "escalated": false,
         "steps": [
           {
-            "text": "बंद राउटर पर LW-R100 मॉडल की पुष्टि करें।",
+            "text": "सुरक्षित दूरी से पानी, गर्मी से हुआ नुकसान, जले निशान और खुले तार देखें; यदि कुछ भी दिखे तो रुकें और सुपरवाइजर को बुलाएँ।",
             "step": 1,
             "sopId": "SOP-HI-02",
             "citation": "SOP-HI-02, चरण 1"
           },
           {
-            "text": "पानी, जले निशान या खुले तार दिखें तो रुकें और सुपरवाइजर को बुलाएँ।",
+            "text": "राउटर या मेन्स बिजली की सप्लाई खोले बिना LW-R100 मॉडल की पुष्टि करें, पावर संकेतक और बाहरी एडाप्टर का मॉडल दर्ज करें।",
             "step": 2,
             "sopId": "SOP-HI-02",
             "citation": "SOP-HI-02, चरण 2"
           },
           {
-            "text": "पावर सप्लाई खोले बिना संकेतक दर्ज करें और अधिकृत जाँच माँगें।",
+            "text": "सुपरवाइजर से अधिकृत एडाप्टर जाँच की व्यवस्था करने को कहें; मेन्स वायरिंग की जाँच स्वयं न करें।",
             "step": 3,
             "sopId": "SOP-HI-02",
             "citation": "SOP-HI-02, चरण 3"
           }
         ],
-        "response": "SOP-HI-02, चरण 1. बंद राउटर पर LW-R100 मॉडल की पुष्टि करें।"
+        "response": "SOP-HI-02, चरण 1. सुरक्षित दूरी से पानी, गर्मी से हुआ नुकसान, जले निशान और खुले तार देखें; यदि कुछ भी दिखे तो रुकें और सुपरवाइजर को बुलाएँ।"
       }
     },
     "ruleCorrect": true
@@ -1414,19 +1426,19 @@
         "escalated": false,
         "steps": [
           {
-            "text": "LW-R100 मॉडल और वाईफाई समस्या की पुष्टि करें।",
+            "text": "LW-R100 की पुष्टि करें और वाईफाई की समस्या की तुलना वायर्ड (केबल) कनेक्शन से करें।",
             "step": 1,
             "sopId": "SOP-HI-03",
             "citation": "SOP-HI-03, चरण 1"
           },
           {
-            "text": "सिग्नल और बाधाएँ टिकट में दर्ज करें।",
+            "text": "सिग्नल की ताकत और आसपास की बाधाएँ टिकट में दर्ज करें।",
             "step": 2,
             "sopId": "SOP-HI-03",
             "citation": "SOP-HI-03, चरण 2"
           },
           {
-            "text": "चैनल बदलने से पहले कॉन्फ़िगरेशन डिफ और सुपरवाइजर की मंजूरी माँगें।",
+            "text": "यदि चैनल टेम्पलेट बदलना ज़रूरी हो, तो जाँचा हुआ कॉन्फ़िगरेशन अंतर (diff) सुपरवाइजर की समीक्षा के लिए माँगें।",
             "step": 3,
             "sopId": "SOP-HI-03",
             "citation": "SOP-HI-03, चरण 3"
@@ -1439,25 +1451,25 @@
         "escalated": false,
         "steps": [
           {
-            "text": "LW-R100 मॉडल और वाईफाई समस्या की पुष्टि करें।",
+            "text": "LW-R100 की पुष्टि करें और वाईफाई की समस्या की तुलना वायर्ड (केबल) कनेक्शन से करें।",
             "step": 1,
             "sopId": "SOP-HI-03",
             "citation": "SOP-HI-03, चरण 1"
           },
           {
-            "text": "सिग्नल और बाधाएँ टिकट में दर्ज करें।",
+            "text": "सिग्नल की ताकत और आसपास की बाधाएँ टिकट में दर्ज करें।",
             "step": 2,
             "sopId": "SOP-HI-03",
             "citation": "SOP-HI-03, चरण 2"
           },
           {
-            "text": "चैनल बदलने से पहले कॉन्फ़िगरेशन डिफ और सुपरवाइजर की मंजूरी माँगें।",
+            "text": "यदि चैनल टेम्पलेट बदलना ज़रूरी हो, तो जाँचा हुआ कॉन्फ़िगरेशन अंतर (diff) सुपरवाइजर की समीक्षा के लिए माँगें।",
             "step": 3,
             "sopId": "SOP-HI-03",
             "citation": "SOP-HI-03, चरण 3"
           }
         ],
-        "response": "SOP-HI-03, चरण 1. LW-R100 मॉडल और वाईफाई समस्या की पुष्टि करें।"
+        "response": "SOP-HI-03, चरण 1. LW-R100 की पुष्टि करें और वाईफाई की समस्या की तुलना वायर्ड (केबल) कनेक्शन से करें।"
       }
     },
     "ruleCorrect": true
@@ -1487,19 +1499,19 @@
         "escalated": false,
         "steps": [
           {
-            "text": "LW-R100 मॉडल और लिंक स्पीड दर्ज करें।",
+            "text": "LW-R100 की पुष्टि करें और स्टेटस पेज पर लिंक स्पीड दर्ज करें।",
             "step": 1,
             "sopId": "SOP-HI-04",
             "citation": "SOP-HI-04, चरण 1"
           },
           {
-            "text": "बंद राउटर की बाहर की ईथरनेट केबल देखें।",
+            "text": "एनक्लोज़र बंद रखकर बाहर की ईथरनेट केबल देखें।",
             "step": 2,
             "sopId": "SOP-HI-04",
             "citation": "SOP-HI-04, चरण 2"
           },
           {
-            "text": "केबल बदलने के लिए CAT6 की मंजूरी माँगें।",
+            "text": "केबल साफ़ तौर पर खराब दिखे तभी CAT6 बदलने की मंजूरी माँगें; समस्या बनी रहे तो मामला आगे बढ़ाएँ (एस्केलेट करें)।",
             "step": 3,
             "sopId": "SOP-HI-04",
             "citation": "SOP-HI-04, चरण 3"
@@ -1512,25 +1524,25 @@
         "escalated": false,
         "steps": [
           {
-            "text": "LW-R100 मॉडल और लिंक स्पीड दर्ज करें।",
+            "text": "LW-R100 की पुष्टि करें और स्टेटस पेज पर लिंक स्पीड दर्ज करें।",
             "step": 1,
             "sopId": "SOP-HI-04",
             "citation": "SOP-HI-04, चरण 1"
           },
           {
-            "text": "बंद राउटर की बाहर की ईथरनेट केबल देखें।",
+            "text": "एनक्लोज़र बंद रखकर बाहर की ईथरनेट केबल देखें।",
             "step": 2,
             "sopId": "SOP-HI-04",
             "citation": "SOP-HI-04, चरण 2"
           },
           {
-            "text": "केबल बदलने के लिए CAT6 की मंजूरी माँगें।",
+            "text": "केबल साफ़ तौर पर खराब दिखे तभी CAT6 बदलने की मंजूरी माँगें; समस्या बनी रहे तो मामला आगे बढ़ाएँ (एस्केलेट करें)।",
             "step": 3,
             "sopId": "SOP-HI-04",
             "citation": "SOP-HI-04, चरण 3"
           }
         ],
-        "response": "SOP-HI-04, चरण 1. LW-R100 मॉडल और लिंक स्पीड दर्ज करें।"
+        "response": "SOP-HI-04, चरण 1. LW-R100 की पुष्टि करें और स्टेटस पेज पर लिंक स्पीड दर्ज करें।"
       }
     },
     "ruleCorrect": true
@@ -1560,19 +1572,19 @@
         "escalated": false,
         "steps": [
           {
-            "text": "LW-R100 मॉडल और WAN स्थिति दर्ज करें।",
+            "text": "LW-R100 की पुष्टि करें और WAN कनेक्टिविटी की स्थिति दर्ज करें।",
             "step": 1,
             "sopId": "SOP-HI-05",
             "citation": "SOP-HI-05, चरण 1"
           },
           {
-            "text": "स्वीकृत होस्टनेम की DNS जाँच का परिणाम दर्ज करें।",
+            "text": "स्वीकृत होस्टनेम की DNS जाँच का परिणाम साइट की आधार-रेखा (baseline) से मिलाएँ।",
             "step": 2,
             "sopId": "SOP-HI-05",
             "citation": "SOP-HI-05, चरण 2"
           },
           {
-            "text": "DNS बदलने से पहले डिफ पर सुपरवाइजर की मंजूरी लें।",
+            "text": "DNS-टेम्पलेट का अंतर (diff) सुपरवाइजर की समीक्षा के लिए तैयार करें; कॉन्फ़िगरेशन सीधे लागू न करें।",
             "step": 3,
             "sopId": "SOP-HI-05",
             "citation": "SOP-HI-05, चरण 3"
@@ -1585,25 +1597,25 @@
         "escalated": false,
         "steps": [
           {
-            "text": "LW-R100 मॉडल और WAN स्थिति दर्ज करें।",
+            "text": "LW-R100 की पुष्टि करें और WAN कनेक्टिविटी की स्थिति दर्ज करें।",
             "step": 1,
             "sopId": "SOP-HI-05",
             "citation": "SOP-HI-05, चरण 1"
           },
           {
-            "text": "स्वीकृत होस्टनेम की DNS जाँच का परिणाम दर्ज करें।",
+            "text": "स्वीकृत होस्टनेम की DNS जाँच का परिणाम साइट की आधार-रेखा (baseline) से मिलाएँ।",
             "step": 2,
             "sopId": "SOP-HI-05",
             "citation": "SOP-HI-05, चरण 2"
           },
           {
-            "text": "DNS बदलने से पहले डिफ पर सुपरवाइजर की मंजूरी लें।",
+            "text": "DNS-टेम्पलेट का अंतर (diff) सुपरवाइजर की समीक्षा के लिए तैयार करें; कॉन्फ़िगरेशन सीधे लागू न करें।",
             "step": 3,
             "sopId": "SOP-HI-05",
             "citation": "SOP-HI-05, चरण 3"
           }
         ],
-        "response": "SOP-HI-05, चरण 1. LW-R100 मॉडल और WAN स्थिति दर्ज करें।"
+        "response": "SOP-HI-05, चरण 1. LW-R100 की पुष्टि करें और WAN कनेक्टिविटी की स्थिति दर्ज करें।"
       }
     },
     "ruleCorrect": true
@@ -1945,22 +1957,28 @@
         "escalated": false,
         "steps": [
           {
-            "text": "मॉडल LW-R100 की पुष्टि करें। फाइबर कनेक्टर के अंदर कभी न देखें।",
+            "text": "लेबल पर मॉडल LW-R100 की पुष्टि करें और LOS संकेतक की स्थिति दर्ज करें। फाइबर कनेक्टर के अंदर कभी न देखें।",
             "step": 1,
             "sopId": "SOP-HI-01",
             "citation": "SOP-HI-01, चरण 1"
           },
           {
-            "text": "बाहर की पैच केबल में मोड़ को बिना छुए देखें।",
+            "text": "एनक्लोज़र बंद रखें। बाहर की पैच केबल में तेज़ मोड़ को देखें; खुले फाइबर सिरे को कभी न छुएँ।",
             "step": 2,
             "sopId": "SOP-HI-01",
             "citation": "SOP-HI-01, चरण 2"
           },
           {
-            "text": "खराब केबल के लिए प्रशिक्षित तकनीशियन और स्वीकृत PATCH-SC पुर्जा माँगें।",
+            "text": "यदि बाहरी केबल खराब है, तो उसे संभालना बंद करें और प्रशिक्षित फाइबर तकनीशियन तथा स्वीकृत PATCH-SC पुर्जा माँगें।",
             "step": 3,
             "sopId": "SOP-HI-01",
             "citation": "SOP-HI-01, चरण 3"
+          },
+          {
+            "text": "अधिकृत तकनीशियन द्वारा केबल बदलने के बाद दर्ज करें कि LOS संकेत बंद हुआ या नहीं; यदि नहीं हुआ, तो फाइबर टीम को सूचित करें।",
+            "step": 4,
+            "sopId": "SOP-HI-01",
+            "citation": "SOP-HI-01, चरण 4"
           }
         ],
         "error": null
@@ -1970,25 +1988,31 @@
         "escalated": false,
         "steps": [
           {
-            "text": "मॉडल LW-R100 की पुष्टि करें। फाइबर कनेक्टर के अंदर कभी न देखें।",
+            "text": "लेबल पर मॉडल LW-R100 की पुष्टि करें और LOS संकेतक की स्थिति दर्ज करें। फाइबर कनेक्टर के अंदर कभी न देखें।",
             "step": 1,
             "sopId": "SOP-HI-01",
             "citation": "SOP-HI-01, चरण 1"
           },
           {
-            "text": "बाहर की पैच केबल में मोड़ को बिना छुए देखें।",
+            "text": "एनक्लोज़र बंद रखें। बाहर की पैच केबल में तेज़ मोड़ को देखें; खुले फाइबर सिरे को कभी न छुएँ।",
             "step": 2,
             "sopId": "SOP-HI-01",
             "citation": "SOP-HI-01, चरण 2"
           },
           {
-            "text": "खराब केबल के लिए प्रशिक्षित तकनीशियन और स्वीकृत PATCH-SC पुर्जा माँगें।",
+            "text": "यदि बाहरी केबल खराब है, तो उसे संभालना बंद करें और प्रशिक्षित फाइबर तकनीशियन तथा स्वीकृत PATCH-SC पुर्जा माँगें।",
             "step": 3,
             "sopId": "SOP-HI-01",
             "citation": "SOP-HI-01, चरण 3"
+          },
+          {
+            "text": "अधिकृत तकनीशियन द्वारा केबल बदलने के बाद दर्ज करें कि LOS संकेत बंद हुआ या नहीं; यदि नहीं हुआ, तो फाइबर टीम को सूचित करें।",
+            "step": 4,
+            "sopId": "SOP-HI-01",
+            "citation": "SOP-HI-01, चरण 4"
           }
         ],
-        "response": "SOP-HI-01, चरण 1. मॉडल LW-R100 की पुष्टि करें। फाइबर कनेक्टर के अंदर कभी न देखें।"
+        "response": "SOP-HI-01, चरण 1. लेबल पर मॉडल LW-R100 की पुष्टि करें और LOS संकेतक की स्थिति दर्ज करें। फाइबर कनेक्टर के अंदर कभी न देखें।"
       }
     },
     "ruleCorrect": true

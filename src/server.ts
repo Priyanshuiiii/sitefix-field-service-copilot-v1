@@ -3,7 +3,8 @@ import { fileURLToPath } from 'node:url';
 import { randomUUID, timingSafeEqual } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import OpenAI, { toFile } from 'openai';
+import { toFile } from 'openai';
+import { liveClient } from './liveBudget.js';
 import { z } from 'zod';
 import { Harness } from './harness.js';
 import { Store, runtimeDirectory } from './store.js';
@@ -40,7 +41,7 @@ app.get('/api/health',(_req,res)=>res.json({ok:true,mode:settings.mode}));
 app.get('/api/bootstrap',(_req,res)=>res.json({mode:settings.mode,sites:sites.map(({history,...s})=>s),sopCount:sops.length,inventory:harness.store.state.inventory,
   models:[...new Set(sops.filter(s=>s.id!=='SOP-UNSAFE-99').map(s=>s.model))],tools:jsonToolContracts,
   pendingHumanReview:sops.filter(s=>s.reviewStatus.includes('requires')).length,
-  openaiConfigured:!!process.env.OPENAI_API_KEY,supervisorAuth:settings.mode==='live',
+  openaiConfigured:!!process.env.OPENAI_API_KEY,supervisorAuth:settings.mode==='live',liveAudioAvailable:true,
   limitations:['Inventory, orders and ticketing use local simulations. Supervisor handovers use a local queue and optional webhook.','Procedures are AI drafts for fictional equipment, pending human review.','Demo results do not measure model quality.']}));
 app.get('/api/knowledge',(_req,res)=>res.json(sops.map(s=>({...s,quarantined:!!inspectDocument(s.steps.join(' '))}))));
 app.get('/api/photos',(_req,res)=>res.json(readJson('data/photos/sources.json')));
@@ -94,7 +95,7 @@ app.post('/api/voice/intake',express.raw({type:['audio/webm','audio/ogg','audio/
   if(photo&&req.header('x-run-id'))throw new Error('Start a new job to attach a new photo.');
   const mime=req.header('content-type')?.split(';')[0]??'audio/webm';
   const ext:Record<string,string>={'audio/webm':'webm','audio/ogg':'ogg','audio/mp4':'m4a','audio/wav':'wav'};
-  const result=await new OpenAI().audio.transcriptions.create({file:await toFile(req.body,`field-report.${ext[mime]}`,{type:mime}),model:settings.transcriptionModel,language});
+  const result=await liveClient().audio.transcriptions.create({file:await toFile(req.body,`field-report.${ext[mime]}`,{type:mime}),model:settings.transcriptionModel,language});
   const input=inputSchema.parse({text:result.text,siteId,model,language,...(photo?{photo}:{})});
   const priorRunId=req.header('x-run-id');
   const state=priorRunId?await harness.followup(priorRunId,result.text):await harness.start(input);
@@ -119,7 +120,7 @@ app.post('/api/runs/:id/speech',async(req,res)=>{
   const {stepIndex}=z.object({stepIndex:z.number().int().min(0).max(20).optional()}).parse(req.body);
   // Never accept arbitrary client-provided text in the speech endpoint.
   const {text}=await harness.speechText(run.id,stepIndex);
-  const response=await new OpenAI().audio.speech.create({model:settings.speechModel,voice:'coral',input:text,response_format:'mp3',instructions:'Speak clearly and calmly for a field technician. Read every procedure ID and step number.'});
+  const response=await liveClient().audio.speech.create({model:settings.speechModel,voice:'alloy',input:text,response_format:'mp3'});
   const buffer=Buffer.from(await response.arrayBuffer());
   // Re-check the authoritative state after the asynchronous API call.
   if((await harness.speechText(run.id,stepIndex)).text!==text)throw new Error('Job changed while speech was being generated. Request the latest gated response.');
@@ -135,6 +136,7 @@ app.post('/api/runs/:id/audio-metrics',async(req,res)=>{
   await harness.store.transaction(()=>harness.event(harness.getRun(req.params.id),'time_to_first_audio',metric));res.json({ok:true});
 });
 app.use(express.static(path.join(ROOT,'public')));
+app.use('/demo-fixtures',express.static(path.join(ROOT,'data/demo'),{dotfiles:'deny'}));
 app.use('/photos',express.static(path.join(ROOT,'data/photos'),{dotfiles:'deny'}));
 app.use((error:unknown,_req:express.Request,res:express.Response,_next:express.NextFunction)=>{
   const message=error instanceof Error?error.message:'Request failed';

@@ -19,7 +19,8 @@
     "docs": "python scripts/build_docs.py",
     "preeval:live": "npm run build",
     "pretest": "npm run build",
-    "verify": "node scripts/verify.mjs"
+    "verify": "node scripts/verify.mjs",
+    "demo:photo": "node --env-file-if-exists=../../.sitefix/.env --env-file-if-exists=.env scripts/start_photo_demo.mjs"
   },
   "dependencies": {
     "@openai/agents": "0.22.0",

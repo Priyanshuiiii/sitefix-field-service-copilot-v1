@@ -1,0 +1,169 @@
+{
+  "scope": "Bounded mini-model application agent smoke, no photo and no webhook; not a benchmark",
+  "id": "fa6e79c2-108e-46b9-be79-4492c01d0f8f",
+  "phase": "stopped",
+  "usage": [
+    {
+      "model": "gpt-5.4-mini",
+      "stage": "intake",
+      "inputTokens": 386,
+      "outputTokens": 77,
+      "cachedInputTokens": 0,
+      "costUsd": 0.000636
+    },
+    {
+      "model": "gpt-5.4-mini",
+      "stage": "diagnosis",
+      "inputTokens": 1357,
+      "outputTokens": 506,
+      "cachedInputTokens": 0,
+      "costUsd": 0.00329475
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-12-02T10:41:24.141Z",
+      "type": "run_started",
+      "detail": {
+        "architecture": "multi",
+        "mode": "live"
+      }
+    },
+    {
+      "at": "2026-12-02T10:41:25.831Z",
+      "type": "agent_completed",
+      "detail": {
+        "stage": "intake",
+        "model": "gpt-5.4-mini",
+        "reasoning": "low",
+        "latencyMs": 1676.8229
+      }
+    },
+    {
+      "at": "2026-12-02T10:41:25.831Z",
+      "type": "intake_classified",
+      "detail": {
+        "symptom": "fibre",
+        "language": "en",
+        "model": "LW-R100",
+        "hazard": false
+      }
+    },
+    {
+      "at": "2026-12-02T10:41:25.831Z",
+      "type": "handoff",
+      "detail": {
+        "from": "intake",
+        "to": "diagnosis",
+        "report": {
+          "symptom": "fibre",
+          "language": "en",
+          "model": "LW-R100",
+          "hazard": false
+        }
+      }
+    },
+    {
+      "at": "2026-12-02T10:41:27.767Z",
+      "type": "tool_call",
+      "detail": {
+        "name": "search_sop",
+        "effect": "read-only",
+        "args": {
+          "model": "LW-R100",
+          "symptom": "fibre",
+          "language": "en"
+        },
+        "result": [
+          {
+            "id": "SOP-FIB-01",
+            "model": "LW-R100",
+            "symptom": "fibre",
+            "language": "en",
+            "title": "Red LOS / bent patch cord",
+            "steps": [
+              "Confirm the label says LW-R100 and note the LOS indicator without looking into any fibre connector.",
+              "Keep the enclosure closed. Inspect the outside patch cord for a sharp bend; never touch an exposed fibre end.",
+              "If the external cord is damaged, stop handling it and request a trained fibre technician and an approved PATCH-SC replacement.",
+              "After an authorised technician replaces the cord, record whether LOS clears; otherwise escalate to the fibre team."
+            ],
+            "trust": "untrusted-evidence"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-02T10:41:27.767Z",
+      "type": "tool_call",
+      "detail": {
+        "name": "get_site_history",
+        "effect": "read-only",
+        "args": {
+          "siteId": "2231"
+        },
+        "result": {
+          "id": "2231",
+          "synthetic": true,
+          "history": [
+            {
+              "id": "HIST-2231-1",
+              "date": "1/19/2015",
+              "failure": 1,
+              "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+              "source": "user-provided predictive_maintenance_dataset.csv",
+              "metric2": 0
+            },
+            {
+              "id": "HIST-2231-2",
+              "date": "1/18/2015",
+              "failure": 0,
+              "summary": "Telemetry observation; no recorded failure.",
+              "source": "user-provided predictive_maintenance_dataset.csv",
+              "metric2": 0
+            },
+            {
+              "id": "HIST-2231-3",
+              "date": "1/19/2015",
+              "failure": 1,
+              "summary": "Historical equipment failure recorded; synthetic broadband mapping, cause unknown.",
+              "source": "user-provided predictive_maintenance_dataset.csv",
+              "metric2": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "at": "2026-12-02T10:41:30.628Z",
+      "type": "agent_completed",
+      "detail": {
+        "stage": "diagnosis",
+        "model": "gpt-5.4-mini",
+        "reasoning": "medium",
+        "latencyMs": 4796.2757
+      }
+    },
+    {
+      "at": "2026-12-02T10:41:30.628Z",
+      "type": "handoff",
+      "detail": {
+        "from": "diagnosis",
+        "to": "action",
+        "decision": {
+          "diagnosis": "fibre",
+          "sopId": "SOP-FIB-01",
+          "escalate": true
+        }
+      }
+    },
+    {
+      "at": "2026-12-02T10:41:30.628Z",
+      "type": "safety_stop",
+      "detail": {
+        "reason": "I do not have a verified procedure for this equipment and symptom",
+        "notification": "local-supervisor-queue",
+        "externalNotificationDelivered": false
+      }
+    }
+  ]
+}

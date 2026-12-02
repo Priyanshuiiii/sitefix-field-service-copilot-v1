@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-02T09:42:26.643Z",
+  "scope": "One synthetic test accepted by workflow and visibly received in intended Teams channel; not a guarantee of future delivery",
+  "httpAccepted": true,
+  "channelConfirmed": true,
+  "status": "accepted",
+  "error": null,
+  "confirmationSource": "User-supplied Teams screenshot, 2 December 2026",
+  "channel": "deck-channel",
+  "visibleTitle": "SiteFix TEST - supervisor handover",
+  "visibleAlertId": "b410a218-e0b7-493c-8367-b40d7e730766",
+  "visibleTraceId": "trace_fe18f4b9a7d64b379b1c2ceedcc55211"
+}

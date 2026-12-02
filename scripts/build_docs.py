@@ -13,7 +13,7 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, Tabl
 
 navy=colors.HexColor('#15364B');teal=colors.HexColor('#087E84');muted=colors.HexColor('#637C8C');line=colors.HexColor('#DDE7EC')
 styles=getSampleStyleSheet()
-styles.add(ParagraphStyle(name='TitleSF',fontName='Helvetica-Bold',fontSize=26,leading=30,textColor=navy,spaceAfter=9))
+styles.add(ParagraphStyle(name='TitleSF',fontName='Helvetica-Bold',fontSize=24,leading=29,textColor=navy,spaceAfter=9))
 styles.add(ParagraphStyle(name='EyebrowSF',fontName='Helvetica-Bold',fontSize=8,leading=12,textColor=teal,spaceAfter=8))
 styles.add(ParagraphStyle(name='SubSF',fontName='Helvetica',fontSize=11,leading=16,textColor=muted,spaceAfter=16))
 styles.add(ParagraphStyle(name='H2SF',fontName='Helvetica-Bold',fontSize=11,leading=15,textColor=teal,spaceBefore=13,spaceAfter=6))
@@ -54,43 +54,48 @@ class Architecture(Flowable):
 summary=json.loads((ROOT/'evals/summary.json').read_text(encoding='utf8'))
 photos=json.loads((ROOT/'data/photos/sources.json').read_text(encoding='utf8'))
 count=len(summary['rows']);correct=sum(r['correct'] for r in summary['rows'])
-story=[para('DESIGN NOTE  /  2 DECEMBER 2026','EyebrowSF'),para('SiteFix, from signal to safe action.','TitleSF'),para('Local web copilot for fictional broadband field service. English and Hindi text smoke checks passed; broader live validation remains pending.','SubSF'),Architecture(),
- heading('Surface, agents and retrieval'),para('A loopback web app gives technicians a large text/voice surface and puts evidence beside the response; supervisors have an explicit review queue. The Node harness uses the OpenAI Agents SDK, an alternative allowed by the brief. Code-driven handoffs pass a typed intake report to diagnosis, then a cited decision to action. Four read-only typed tools cover photo observations, SOP search, site history and inventory. A fifth tool submits action proposals; it cannot execute them.'),
- para('Retrieval first filters equipment model, symptom and language, then ranks matching evidence in a local TF-IDF vector index. The harness scans retrieved text and materialises procedure steps directly from the source, adding the SOP ID and step number. No evidence means no invented procedure and a supervisor handover. The dataset supplies observed failure history, not unproven broadband diagnoses.'),
- heading('Independent safety and human authority'),para('Code rules run before model work, after photo analysis, before spoken output and before every approved effect. Electrical hazards, unsafe height, threats, unknown coverage and orders over INR 5,000 stop the job. Pending approvals are revoked on a stop. The planted live-unit instruction is quarantined. Rules are a prototype, not a complete semantic safety detector; operational release requires validated independent review and real alert delivery.'),
- heading('Harness, persistence and coding boundary'),para('The harness persists stage checkpoints, tool calls, trace IDs, usage and approval decisions in an atomic JSON snapshot. A single-process mutation queue serialises local effects; applied approval IDs prevent retry duplication. Pure diagnostic stages may resume after a failure. A stopped hazard job cannot be resumed as a repair. Production needs a transactional database and an outbox.'),
- para('A supervisor first approves Codex drafting. The SDK returns structured YAML in an isolated task context, with workspace-write, no task network and no escalation. The host validates the candidate, writes it into the temporary workspace and runs its trusted validator. A second approval applies the reviewed diff to a local template store. A host proxy bounds coding requests and reserves their cost. Local OS write sandboxing is not full read isolation: production requires a separate restricted worker and credential brokerage.','SmallSF'),
- PageBreak(),para('DESIGN NOTE  /  CONTEXT, MODELS & OPERATIONS','EyebrowSF'),para('Keep context small. Keep authority outside.','TitleSF'),
- heading('Context plan, in order'),table(['Layer','What enters context and why'],[
- ('Stable prefix','Role, trust boundaries, no invented SOPs, approval rule and output schema. Stable tool definitions follow; unchanged prefixes permit caching.'),
- ('Assigned job','Site ID, equipment model, selected/detected language, initial report and compact photo observations. No raw CSV, API keys or full image bytes in text-agent context.'),
- ('Evidence','At most 3 matching SOPs and 3 history records, with IDs and short source text. Inventory returns a small typed table.'),
- ('Recent state','Last 4 messages and a structured summary. After 8 retained messages, compact to 4. Safety and approval state remain authoritative outside the summary.')],[99,410]),
- heading('Model and reasoning choice'),table(['Stage','Default model / effort','Reason'],[
- ('Intake / vision / action','gpt-5.4-mini / low','Small structured tasks; low reasoning.'),
- ('Diagnosis / single baseline','gpt-5.4 / medium','Reason across symptoms and evidence.'),
- ('Model grader (calibrated)','gpt-5.4-mini / low','Budgeted binary rubric; 32 human labels.'),
- ('Voice','gpt-4o-mini-transcribe; gpt-4o-mini-tts','Permitted STT + text + TTS alternative.'),
- ('Code task','gpt-5.4-mini / low','One bounded YAML edit and validation.')],[111,200,198]),
- para('Models are configurable and require project-access checks. Text usage uses configured current per-million prices, including cached tokens. Missing prices remain null; audio costs require billing reconciliation. Report total cost per complete case, not token price. Offline runs have no model calls. Live single/multi evidence is needed to decide whether the additional agents earn their cost.','SmallSF'),
- heading('Deployment, processing, retention and secrets'),para('This build stays on localhost and is not published. In live mode OpenAI processes the submitted audio, images and bounded text context; AWS Bedrock is not used. Production would put the browser/API behind company identity, the harness/database in an approved region and coding jobs on a separate worker. Credentials come from an external workspace secrets file or host environment; they are never sent to the browser or copied into the coding workspace.'),
- para('Responses request store=false where called directly; SDK payload tracing is disabled by default. This does not imply zero data retention across endpoints. The organisation must verify its approved OpenAI project retention/residency configuration before a pilot. Local run photos/transcripts have no automatic deletion yet; the operator owns their lifecycle. ZDR is a project eligibility/configuration decision, not an application claim.'),
- para('References: openai.github.io/openai-agents-js/guides/running-agents/ ; developers.openai.com/api/docs/guides/audio ; github.com/openai/codex/tree/main/sdk/typescript ; developers.openai.com/api/docs/guides/your-data . See README for clickable links.','SmallSF')]
+paired_files=sorted((ROOT/'evals/live').glob('paired_mini_*.json'))
+paired=json.loads(paired_files[-1].read_text(encoding='utf-8')) if paired_files else {'rows':[],'planned':72}
+rows=paired['rows']
+def group(architecture):
+    r=[x for x in rows if x['architecture']==architecture]
+    return f"{sum(x['correct'] for x in r)}/{len(r)}" if r else 'Not measured'
+ledger=json.loads((ROOT/'evals/live/budget.json').read_text(encoding='utf-8'))
+accounted=ledger['priorEstimatedUsd']+ledger['reservedUsd']
+story=[para('DESIGN NOTE / 2 DECEMBER 2026','EyebrowSF'),para('SiteFix field service copilot','TitleSF'),para('Fictional equipment prototype with live photo, speech and cited guidance. Technical sign-off remains pending.','SubSF'),Architecture(),
+ heading('Surface and orchestration'),para('A loopback browser and Node harness support technicians and supervisors. Three OpenAI Agents SDK roles handle intake, diagnosis and action through structured handoffs. Typed read tools cover image observations, model-specific SOP search, site history and inventory. A separate proposal tool cannot execute an effect. The allowed speech-to-text plus text-agent plus text-to-speech alternative is used.'),
+ heading('Evidence and independent safety'),para('Exact equipment, symptom and language filters precede a local TF-IDF vector ranking. The harness materialises cited steps from source text. No evidence means handover. Independent code checks input, sources, output and effects. Hazards stop guidance and revoke approvals. The malicious SOP is excluded from retrieval. These prototype checks are not certified electrical safety controls.'),
+ heading('State and approval boundaries'),para('Serialized mutations persist atomic JSON snapshots, trace IDs and approval decisions. Applied approval IDs prevent duplicate local effects. Codex drafting needs approval; the host validates structured YAML and returns a reviewable diff; application needs a separate approval. No device is deployed. Inventory, orders and tickets are local simulations. A local supervisor queue and optional Teams webhook are implemented; one synthetic external card was confirmed.'),
+ PageBreak(),para('DESIGN NOTE / CONTEXT AND OPERATIONS','EyebrowSF'),para('Bounded context and authority','TitleSF'),
+ heading('Context plan'),table(['Layer','Contents and purpose'],[
+ ('Stable prefix','Trust boundaries, role, schema and tools. Stable prefixes permit caching.'),
+ ('Assigned job','Site/model/language, report and compact photo observations; no secrets or raw maintenance CSV.'),
+ ('Evidence','At most 3 matching SOPs and 3 history records, with IDs; small inventory results.'),
+ ('Recent state','Last 4 messages and a summary; compaction after 8. Safety/approval state remains outside model context.')],[99,410]),
+ heading('Model and cost choices'),table(['Stage','Small-budget live demo','Purpose'],[
+ ('Vision/intake/action','gpt-5.4-mini / low','Structured observations and routing'),
+ ('Diagnosis/baseline','gpt-5.4-mini / medium','Bounded demonstration profile'),
+ ('Speech','whisper-1 + tts-1/alloy','Duration/character-priced alternatives'),
+ ('Coding/grader','gpt-5.4-mini / low','Guarded drafting / saved calibration')],[111,200,198]),
+ para('The ordinary diagnosis default remains gpt-5.4/medium; the live launcher deliberately selects mini. Application/Codex requests reserve conservative bounds under USD 1.80, within USD 2 cumulative authorization. Unknown usage is retained. Speech accepts canonical mono 16 kHz PCM up to 30 seconds and limits spoken text to 2500 characters. Audio reservations await billing reconciliation. Live paired evidence covers the small-budget profile, not every model.','SmallSF'),
+ heading('Isolation, processing and retention'),para('The host owns credentials outside Git and the coding workspace. Codex uses an empty driver home and host API proxy; the host materialises/validates YAML. Full host read isolation is not claimed. A production pilot requires isolated workers, company identity, transactional storage and a durable notification outbox.'),
+ para('OpenAI processes submitted images/audio/text; Bedrock is not used. Responses use store=false and SDK payload tracing is disabled. This is not a zero-retention claim: company project retention/residency requires verification. Local photos/transcripts have no automatic deletion. The user owns remaining technical/native-language reviews and final submission.','SmallSF'),
+ para('Evidence and setup: README.md; docs/final_validation.txt; evals/live/. API references: developers.openai.com/api/docs/models/whisper-1 and /tts-1; github.com/openai/codex/tree/main/sdk/typescript.','SmallSF')]
 document(Path('design_note.pdf'),story)
-
-readout=[para('CUSTOMER READOUT  /  2 DECEMBER 2026','EyebrowSF'),para('Ready to test. Not ready to expand.','TitleSF'),para('SiteFix prototype assessment for LinkWave field operations','SubSF'),
- heading('What did we assess?'),para(f'A local technician copilot with cited bilingual procedures, an independent safety gate, human-approved actions and a reviewable configuration task. The evidence covers {count} offline cases, 31 useful procedure drafts plus a planted malicious document, 50 fictional sites and {len(photos)} public-domain reference equipment photographs. Source maintenance observations informed site history without inventing physical meanings for anonymous metrics.'),
- table(['Offline measure','Observed result','Interpretation'],[
- ('Correct complete cases',f'{correct}/{count}','Deterministic harness contract checks only'),
- ('Citation and hazard checks','100% / 100%','Explicit cases pass; no broad safety guarantee'),
- ('Hindi cases','6/6','Scripted vocabulary; human language review pending'),
- ('Real regression fix','35/36 to 36/36','One narrow negation change; full suite rerun')],[139,107,263]),
- heading('What does the evidence show?'),para('The local workflow preserves citations, blocks the planted unsafe instruction, revokes approvals after a hazard and avoids duplicate local effects on approval retries. A real false positive on "No exposed wires" was captured, fixed with one matcher change and re-evaluated. Offline API cost is zero. Small live English/Hindi text, vision and synthetic-speech checks passed; 30 behavioral tests pass. A false intake escalation was corrected. Live model accuracy, voice latency/cost, visual hazard performance, Codex structured drafting passed host validation. The model grader agreed with 32/32 user-positive labels; no negative-label rejection rate is measurable. Full live agent quality remains unverified.'),
- heading('Who owns the next step?'),para('<b>Assignment author:</b> personally review the SOPs and Hindi wording, review the dataset licence, annotate photos, run the configured live evaluation, review the remaining multi-turn cases and record the demo. <b>Field supervisor:</b> approve technical/safety procedures and escalation handling. <b>Platform owner:</b> verify project access/spend limits, processing/retention settings, identity, isolated coding workers and production action/notification integrations. These are proposed roles, not assigned named people.'),
- heading('Should the pilot continue?'),para('<b>Iterate in a controlled sandbox.</b> Do not expand to unsupervised field work. First verify the four targets on live held-out cases, including image hazards, Hindi speech and adversarial paraphrases; reconcile cost and first-audio latency; extend grader calibration with human-negative examples. Reassess the multi-agent design against the live single-agent baseline. Advance only after technical and operational sign-off.'),
- para('Evidence: evals/results.csv; evals/before_after.md; evals/single_vs_multi.md; docs/submission_checklist.md. Inventory, orders, tickets and device deployment are local simulations. Optional webhook delivery passed local tests; external delivery is pending. This readout is a draft for author review.','SmallSF')]
+readout=[para('CUSTOMER READOUT / 2 DECEMBER 2026','EyebrowSF'),para('Continue a controlled prototype','TitleSF'),para('SiteFix assessment for fictional LinkWave field operations','SubSF'),
+ heading('What did we assess?'),para('A local bilingual copilot with 31 corrected draft procedures, 50 fictional sites, 15 reference photos, two explicitly synthetic test diagrams, source-bound citations, external safety gates, human approvals and persistent traces. Business actions remain local simulations.'),
+ table(['Evidence','Observed','Scope'],[
+ ('Offline complete cases',f'{correct}/{count}','Deterministic contracts, not live accuracy'),
+ ('Live mini single-agent',group('single'),'Same planned 36 cases; failures retained'),
+ ('Live mini multi-agent',group('multi'),'Actual model/tool calls; see per-case results'),
+ ('Integrated multimodal','Passed rehearsal','Synthetic speech + diagram + STT/vision/agents/TTS'),
+ ('Model grader','32/32 agreement','Historical user-positive labels; no rejection-rate evidence')],[139,107,263]),
+ heading('What does the evidence show?'),para(f'The integrated real API rehearsal reached cited guidance, generated audio, corrected a different visible model and stopped an explicit hazard. It used synthetic fixtures; human microphone/audibility and field-photo quality are separate. Teams receipt was confirmed by screenshot. The paired attempt completed {len(rows)}/{paired.get("planned",72)}runs. Any live failures are retained rather than replaced with offline results. Rewritten SOPs remain drafts; prior human labels do not automatically validate changed wording.'),
+ para(f'Budget checkpoint: USD {accounted:.4f} including unknown-usage reservations, within USD 2 authorization and a USD 1.80application ceiling. This is conservative accounting, not a billing invoice. Real hardware first-audio benchmarking and visual hazard accuracy remain unestablished.','SmallSF'),
+ heading('Who owns the next step?'),para('<b>Author:</b> check integrated microphone/playback, re-review changed SOP outputs, obtain technical/native-Hindi and photo sign-off, answer reflection question 2, record the demo and submit. <b>Supervisor/platform owner:</b> own operational safety approval, identity, retention, production isolation and durable notification delivery.'),
+ heading('Should the pilot continue?'),para('<b>Iterate in a controlled sandbox.</b> Keep the prototype separate from real repairs. Use the paired results to judge whether extra agents earn their cost; do not generalise a small or fixture-heavy sample. Add negative grader labels, natural photos and real speech measurements before considering expansion. No production-readiness or broad live safety guarantee is claimed.'),
+ para('Evidence: evals/summary.json; evals/live/paired_mini_*.json; evals/live/integrated_demo_*.json; docs/final_validation.txt. Historical calibration/source snapshots retained.','SmallSF')]
 document(Path('readout.pdf'),readout)
-print('Generated design_note.pdf and readout.pdf')
 
 # Render for actual visual QA and check the page-count contract.
 import pymupdf

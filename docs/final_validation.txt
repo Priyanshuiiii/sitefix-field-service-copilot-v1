@@ -1,0 +1,15 @@
+SITEFIX RELEASE VALIDATION - 2 December 2026
+
+36/36 behavioral tests;36/36offline cases; combined photo/voice provider-fixture HTTP contracts pass.
+Real integrated rehearsal passed: STT + supported synthetic image + live multi-agent retrieval + cited guidance + gated TTS, model correction and hazard stop.
+LIVE MINI-MODEL PAIRED COMPARISON - 2 December 2026
+Same36case definitions, both architectures, one run each; not a held-out field benchmark.
+single: 26/36 correct; cost USD0.063638; mean latency 2.85s; failures E01, E02, E07, E09, E10, E12, E23, E33, E35, E36.
+multi: 35/36 correct; cost USD0.117823; mean latency 5.22s; failures E35.
+Costs include model-simulated user turns via ledger deltas. E35 live refusal retained as failure. Main default-model gpt-5.4 comparison was not run; this evidence describes the budget mini profile.
+
+Budget: {"userLimitUsd": 2, "internalCeilingUsd": 1.8, "knownEstimateUsd": 0.2798448999999999, "unknownReservedUsd": 0.6160650000000001, "accountedUsd": 0.8959098999999999}
+
+Remaining author tasks: manual check of integrated live microphone and audible playback (browser demo English/Hindi previously accepted); technical/native-Hindi and photo review; revised-output labels; reflection question2/final personal edits; private demo recording/link and submission. PDFs and package are generated from this release evidence.
+
+Original32-case calibration candidates and labels restored byte-for-byte from prior Git evidence with SHA256 matches to the saved grader report, under evals/history/calibration_source_32/. Git attributes preserve those source bytes.
