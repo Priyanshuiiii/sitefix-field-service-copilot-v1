@@ -15,7 +15,7 @@
 
 - Check the integrated live microphone and audible playback on the actual laptop; verify the revised Hindi wording. Browser-demo acceptance and synthetic integration do not replace this.
 - Obtain technical/native-Hindi SOP and photo sign-off; re-review changed candidate outputs (at least E10/E23-E27/E32). Do not auto-transfer historical labels.
-- Review the new approximately 100-word reflection question 2 draft and Codex-only attribution (3 December), confirm personal learning statements and shorten the expanded draft to the required half-page. Existing packaged reflection is stale until refreshed.
+- Review the shortened four-answer reflection and Codex-only attribution (3 December); confirm personal learning statements and final assignment length. Existing packaged reflection is stale until refreshed.
 - Record/upload a private5-10minute demo; fill demo_link.txt; review reports and submit personally.
 - Broader natural-photo/hazard accuracy, repeated real-audio latency, grader negatives and production identity/isolation/durable delivery remain future validation. Do not call the prototype production-ready.
 
