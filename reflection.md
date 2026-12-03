@@ -1,20 +1,20 @@
 # SiteFix reflection and learning notes
 
-Draft for author review, 2 December 2026. Based on recorded project activities; confirm the learning statements in your own words before submission. Question 2 is intentionally unanswered. This expanded working draft can be shortened to the assignment's half-page reflection after that answer is supplied.
+Draft for author review, 3 December 2026. Based on recorded project activities; confirm the learning statements in your own words before submission. Question 2 now includes a draft answer. This expanded working draft can be shortened to the assignment's half-page reflection after review.
 
 ## 1. My contribution and remaining responsibilities
 
-I developed SiteFix with assistance from Claude and Codex, using them to draft code, investigate failures and prepare evidence. My recorded contributions include directing the implementation priorities, setting API spending limits, reporting microphone and automatic-playback problems, and checking the fixes in the browser. I tested the mobile layout and English/Hindi browser voice flows. I supplied 36 evaluation decisions, including detailed checks of multi-turn approvals and hazard revocation. Those labels describe the reviewed snapshots; revised SOP text needs renewed review.
+I developed SiteFix with assistance from Codex only, using it to draft code, investigate failures and prepare evidence. My recorded contributions include directing the implementation priorities, setting API spending limits, reporting microphone and automatic-playback problems, and checking the fixes in the browser. I tested the mobile layout and English/Hindi browser voice flows. I supplied 36 evaluation decisions, including detailed checks of multi-turn approvals and hazard revocation. Those labels describe the reviewed snapshots; revised SOP text needs renewed review.
 
 I supplied and tested a Teams workflow destination, confirmed receipt of the synthetic supervisor alert, created the private GitHub repository and completed sign-in for the initial push. I supplied the Kaggle source and licence screenshots. I identified that the first Hindi fibre procedure was condensed, supplied a fuller version and then provided the Corrected Draft v2 report. Its edits were applied to 21 procedures; 10 were unchanged. Supplying that report did not constitute final technical or native-language approval.
 
 At my request, the project also gained AGENTS.md instructions, a PRIORITY.txt handover checklist, implementation-plan spreadsheets and supporting documentation. These were prepared with AI assistance; I should not describe all generated implementation as independently handwritten work.
 
-My remaining responsibilities are qualified technical/native-Hindi review of the corrected SOPs, photo-annotation review, renewed labels for changed outputs, confirmation of playback for revised wording, completion of question 2, final review of the reports, recording the 5-10 minute demonstration and personal submission. The integrated live photo/voice guidance flow, broader live evidence, package refresh and pushing recent changes remain assistant/shared implementation work rather than completed author sign-off.
+My remaining responsibilities are qualified technical/native-Hindi review of the corrected SOPs, photo-annotation review, renewed labels for changed outputs, confirmation of playback for revised wording, review of the question 2 draft, final review of the reports, recording the 5-10 minute demonstration and personal submission. The integrated live photo/voice guidance flow, broader live evidence, package refresh and pushing recent changes remain assistant/shared implementation work rather than completed author sign-off.
 
 ## 2. The hardest problem for me
 
-[Left unanswered at the author's request.]
+The hardest problem for me was making the voice flow work smoothly while keeping the advice safe and correct. A response could appear on the screen, but the audio would not always play automatically. I also had to check that each spoken step matched the correct equipment and the written procedure. I used Codex to investigate the issues, worked through the fixes, and tested the flow in the browser. This helped me understand that a working AI response is only one part of the product. The screen, audio, saved progress, and safety checks all need to work together.
 
 ## 3. What I have worked on and what I am learning
 
